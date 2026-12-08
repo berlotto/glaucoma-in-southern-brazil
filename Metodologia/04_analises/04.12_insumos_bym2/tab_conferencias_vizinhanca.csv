@@ -1,0 +1,7 @@
+conferencia;passou;detalhe
+matriz simétrica;True;
+diagonal zero;True;
+toda macrorregião com ≥ 1 vizinho;True;vizinhos por área: mín 2, máx 8, média 4.21
+grafo conexo;True;1 componente(s)
+nenhum par a mais de 5 km (tolerância não inventa vizinho);True;distância máxima 0.000 km
+pares que só existem com tolerância;True;nenhum

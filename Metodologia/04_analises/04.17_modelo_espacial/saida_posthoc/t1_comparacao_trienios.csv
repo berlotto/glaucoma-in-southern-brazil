@@ -1,0 +1,5 @@
+"modelo","componente","p_2023_2025_maior_que_2016_2018","razao_mediana","razao_q025","razao_q975","max_dif_abs_aditivo_entre_janelas"
+"Knorr-Held IV","sq_dentro",0,0.51658707836516,0.447160970583426,0.593857986307389,NA
+"Knorr-Held IV","sq_entre",0,0.153446036454373,0.136800016192548,0.172742171730184,NA
+"aditivo","sq_dentro",0.197,1,1,1,1.11022302462516e-16
+"aditivo","sq_entre",0.339,1,1,1,1.66533453693773e-16

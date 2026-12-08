@@ -1,0 +1,9 @@
+sistema;ano;grupo;variacao_pp;de;para
+SIA;2011;Inespecíficos sem suspeito (H40, H40.8, H40.9);-20,0;35,1;15,1
+SIA;2011;Suspeito (H40.0);27,7;2,4;30,1
+SIA;2012;H40.1 ângulo aberto;-38,8;45,9;7,1
+SIA;2012;Inespecíficos sem suspeito (H40, H40.8, H40.9);-10,6;15,1;4,6
+SIA;2012;Sem CID de glaucoma (identificado pelo procedimento);47,5;6,0;53,4
+SIA;2015;H40.1 ângulo aberto;11,1;3,8;14,9
+SIA;2016;Suspeito (H40.0);-14,7;28,2;13,5
+SIH;2015;Inespecíficos sem suspeito (H40, H40.8, H40.9);-10,4;85,7;75,3

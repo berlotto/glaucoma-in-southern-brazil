@@ -1,0 +1,7 @@
+pa_docorig;instrumento;registros;pct_registros_sia;pct_com_diagnostico;campo_diagnostico_no_instrumento
+I;BPA individualizado;798723094;62,5377;32,767;sim
+C;BPA consolidado;291209823;22,8009;0,0;não
+P;APAC – procedimento principal;102132279;7,9967;95,9103;sim
+S;APAC – procedimento secundário;56628920;4,4339;53,068;sim
+B;RAAS – atenção psicossocial (03.01.08);28112915;2,2012;0,0;não no PA_CIDPRI (CID em PA_CIDCAS)
+A;"RAAS – atenção domiciliar (03.01.05; só 2012–2016)";378812;0,0297;38,8921;sim

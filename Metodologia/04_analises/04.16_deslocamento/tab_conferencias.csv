@@ -1,0 +1,7 @@
+conferencia;detalhe;passou
+1. APAC-mês desta análise = 04.11 (apac_mes), por UF × ano;"2,123,954 × 2,123,954; diferença 0";True
+2. APAC-mês com estabelecimento válido ou contada como ignorado;"ignorado 0 de 2,123,954; dispensação centralizada 556,821; outro estado fora do Sul 0; APAC-mês com estabelecimento divergente entre linhas 0";True
+"5. SIH: glaucoma por arquivo RD = extrator; cabeçalho DBF = bruto";"360 arquivos; falhas: []";True
+4. PA_UFMUN e MUNIC_MOV = município do estabelecimento no CNES (2024-06, ≥ 99%);"{""PA"": {""registros"": 11106345, ""estab_no_cnes"": 11106345, ""municipio_igual"": 11106345, ""pct_igual"": 100.0}, ""RD"": {""registros"": 211908, ""estab_no_cnes"": 211908, ""municipio_igual"": 211908, ""pct_igual"": 100.0}}";True
+3. matriz 2022–2024 (apac) soma o total do período;610,686 × 610,686;True
+3. matriz 2022–2024 (sih) soma o total do período;4,102 × 4,102;True

@@ -1,0 +1,40 @@
+variavel;tabelas;tipo;descricao;origem;valores_ou_unidade;tratamento;contagem_inteira;repeticao_da_mesma_pessoa
+fonte;"glaucoma_cubo; glaucoma_cubo_mun";texto;Sistema de informação;SIH (arquivos RD) / SIA (arquivos PA);"SIH; SIA";do nome do arquivo;;
+uf;"glaucoma_cubo; glaucoma_cubo_mun";texto;UF da competência (do arquivo), não da residência;nome do arquivo DataSUS (RD/PA + UF);"RS; SC; PR";—;;
+macrorregiao;"glaucoma_cubo; glaucoma_cubo_mun";texto;Macrorregião de saúde de RESIDÊNCIA;"SIH MUNIC_RES; SIA PA_MUNPCN → tabela município → macrorregião do DATASUS";<UF>-<código> (19 valores) ou 'fora do Sul / ignorado';"residência, 6 dígitos sem DV; fora do Sul ou ignorado ficam fora das taxas";;
+municipio;glaucoma_cubo_mun;texto;Município de RESIDÊNCIA;"SIH MUNIC_RES; SIA PA_MUNPCN";código IBGE de 6 dígitos (sem DV) ou 'ignorado';residência, 6 dígitos sem DV;;
+ano;"glaucoma_cubo; glaucoma_cubo_mun";inteiro;Ano da competência;nome do arquivo (AAMM);2010–2026 (2026 até agosto);—;;
+mes;glaucoma_cubo;inteiro;Mês da competência;nome do arquivo (AAMM);1–12;—;;
+origem_caso;"glaucoma_cubo; glaucoma_cubo_mun";texto;Por que o registro é caso (plano 0007);derivado de CID e procedimento;"cid; ambos; procedimento";"cid = CID de glaucoma; ambos = CID e procedimento da lista; procedimento = procedimento da lista sem CID de glaucoma (BPA-I ou APAC)";;
+cid;"glaucoma_cubo; glaucoma_cubo_mun";texto;CID-10 de glaucoma do registro;"SIH DIAG_PRINC/DIAG_SECUN; SIA PA_CIDPRI/PA_CIDSEC";"H40x, H42x, Q150; 'SEM' quando o caso vem só do procedimento";"CID sem ponto, 4 caracteres; principal tem prioridade sobre o secundário";;
+cid_posicao;"glaucoma_cubo; glaucoma_cubo_mun";texto;Em que campo estava o CID de glaucoma;derivado;"principal; secundário; — (sem CID)";—;;
+tipo;"glaucoma_cubo; glaucoma_cubo_mun";texto;Tipo de glaucoma pelo CID;derivado de cid;"Suspeito (H400); Ângulo aberto (H401); Ângulo fechado (H402); Secundário (H403–H406); Outros (H408); Não especificado (H409/H40); Glaucoma em outra doença (H42); Congênito (Q150); Sem CID de glaucoma";—;;
+sexo;"glaucoma_cubo; glaucoma_cubo_mun";texto;Sexo do paciente;"SIH SEXO; SIA PA_SEXO";"Feminino; Masculino; Ignorado; 'Código I' (código bruto sem tradução)";traduzido do código;;
+faixa_etaria;"glaucoma_cubo; glaucoma_cubo_mun; populacao_faixa_mun_ano; glaucoma_pacientes_mun_faixa_mes";texto;Faixa etária (8 faixas do estudo);"SIH IDADE + COD_IDADE; SIA PA_IDADE; IBGE (população)";0-17, 18-29, 30-39, 40-49, 50-59, 60-69, 70-79, 80+ anos;"idade em anos; no SIH, registros com COD_IDADE em dias/meses vão a 0 anos e acima de 100 a 100 + IDADE (plano 0009, 607 registros, 39 mudaram de faixa)";;
+raca_cor;"glaucoma_cubo; glaucoma_cubo_mun";texto;Raça/cor;"SIH RACA_COR; SIA PA_RACACOR";"Branca; Preta; Parda; Amarela; Indígena; Sem informação; 'Código 00'";traduzido do código;;
+carater;"glaucoma_cubo; glaucoma_cubo_mun";texto;Caráter do atendimento (só SIH);SIH CAR_INT;"eletivo; urgência; outro/ignorado; — (SIA)";01 = eletivo, 02 = urgência;;
+proc;"glaucoma_cubo; glaucoma_cubo_mun";texto;Procedimento SIGTAP;"SIH PROC_REA; SIA PA_PROC_ID";10 dígitos;nomeado pela tabela SIGTAP mais recente que o contém;;
+registros;"glaucoma_cubo; glaucoma_cubo_mun";real (valor inteiro);Número de registros (linhas) na combinação;contagem de linhas do SIH/SIA;registros;"soma de linhas; não deduplica pacientes";sim;"sem limite: cada atendimento, internação ou frasco dispensado é uma linha; no SC a dispensação 06.04 gera uma linha por frasco"
+qtd_proc;"glaucoma_cubo; glaucoma_cubo_mun";real;Quantidade aprovada do procedimento (só SIA);SIA PA_QTDPRO;unidades do procedimento;soma;sim;idem registros
+valor_rs;"glaucoma_cubo; glaucoma_cubo_mun";real;Valor aprovado;"SIA PA_VALPRO; SIH VAL_TOT";R$ nominais;soma, sem correção monetária;;
+dias_perm;"glaucoma_cubo; glaucoma_cubo_mun";real;Dias de permanência (só SIH);SIH DIAS_PERM;dias;soma;sim;
+municipio;"populacao_faixa_mun_ano; glaucoma_pacientes_mun_faixa_mes";texto;Município de residência;IBGE / PA_MUNPCN;código IBGE de 6 dígitos;6 dígitos sem DV;;
+uf;"populacao_faixa_mun_ano; glaucoma_pacientes_mun_faixa_mes";texto;UF de residência;tabela de municípios;"RS; SC; PR";—;;
+macrorregiao;"populacao_faixa_mun_ano; glaucoma_pacientes_mun_faixa_mes";texto;Macrorregião de saúde de residência;tabela município → macrorregião do DATASUS;<UF>-<código> (19 valores);—;;
+ano;"populacao_faixa_mun_ano; glaucoma_pacientes_mun_faixa_mes";inteiro;Ano;—;"população 2010–2025; pacientes 2012–2026";—;;
+populacao;populacao_faixa_mun_ano;real;Habitantes do município na faixa e no ano;IBGE: estimativas (SIDRA 6579), Censos 2010 e 2022 (estrutura etária);habitantes;"estrutura etária dos censos aplicada às estimativas; 2022 = contagem do Censo; 2023 = média de 2022 e 2024 (plano 0007)";não (estimativa);
+mes;glaucoma_pacientes_mun_faixa_mes;inteiro;Mês da competência;nome do arquivo PA;1–12;—;;
+pacientes;glaucoma_pacientes_mun_faixa_mes;inteiro;Pacientes em tratamento no mês = APAC distintas (PA_AUTORIZ) na competência;SIA PA_AUTORIZ, PA_DOCORIG (P/S), PA_PROC_ID;pessoas no mês;regra única para APAC com linhas divergentes no mês: menor idade, depois menor município (162 de 2.121.926 APAC-mês);sim;"1 vez por mês; até 12 vezes no ano; a mesma pessoa com duas APAC no mês contaria 2 (não verificado)"
+macrorregiao;tab_entrada_modelo;texto;Macrorregião de saúde de residência;04.11;<UF>-<código> (19);—;;
+ano;tab_entrada_modelo;inteiro;Ano;—;2016–2025;janela do modelo;;
+area;tab_entrada_modelo;inteiro;Índice da área no grafo de vizinhança (1–19) e número do mapa de referência (04.13);04.12;1–19;ordem do código da macrorregião;;
+uf;tab_entrada_modelo;texto;UF da macrorregião;código;"RS; SC; PR";—;;
+nome;tab_entrada_modelo;texto;Nome da macrorregião;tabela do DATASUS;texto;—;;
+pacientes_mes;tab_entrada_modelo;inteiro;Soma, nos meses do ano, dos pacientes em tratamento no mês;04.11;pacientes-mês;Σ pacientes dos 12 meses;sim;até 12 vezes (uma por mês em tratamento): não é contagem de pessoas
+meses;tab_entrada_modelo;inteiro;Meses do ano com dado;04.11;12 em 2016–2025;—;sim;
+media_mensal;tab_entrada_modelo;real;Média mensal de pacientes em tratamento = pacientes_mes ÷ meses;04.11;pessoas num mês típico;—;não (fração);1 vez (≈ pessoas em tratamento num mês)
+esperado_media_mensal;tab_entrada_modelo;real;Esperado por padronização indireta, escala da média mensal;04.11;pessoas num mês típico;taxas do Sul por faixa somadas em 2016–2025 × população da macro na faixa e no ano;não;
+esperado_pacientes_mes;tab_entrada_modelo;real;Esperado na escala de pacientes-mês = esperado_media_mensal × meses;04.12;pacientes-mês;—;não;
+populacao;tab_entrada_modelo;real;Habitantes da macrorregião no ano;IBGE (etapa 03);habitantes;2023 interpolado;não (estimativa);
+registros;tab_entrada_modelo;real (valor inteiro);Registros na definição ampliada, residência (sensibilidade);cubo municipal;registros;—;sim;sem limite (cada atendimento ou frasco)
+esperado_registros;tab_entrada_modelo;real;Esperado dos registros por padronização indireta;04.12;registros;mesma regra de esperado_media_mensal;não;

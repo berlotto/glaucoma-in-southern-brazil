@@ -1,0 +1,19 @@
+macrorregiao;ano;apac_distintas_no_ano;categoria;apac;media_mensal_pacientes;pacientes_distintos_laudo_ano
+SC-4215;2017;1905;laudo no ano, mesma macrorregião;1146;315,33;311
+SC-4215;2017;1905;H1 laudo nos 3 meses anteriores;0;315,33;311
+SC-4215;2017;1905;H2 laudo no ano, outra macrorregião;0;315,33;311
+SC-4215;2017;1905;H3 sem laudo AM de glaucoma: laudo com outro procedimento principal;0;315,33;311
+SC-4215;2017;1905;H3 sem laudo AM (nenhum registro com esse número);759;315,33;311
+SC-4215;2017;1905;sem explicação (laudo só em competências mais antigas);0;315,33;311
+SC-4218;2015;45;laudo no ano, mesma macrorregião;2;4,25;1
+SC-4218;2015;45;H1 laudo nos 3 meses anteriores;0;4,25;1
+SC-4218;2015;45;H2 laudo no ano, outra macrorregião;0;4,25;1
+SC-4218;2015;45;H3 sem laudo AM de glaucoma: laudo com outro procedimento principal;0;4,25;1
+SC-4218;2015;45;H3 sem laudo AM (nenhum registro com esse número);43;4,25;1
+SC-4218;2015;45;sem explicação (laudo só em competências mais antigas);0;4,25;1
+SC-4218;2017;37;laudo no ano, mesma macrorregião;21;6,08;6
+SC-4218;2017;37;H1 laudo nos 3 meses anteriores;0;6,08;6
+SC-4218;2017;37;H2 laudo no ano, outra macrorregião;0;6,08;6
+SC-4218;2017;37;H3 sem laudo AM de glaucoma: laudo com outro procedimento principal;0;6,08;6
+SC-4218;2017;37;H3 sem laudo AM (nenhum registro com esse número);16;6,08;6
+SC-4218;2017;37;sem explicação (laudo só em competências mais antigas);0;6,08;6

@@ -1,0 +1,71 @@
+CNES;SGRUPHAB;macrorregiao;nome_macrorregiao;uf;primeira_cmpt_ini;primeiro_ano_no_arquivo;ultimo_ano_no_arquivo;tipo
+2732114;0503;PR-4106;PR · Macrorregional Noroeste;PR;202012;2021;2025;oftalmologia
+0869899;0503;PR-4106;PR · Macrorregional Noroeste;PR;202212;2022;2025;oftalmologia
+6304648;0503;PR-4106;PR · Macrorregional Noroeste;PR;202312;2023;2025;oftalmologia
+2237601;0503;RS-4313;RS · Metropolitana;RS;202012;2021;2025;oftalmologia
+2237253;0503;RS-4313;RS · Metropolitana;RS;202303;2023;2025;oftalmologia
+2237881;0503;RS-4313;RS · Metropolitana;RS;202303;2023;2025;oftalmologia
+2693801;0503;RS-4313;RS · Metropolitana;RS;202303;2023;2025;oftalmologia
+2227665;0503;RS-4313;RS · Metropolitana;RS;202309;2023;2025;oftalmologia
+2691841;0503;SC-4214;SC · Grande Florianopolis;SC;201307;2016;2025;oftalmologia
+2384299;0504;PR-4107;PR · Macrorregional Leste;PR;201009;2016;2025;oftalmologia
+2555646;0504;SC-4214;SC · Grande Florianopolis;SC;201307;2016;2025;oftalmologia
+2578506;0506;PR-4105;PR · Macrorregional Norte;PR;201304;2016;2025;glaucoma
+3647153;0506;PR-4105;PR · Macrorregional Norte;PR;201304;2016;2025;glaucoma
+6602789;0506;PR-4105;PR · Macrorregional Norte;PR;201304;2016;2025;glaucoma
+2594471;0506;PR-4106;PR · Macrorregional Noroeste;PR;201304;2016;2025;glaucoma
+2753685;0506;PR-4106;PR · Macrorregional Noroeste;PR;201304;2016;2025;glaucoma
+2754738;0506;PR-4106;PR · Macrorregional Noroeste;PR;201304;2016;2025;glaucoma
+3477304;0506;PR-4106;PR · Macrorregional Noroeste;PR;201304;2016;2025;glaucoma
+5757711;0506;PR-4106;PR · Macrorregional Noroeste;PR;201304;2016;2025;glaucoma
+6466265;0506;PR-4106;PR · Macrorregional Noroeste;PR;201304;2016;2025;glaucoma
+2732114;0506;PR-4106;PR · Macrorregional Noroeste;PR;202112;2021;2025;glaucoma
+9399852;0506;PR-4106;PR · Macrorregional Noroeste;PR;202112;2021;2025;glaucoma
+6304648;0506;PR-4106;PR · Macrorregional Noroeste;PR;202406;2024;2025;glaucoma
+0015245;0506;PR-4107;PR · Macrorregional Leste;PR;201304;2016;2025;glaucoma
+0015563;0506;PR-4107;PR · Macrorregional Leste;PR;201304;2016;2021;glaucoma
+0015636;0506;PR-4107;PR · Macrorregional Leste;PR;201304;2016;2025;glaucoma
+0016209;0506;PR-4107;PR · Macrorregional Leste;PR;201304;2016;2025;glaucoma
+2384299;0506;PR-4107;PR · Macrorregional Leste;PR;201304;2016;2025;glaucoma
+2683083;0506;PR-4107;PR · Macrorregional Leste;PR;201304;2016;2025;glaucoma
+2741687;0506;PR-4107;PR · Macrorregional Leste;PR;201304;2016;2023;glaucoma
+3477940;0506;PR-4107;PR · Macrorregional Leste;PR;201304;2016;2025;glaucoma
+3403408;0506;PR-4107;PR · Macrorregional Leste;PR;202405;2024;2025;glaucoma
+2737493;0506;PR-4108;PR · Macrorregiao Oeste;PR;201304;2016;2025;glaucoma
+2738384;0506;PR-4108;PR · Macrorregiao Oeste;PR;201304;2016;2025;glaucoma
+5371902;0506;PR-4108;PR · Macrorregiao Oeste;PR;201304;2016;2025;glaucoma
+6424341;0506;PR-4108;PR · Macrorregiao Oeste;PR;201304;2016;2025;glaucoma
+2738090;0506;PR-4108;PR · Macrorregiao Oeste;PR;202311;2023;2025;glaucoma
+2252228;0506;RS-4308;RS · Vales;RS;202212;2022;2025;glaucoma
+2253046;0506;RS-4309;RS · Sul;RS;201304;2016;2025;glaucoma
+2223538;0506;RS-4310;RS · Serra;RS;201304;2016;2025;glaucoma
+3485625;0506;RS-4310;RS · Serra;RS;201304;2016;2016;glaucoma
+6912109;0506;RS-4310;RS · Serra;RS;201304;2016;2016;glaucoma
+6631908;0506;RS-4310;RS · Serra;RS;201308;2016;2025;glaucoma
+2244969;0506;RS-4311;RS · Norte;RS;201304;2016;2025;glaucoma
+2707918;0506;RS-4311;RS · Norte;RS;201304;2016;2025;glaucoma
+5384117;0506;RS-4311;RS · Norte;RS;201304;2016;2025;glaucoma
+2265664;0506;RS-4311;RS · Norte;RS;201403;2016;2018;glaucoma
+3819590;0506;RS-4311;RS · Norte;RS;202311;2023;2025;glaucoma
+2250837;0506;RS-4312;RS · Missioneira;RS;201304;2016;2025;glaucoma
+2259907;0506;RS-4312;RS · Missioneira;RS;201304;2016;2025;glaucoma
+2261057;0506;RS-4312;RS · Missioneira;RS;201304;2016;2025;glaucoma
+2237253;0506;RS-4313;RS · Metropolitana;RS;201304;2016;2025;glaucoma
+2237571;0506;RS-4313;RS · Metropolitana;RS;201304;2016;2025;glaucoma
+2237601;0506;RS-4313;RS · Metropolitana;RS;201304;2016;2025;glaucoma
+2237881;0506;RS-4313;RS · Metropolitana;RS;201304;2016;2025;glaucoma
+2693801;0506;RS-4313;RS · Metropolitana;RS;201310;2016;2025;glaucoma
+5026253;0506;RS-4313;RS · Metropolitana;RS;201310;2016;2025;glaucoma
+2232170;0506;RS-4313;RS · Metropolitana;RS;201501;2016;2025;glaucoma
+2227665;0506;RS-4313;RS · Metropolitana;RS;202309;2023;2025;glaucoma
+2244101;0506;RS-4314;RS · Centro-Oeste;RS;201304;2016;2025;glaucoma
+3251411;0506;SC-4210;SC · Sul;SC;201304;2016;2025;glaucoma
+2537443;0506;SC-4213;SC · Grande Oeste;SC;201304;2016;2025;glaucoma
+6361315;0506;SC-4213;SC · Grande Oeste;SC;201407;2016;2025;glaucoma
+2555646;0506;SC-4214;SC · Grande Florianopolis;SC;201304;2016;2025;glaucoma
+3157245;0506;SC-4214;SC · Grande Florianopolis;SC;201304;2016;2025;glaucoma
+2691841;0506;SC-4214;SC · Grande Florianopolis;SC;201404;2016;2025;glaucoma
+3321452;0506;SC-4214;SC · Grande Florianopolis;SC;201404;2016;2025;glaucoma
+6292224;0506;SC-4214;SC · Grande Florianopolis;SC;201406;2016;2023;glaucoma
+2522691;0506;SC-4215;SC · Foz Do Rio Itajai;SC;201304;2016;2025;glaucoma
+3533778;0506;SC-4216;SC · Vale Do Itajai;SC;201304;2016;2024;glaucoma

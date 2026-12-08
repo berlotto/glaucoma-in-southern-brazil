@@ -1,0 +1,7 @@
+pais;medida;par_fig9;valor_por_100mil;ano;fonte;doi;pmid;uso;observacao
+Portugal;trabeculectomia;trabec;7,0;2000-2015;Barbosa-Breda J et al. J Glaucoma 2018, 27(8):682-686;10.1097/IJG.0000000000001011;29952819;barra;Hospitais públicos de Portugal continental, taxa estável em ~7/100 mil no período (resumo).
+Japão;cirurgias de glaucoma sem laser;cirurgias;47,6;2020;Tanito M. J Pers Med 2023, 13(7):1047;10.3390/jpm13071047;37511660;barra;NDB Open Data, ano fiscal 2020, inclui cirurgia de ângulo/MIGS, tubo e coagulação ciliar.
+Japão;cirurgias de glaucoma com laser (total);cirurgias_laser;95,6;2020;Tanito M. J Pers Med 2023, 13(7):1047;10.3390/jpm13071047;37511660;barra;Total = 47,6 sem laser + 48,0 laser (120.655 cirurgias).
+Austrália;cirurgias de glaucoma;cirurgias;56,4;2024;Rana K et al. Ophthalmic Epidemiol 2026, 1-8;10.1080/09286586.2026.2754994;42950163;barra;MBS, inclui MIGS (10.501 de 15.334 em 2024), SLT fora (150/100 mil).
+Espanha;internações por glaucoma;internacoes;2,0;2011-2020;Darbà J, Marsà A. J Med Econ 2022, 25(1):769-773;10.1080/13696998.2022.2083348;35616280;barra;0,2 por 10 mil, média anual do período (11.408 internações em 10 anos ÷ ~47 milhões ≈ 2,4/100 mil/ano, coerente).
+Japão;cirurgias de glaucoma (NDB 2022);-;64,7;2022;Shiga T et al. PLoS One 2026, 21(4):e0347587;10.1371/journal.pone.0347587;;nota_rodape;80.753 cirurgias ÷ 124,9 milhões, outro ano e outra definição que o 95,6 (só nota de rodapé).

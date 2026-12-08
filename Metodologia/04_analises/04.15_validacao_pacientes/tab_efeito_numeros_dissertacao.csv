@@ -1,0 +1,55 @@
+variante;medida;territorio;periodo;valor;valor_atual;diferenca;pct_mudanca
+atual;% das pessoas esperadas em tratamento (04.09);PR;2022;2,9784;2,9784;0,0;0,0
+atual;% das pessoas esperadas em tratamento (04.09);PR;2024;3,8738;3,8738;0,0;0,0
+atual;% das pessoas esperadas em tratamento (04.09);PR;2025;4,5139;4,5139;0,0;0,0
+atual;% das pessoas esperadas em tratamento (04.09);RS;2022;2,0489;2,0489;0,0;0,0
+atual;% das pessoas esperadas em tratamento (04.09);RS;2024;2,6635;2,6635;0,0;0,0
+atual;% das pessoas esperadas em tratamento (04.09);RS;2025;2,8276;2,8276;0,0;0,0
+atual;% das pessoas esperadas em tratamento (04.09);SC;2022;3,5965;3,5965;0,0;0,0
+atual;% das pessoas esperadas em tratamento (04.09);SC;2024;4,0118;4,0118;0,0;0,0
+atual;% das pessoas esperadas em tratamento (04.09);SC;2025;4,3449;4,3449;0,0;0,0
+atual;% das pessoas esperadas em tratamento (04.09);Sul;2022;2,75;2,75;0,0;0,0
+atual;% das pessoas esperadas em tratamento (04.09);Sul;2024;3,4248;3,4248;0,0;0,0
+atual;% das pessoas esperadas em tratamento (04.09);Sul;2025;3,8059;3,8059;0,0;0,0
+atual;média mensal de pacientes 2025 (04.10, ponto de partida);Sul;2025;21589,5833;21589,5833;0,0;0,0
+atual;média mensal de pacientes 2025 (04.10, ponto de partida);RS;2025;6350,0;6350,0;0,0;0,0
+atual;média mensal de pacientes 2025 (04.10, ponto de partida);SC;2025;5892,9167;5892,9167;0,0;0,0
+atual;média mensal de pacientes 2025 (04.10, ponto de partida);PR;2025;9346,6667;9346,6667;0,0;0,0
+atual;% da variância entre estados (04.11);Sul;2022–2024;29,4627;29,4627;0,0;0,0
+atual;taxa padronizada, amplitude máx/mín (04.11);Sul;2022–2024;7,0994;7,0994;0,0;0,0
+3c_limite_inferior_RS;% das pessoas esperadas em tratamento (04.09);PR;2022;2,9784;2,9784;0,0;0,0
+3c_limite_inferior_RS;% das pessoas esperadas em tratamento (04.09);PR;2024;3,8738;3,8738;0,0;0,0
+3c_limite_inferior_RS;% das pessoas esperadas em tratamento (04.09);PR;2025;4,5139;4,5139;0,0;0,0
+3c_limite_inferior_RS;% das pessoas esperadas em tratamento (04.09);RS;2022;1,8286;2,0489;-0,2202;-10,7499
+3c_limite_inferior_RS;% das pessoas esperadas em tratamento (04.09);RS;2024;2,3395;2,6635;-0,324;-12,1656
+3c_limite_inferior_RS;% das pessoas esperadas em tratamento (04.09);RS;2025;2,4564;2,8276;-0,3712;-13,1286
+3c_limite_inferior_RS;% das pessoas esperadas em tratamento (04.09);SC;2022;3,5965;3,5965;0,0;0,0
+3c_limite_inferior_RS;% das pessoas esperadas em tratamento (04.09);SC;2024;4,0118;4,0118;0,0;0,0
+3c_limite_inferior_RS;% das pessoas esperadas em tratamento (04.09);SC;2025;4,3449;4,3449;0,0;0,0
+3c_limite_inferior_RS;% das pessoas esperadas em tratamento (04.09);Sul;2022;2,6618;2,75;-0,0882;-3,2064
+3c_limite_inferior_RS;% das pessoas esperadas em tratamento (04.09);Sul;2024;3,2958;3,4248;-0,129;-3,7654
+3c_limite_inferior_RS;% das pessoas esperadas em tratamento (04.09);Sul;2025;3,659;3,8059;-0,147;-3,8614
+3c_limite_inferior_RS;média mensal de pacientes 2025 (04.10, ponto de partida);Sul;2025;20755,9167;21589,5833;-833,6667;-3,8614
+3c_limite_inferior_RS;média mensal de pacientes 2025 (04.10, ponto de partida);RS;2025;5516,3333;6350,0;-833,6667;-13,1286
+3c_limite_inferior_RS;média mensal de pacientes 2025 (04.10, ponto de partida);SC;2025;5892,9167;5892,9167;0,0;0,0
+3c_limite_inferior_RS;média mensal de pacientes 2025 (04.10, ponto de partida);PR;2025;9346,6667;9346,6667;0,0;0,0
+3c_limite_inferior_RS;% da variância entre estados (04.11);Sul;2022–2024;35,9959;29,4627;6,5332;22,1745
+3c_limite_inferior_RS;taxa padronizada, amplitude máx/mín (04.11);Sul;2022–2024;7,6691;7,0994;0,5697;8,025
+3d_sem_consulta;% das pessoas esperadas em tratamento (04.09);PR;2022;2,6235;2,9784;-0,3549;-11,9152
+3d_sem_consulta;% das pessoas esperadas em tratamento (04.09);PR;2024;3,4328;3,8738;-0,441;-11,3834
+3d_sem_consulta;% das pessoas esperadas em tratamento (04.09);PR;2025;3,9415;4,5139;-0,5724;-12,681
+3d_sem_consulta;% das pessoas esperadas em tratamento (04.09);RS;2022;1,9882;2,0489;-0,0607;-2,9617
+3d_sem_consulta;% das pessoas esperadas em tratamento (04.09);RS;2024;2,5813;2,6635;-0,0822;-3,0853
+3d_sem_consulta;% das pessoas esperadas em tratamento (04.09);RS;2025;2,7459;2,8276;-0,0817;-2,8911
+3d_sem_consulta;% das pessoas esperadas em tratamento (04.09);SC;2022;3,5687;3,5965;-0,0278;-0,7736
+3d_sem_consulta;% das pessoas esperadas em tratamento (04.09);SC;2024;4,0112;4,0118;-0,0006;-0,0155
+3d_sem_consulta;% das pessoas esperadas em tratamento (04.09);SC;2025;4,3438;4,3449;-0,0012;-0,0269
+3d_sem_consulta;% das pessoas esperadas em tratamento (04.09);Sul;2022;2,5889;2,75;-0,1611;-5,8571
+3d_sem_consulta;% das pessoas esperadas em tratamento (04.09);Sul;2024;3,2309;3,4248;-0,1939;-5,6615
+3d_sem_consulta;% das pessoas esperadas em tratamento (04.09);Sul;2025;3,5643;3,8059;-0,2416;-6,3476
+3d_sem_consulta;média mensal de pacientes 2025 (04.10, ponto de partida);Sul;2025;20219,1667;21589,5833;-1370,4167;-6,3476
+3d_sem_consulta;média mensal de pacientes 2025 (04.10, ponto de partida);RS;2025;6166,4167;6350,0;-183,5833;-2,8911
+3d_sem_consulta;média mensal de pacientes 2025 (04.10, ponto de partida);SC;2025;5891,3333;5892,9167;-1,5833;-0,0269
+3d_sem_consulta;média mensal de pacientes 2025 (04.10, ponto de partida);PR;2025;8161,4167;9346,6667;-1185,25;-12,681
+3d_sem_consulta;% da variância entre estados (04.11);Sul;2022–2024;29,1497;29,4627;-0,313;-1,0625
+3d_sem_consulta;taxa padronizada, amplitude máx/mín (04.11);Sul;2022–2024;6,6544;7,0994;-0,4449;-6,2671

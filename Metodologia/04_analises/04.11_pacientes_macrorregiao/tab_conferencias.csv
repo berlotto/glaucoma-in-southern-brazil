@@ -1,0 +1,6 @@
+conferencia;celulas;diferenca_maxima;tolerancia;passou;diferenca_total;detalhe
+1. base × 04.09 (média mensal por UF e ano);42,0;3,333333370392211e-05;0,001;True;;
+2. base × recontagem do arquivo bruto (pacientes-mês por UF e ano);45,0;4,0;162,0;True;17,0;
+3. SC: média mensal por macrorregião ≤ pacientes distintos no ano (laudo AM);96,0;4,25;1,0;False;;"SC-4215 2017: 315 > 311; SC-4218 2015: 4 > 1; SC-4218 2017: 6 > 6"
+regra única: APAC-mês com idade / faixa / município divergente;;;;True;;idade 0, faixa 0, município 162 de 2125174
+pacientes-mês sem idade (fora das taxas por faixa, dentro dos totais);;;;True;;0

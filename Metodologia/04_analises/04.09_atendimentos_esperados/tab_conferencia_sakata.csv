@@ -1,0 +1,20 @@
+item;pdf;referencia;passou
+cabeçalho da página 3 do PDF tem a página 4976 da revista;True;True;True
+40-49: examinados (H 270 + M 417);687;687;True
+40-49: ângulo aberto (H 2 + M 5);7;7;True
+40-49: ângulo fechado (H 0 + M 1);1;1;True
+50-59: examinados (H 224 + M 276);500;500;True
+50-59: ângulo aberto (H 10 + M 5);15;15;True
+50-59: ângulo fechado (H 0 + M 2);2;2;True
+60-69: examinados (H 129 + M 156);285;285;True
+60-69: ângulo aberto (H 4 + M 5);9;9;True
+60-69: ângulo fechado (H 0 + M 6);6;6;True
+70 ou mais: examinados (H 73 + M 91);164;164;True
+70 ou mais: ângulo aberto (H 7 + M 2);9;9;True
+70 ou mais: ângulo fechado (H 0 + M 3);3;3;True
+Total da tabela: examinados;1636;1636;True
+Total da tabela: ângulo aberto;40;40;True
+Total da tabela: ângulo fechado;12;12;True
+soma das faixas = total (ângulo aberto);40;40;True
+soma das faixas = total (ângulo fechado);12;12;True
+texto: '56 subjects with a definite glaucoma' e 'prevalence of 3.4%';True;True;True

@@ -1,0 +1,13 @@
+conferencia;passou;referencia;obtido;detalhe
+a. municípios PR: tabela DATASUS = malha IBGE 2022;True;399.0;399.0;"só na tabela: []; só na malha: []"
+a. municípios SC: tabela DATASUS = malha IBGE 2022;True;295.0;295.0;"só na tabela: []; só na malha: []"
+a. municípios RS: tabela DATASUS = malha IBGE 2022;True;497.0;497.0;"só na tabela: []; só na malha: []"
+b. população PR Censo 2022 = total publicado pelo IBGE;True;11444380.0;11444380.0;
+b. população PR Censo 2022 = bruto SIDRA 9514 (total);True;11444380.0;11444380.0;
+b. população SC Censo 2022 = total publicado pelo IBGE;True;7610361.0;7610361.0;
+b. população SC Censo 2022 = bruto SIDRA 9514 (total);True;7610361.0;7610361.0;
+b. população RS Censo 2022 = total publicado pelo IBGE;True;10882965.0;10882965.0;
+b. população RS Censo 2022 = bruto SIDRA 9514 (total);True;10882965.0;10882965.0;
+c. nenhum município em duas macrorregiões;True;0.0;0.0;
+c. nenhum município sem macrorregião;True;0.0;0.0;
+c. todo município da malha tem macrorregião;True;0.0;0.0;

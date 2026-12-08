@@ -1,0 +1,8 @@
+conferencia;detalhe;passou
+3d: APAC só de consulta em 2024, pela UF do arquivo = README da 04.09 (PR 10.920, RS 2.212, SC 7);{'PR': 10920, 'RS': 2212, 'SC': 7};True
+3a: laudos AM lidos = registros do manifesto (cabeçalho DBF), arquivo a arquivo;"590 de 590 arquivos; erros: []";True
+1a. atual = 04.11: taxa padronizada e O/E das 19 macrorregiões (2022–2024) e % entre estados;"dif. máx. taxa 0.00005, O/E 0.00005; entre estados 29.463 × 29.463";True
+"1b. atual = 04.09: % das pessoas esperadas em tratamento (UF e Sul; 2022, 2024, 2025)";dif. máx. 0.00005 p.p.;True
+1c. atual = 04.10: média mensal de 2025 (Sul e UF), lida do projecao_explorer.json (1 casa decimal);{'Sul': -0.0167, 'RS': 0.0, 'SC': 0.0167, 'PR': -0.0333};True
+2. 3c_limite_inferior_RS ≤ atual em cada célula município × faixa × mês;0 células acima de 374031;True
+2. 3d_sem_consulta ≤ atual em cada célula município × faixa × mês;0 células acima de 374031;True

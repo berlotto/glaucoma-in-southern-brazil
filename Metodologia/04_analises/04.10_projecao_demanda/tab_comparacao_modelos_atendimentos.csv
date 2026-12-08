@@ -1,0 +1,17 @@
+territorio;modelo;aic;bic;r2_escala_original;phi_ar1;convergiu
+Sul;linear;-306,9607;-261,7015;0,6965;0,7411;True
+Sul;exponencial;-310,1166;-264,8574;0,7407;0,7064;True
+Sul;logistica;-309,1519;-263,8927;0,7299;0,7177;True
+Sul;gompertz;-308,9464;-263,6872;0,7264;0,7201;True
+RS;linear;-109,1633;-63,9041;0,668;0,7844;True
+RS;exponencial;-110,3212;-65,062;0,6901;0,7675;True
+RS;logistica;-110,3373;-65,0781;0,6893;0,7695;True
+RS;gompertz;-110,1949;-64,9357;0,6872;0,772;True
+SC;linear;84,3506;129,6098;0,0721;0,643;True
+SC;exponencial;83,904;129,1631;0,0733;0,6399;True
+SC;logistica;94,5849;139,8441;-0,0181;0,7398;True
+SC;gompertz;94,585;139,8442;-0,0181;0,7398;True
+PR;linear;-295,2534;-249,9942;0,4523;0,8123;True
+PR;exponencial;-296,078;-250,8188;0,4831;0,8039;True
+PR;logistica;-295,6563;-250,3971;0,4686;0,8097;True
+PR;gompertz;-295,6523;-250,3931;0,4681;0,8097;True

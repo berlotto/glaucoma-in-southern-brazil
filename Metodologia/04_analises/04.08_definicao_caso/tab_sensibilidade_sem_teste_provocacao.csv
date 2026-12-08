@@ -1,0 +1,18 @@
+medida;territorio;ampliada;sem_teste_provocacao;diferenca_pct
+registros 2022–2024 (residência);RS;571100,0;509671,0;-10,7563
+registros 2022–2024 (residência);SC;392317,0;390227,0;-0,5327
+registros 2022–2024 (residência);PR;451098,0;449645,0;-0,3221
+registros 2022–2024 (residência);Sul;1414515,0;1349543,0;-4,5932
+taxa padronizada 2022–2024 (por 100 mil);RS;1213,5437;1063,5615;-12,359
+taxa padronizada 2022–2024 (por 100 mil);SC;1375,2282;1367,662;-0,5502
+taxa padronizada 2022–2024 (por 100 mil);PR;1014,5412;1010,988;-0,3502
+taxa padronizada 2022–2024 (por 100 mil);Sul;1170,2005;1110,4294;-5,1078
+amplitude da taxa padronizada entre macrorregiões (máx ÷ mín), 04.06;RS;4,5889;4,5895;0,0136
+amplitude da taxa padronizada entre macrorregiões (máx ÷ mín), 04.06;SC;3,8387;3,7489;-2,3373
+amplitude da taxa padronizada entre macrorregiões (máx ÷ mín), 04.06;PR;3,5479;3,548;0,0044
+amplitude da taxa padronizada entre macrorregiões (máx ÷ mín), 04.06;Sul;4,5889;4,5895;0,0136
+% da variância do log da taxa entre estados, 04.06;Sul;2,3757;6,9488;192,4963
+O/E RS · Sul 2022–2024 (razão);RS · Sul;2,0385;2,1316;4,5667
+O/E RS · Sul 2022–2024 (IC 95% inf);RS · Sul;2,0265;2,119;4,5667
+O/E RS · Sul 2022–2024 (IC 95% sup);RS · Sul;2,0507;2,1443;4,5667
+linhas do teste de provocação em APAC (pacientes em tratamento, 04.09/04.11);Sul;0,0;0,0;

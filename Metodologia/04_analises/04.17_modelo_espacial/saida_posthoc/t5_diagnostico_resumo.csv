@@ -1,0 +1,15 @@
+"modelo","medida","valor"
+"aditivo","células com y fora do IC 95% preditivo",8
+"aditivo","células com falha de CPO",0
+"aditivo","LCPO",6.46002732061476
+"aditivo","PIT: KS p",0.0168890505565915
+"aditivo","PIT aleatorizado: KS p",0.0171921252945157
+"aditivo","anos com Moran p < 0,05",7
+"aditivo","tamanho da binomial negativa (média posterior)",9.98862736936874
+"Knorr-Held IV","células com y fora do IC 95% preditivo",3
+"Knorr-Held IV","células com falha de CPO",0
+"Knorr-Held IV","LCPO",5.55349740708241
+"Knorr-Held IV","PIT: KS p",0.00166761383394988
+"Knorr-Held IV","PIT aleatorizado: KS p",0.0013293922205069
+"Knorr-Held IV","anos com Moran p < 0,05",0
+"Knorr-Held IV","tamanho da binomial negativa (média posterior)",35386.8196556507

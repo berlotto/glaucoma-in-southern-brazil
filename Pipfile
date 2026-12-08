@@ -1,0 +1,36 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+scipy = "*"
+pynasapower = "*"
+geopandas = "*"
+pandas = "*"
+numpy = "*"
+requests = "*"
+python-dotenv = "*"
+pysus = "==2.6.5"
+earthaccess = "*"
+xarray = "*"
+netcdf4 = "*"
+h5py = "*"
+h5netcdf = "*"
+pyarrow = ">=25.0.0"
+psutil = "*"
+matplotlib = "*"
+graphifyy = "*"
+cartopy = "*"
+plotly = "*"
+statsmodels = "*"
+cdsapi = ">=0.7.7"
+eccodes = ">=2.38"
+openpyxl = "*"
+adjusttext = "*"
+
+[dev-packages]
+ipykernel = "*"
+
+[requires]
+python_version = "3.11"

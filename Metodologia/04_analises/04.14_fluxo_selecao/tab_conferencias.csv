@@ -1,0 +1,7 @@
+conferencia;passou;detalhe
+A = B: registros do bruto = lidos pelo extrator, competência a competência;True;"1200 competências × fonte × UF; 0 divergentes: []"
+C + competências depois de 2026-08 = linhas do CSV do extrator (meta do cubo);True;2,828,796 + 31,208 (SIA:PR:2026:09, SIA:RS:2026:09, SIA:SC:2026:09, SIH:PR:2026:09, SIH:RS:2026:09, SIH:SC:2026:09) × 2,860,004
+registros do cubo depois de 2026-08 = os do extrator + os só por procedimento (fora da janela);True;57,851 × 31,208 + 26,643
+"D (I + P + S, sem CID de glaucoma) = registros 'procedimento' do cubo; arquivo inteiro = meta do cubo";True;"2,474,590 × 2,474,590; 2,501,233 × 2,501,233"
+E = C + D = total do cubo;True;5,303,386 × 5,303,386
+entrada − excluídos = saída em todas as etapas;True;todas

@@ -1,0 +1,8 @@
+conferencia;passou;detalhe
+principal = tabela da 04.12 (190 linhas, sem vazio);True;190 linhas
+registros e esperado com H40.0 recalculados = 04.12 (igual a 4 casas);True;0 células diferentes de 190
+média mensal e esperado da contagem atual recalculados = 04.12 (igual a 4 casas);True;0 células diferentes de 190
+região de saúde: matriz simétrica e diagonal zero;True;69 regiões
+região de saúde: toda região com ≥ 1 vizinho;True;vizinhos: mín 2, máx 8, média 5.04
+região de saúde: grafo conexo;True;"1 componente(s); 174 pares"
+região de saúde: Σ média mensal e Σ esperado por UF × ano = macrorregiões (recálculo conferido com a 04.12);True;"690 linhas; dif. máx. 1.82e-12"

@@ -1,0 +1,737 @@
+{
+ "periodo": "2010-01 a 2026-09",
+ "competencias": 1206,
+ "falhas": [
+  "[plausibilidade] SIA:SC:2013:06: 26 casos contra mediana 214 dos vizinhos",
+  "[plausibilidade] SIA:SC:2014:02: 65 casos contra mediana 468 dos vizinhos"
+ ],
+ "recontagens": [],
+ "origem": {
+  "pysus": 1142,
+  "ftp": 64
+ },
+ "antes_depois": {
+  "zeros_antes": 644,
+  "zeros_depois": 9,
+  "zeros_antes_que_tem_casos": 635,
+  "mudaram": 659,
+  "casos_antes": 2188515,
+  "casos_depois": 2860004,
+  "por_fonte_uf_ano": [
+   {
+    "fonte": "SIA",
+    "uf": "PR",
+    "ano": 2010,
+    "casos_antes": 25971,
+    "casos": 39587
+   },
+   {
+    "fonte": "SIA",
+    "uf": "PR",
+    "ano": 2011,
+    "casos_antes": 47369,
+    "casos": 81805
+   },
+   {
+    "fonte": "SIA",
+    "uf": "PR",
+    "ano": 2012,
+    "casos_antes": 11418,
+    "casos": 17089
+   },
+   {
+    "fonte": "SIA",
+    "uf": "PR",
+    "ano": 2013,
+    "casos_antes": 10842,
+    "casos": 11841
+   },
+   {
+    "fonte": "SIA",
+    "uf": "PR",
+    "ano": 2014,
+    "casos_antes": 10145,
+    "casos": 15297
+   },
+   {
+    "fonte": "SIA",
+    "uf": "PR",
+    "ano": 2015,
+    "casos_antes": 11998,
+    "casos": 21270
+   },
+   {
+    "fonte": "SIA",
+    "uf": "PR",
+    "ano": 2016,
+    "casos_antes": 7378,
+    "casos": 18573
+   },
+   {
+    "fonte": "SIA",
+    "uf": "PR",
+    "ano": 2017,
+    "casos_antes": 8165,
+    "casos": 15607
+   },
+   {
+    "fonte": "SIA",
+    "uf": "PR",
+    "ano": 2018,
+    "casos_antes": 9761,
+    "casos": 15825
+   },
+   {
+    "fonte": "SIA",
+    "uf": "PR",
+    "ano": 2019,
+    "casos_antes": 9749,
+    "casos": 10405
+   },
+   {
+    "fonte": "SIA",
+    "uf": "PR",
+    "ano": 2020,
+    "casos_antes": 4742,
+    "casos": 6713
+   },
+   {
+    "fonte": "SIA",
+    "uf": "PR",
+    "ano": 2021,
+    "casos_antes": 7699,
+    "casos": 10345
+   },
+   {
+    "fonte": "SIA",
+    "uf": "PR",
+    "ano": 2022,
+    "casos_antes": 11169,
+    "casos": 11169
+   },
+   {
+    "fonte": "SIA",
+    "uf": "PR",
+    "ano": 2023,
+    "casos_antes": 17063,
+    "casos": 18395
+   },
+   {
+    "fonte": "SIA",
+    "uf": "PR",
+    "ano": 2024,
+    "casos_antes": 20548,
+    "casos": 20548
+   },
+   {
+    "fonte": "SIA",
+    "uf": "PR",
+    "ano": 2025,
+    "casos_antes": 21414,
+    "casos": 23398
+   },
+   {
+    "fonte": "SIA",
+    "uf": "PR",
+    "ano": 2026,
+    "casos_antes": 2987,
+    "casos": 16014
+   },
+   {
+    "fonte": "SIA",
+    "uf": "RS",
+    "ano": 2010,
+    "casos_antes": 1217,
+    "casos": 1414
+   },
+   {
+    "fonte": "SIA",
+    "uf": "RS",
+    "ano": 2011,
+    "casos_antes": 7401,
+    "casos": 13365
+   },
+   {
+    "fonte": "SIA",
+    "uf": "RS",
+    "ano": 2012,
+    "casos_antes": 14486,
+    "casos": 20636
+   },
+   {
+    "fonte": "SIA",
+    "uf": "RS",
+    "ano": 2013,
+    "casos_antes": 50329,
+    "casos": 64089
+   },
+   {
+    "fonte": "SIA",
+    "uf": "RS",
+    "ano": 2014,
+    "casos_antes": 62203,
+    "casos": 75628
+   },
+   {
+    "fonte": "SIA",
+    "uf": "RS",
+    "ano": 2015,
+    "casos_antes": 38655,
+    "casos": 60675
+   },
+   {
+    "fonte": "SIA",
+    "uf": "RS",
+    "ano": 2016,
+    "casos_antes": 20285,
+    "casos": 34934
+   },
+   {
+    "fonte": "SIA",
+    "uf": "RS",
+    "ano": 2017,
+    "casos_antes": 33531,
+    "casos": 57391
+   },
+   {
+    "fonte": "SIA",
+    "uf": "RS",
+    "ano": 2018,
+    "casos_antes": 64764,
+    "casos": 64764
+   },
+   {
+    "fonte": "SIA",
+    "uf": "RS",
+    "ano": 2019,
+    "casos_antes": 66861,
+    "casos": 66861
+   },
+   {
+    "fonte": "SIA",
+    "uf": "RS",
+    "ano": 2020,
+    "casos_antes": 91858,
+    "casos": 91858
+   },
+   {
+    "fonte": "SIA",
+    "uf": "RS",
+    "ano": 2021,
+    "casos_antes": 89261,
+    "casos": 89261
+   },
+   {
+    "fonte": "SIA",
+    "uf": "RS",
+    "ano": 2022,
+    "casos_antes": 99277,
+    "casos": 99277
+   },
+   {
+    "fonte": "SIA",
+    "uf": "RS",
+    "ano": 2023,
+    "casos_antes": 122454,
+    "casos": 122454
+   },
+   {
+    "fonte": "SIA",
+    "uf": "RS",
+    "ano": 2024,
+    "casos_antes": 121779,
+    "casos": 121779
+   },
+   {
+    "fonte": "SIA",
+    "uf": "RS",
+    "ano": 2025,
+    "casos_antes": 171299,
+    "casos": 171300
+   },
+   {
+    "fonte": "SIA",
+    "uf": "RS",
+    "ano": 2026,
+    "casos_antes": 23333,
+    "casos": 108445
+   },
+   {
+    "fonte": "SIA",
+    "uf": "SC",
+    "ano": 2010,
+    "casos_antes": 236,
+    "casos": 308
+   },
+   {
+    "fonte": "SIA",
+    "uf": "SC",
+    "ano": 2011,
+    "casos_antes": 3651,
+    "casos": 5489
+   },
+   {
+    "fonte": "SIA",
+    "uf": "SC",
+    "ano": 2012,
+    "casos_antes": 1198,
+    "casos": 4668
+   },
+   {
+    "fonte": "SIA",
+    "uf": "SC",
+    "ano": 2013,
+    "casos_antes": 2157,
+    "casos": 3048
+   },
+   {
+    "fonte": "SIA",
+    "uf": "SC",
+    "ano": 2014,
+    "casos_antes": 6043,
+    "casos": 6800
+   },
+   {
+    "fonte": "SIA",
+    "uf": "SC",
+    "ano": 2015,
+    "casos_antes": 35541,
+    "casos": 39503
+   },
+   {
+    "fonte": "SIA",
+    "uf": "SC",
+    "ano": 2016,
+    "casos_antes": 45317,
+    "casos": 54226
+   },
+   {
+    "fonte": "SIA",
+    "uf": "SC",
+    "ano": 2017,
+    "casos_antes": 37321,
+    "casos": 65181
+   },
+   {
+    "fonte": "SIA",
+    "uf": "SC",
+    "ano": 2018,
+    "casos_antes": 32969,
+    "casos": 74678
+   },
+   {
+    "fonte": "SIA",
+    "uf": "SC",
+    "ano": 2019,
+    "casos_antes": 58035,
+    "casos": 77116
+   },
+   {
+    "fonte": "SIA",
+    "uf": "SC",
+    "ano": 2020,
+    "casos_antes": 30131,
+    "casos": 88913
+   },
+   {
+    "fonte": "SIA",
+    "uf": "SC",
+    "ano": 2021,
+    "casos_antes": 61564,
+    "casos": 107610
+   },
+   {
+    "fonte": "SIA",
+    "uf": "SC",
+    "ano": 2022,
+    "casos_antes": 112512,
+    "casos": 112512
+   },
+   {
+    "fonte": "SIA",
+    "uf": "SC",
+    "ano": 2023,
+    "casos_antes": 129046,
+    "casos": 129046
+   },
+   {
+    "fonte": "SIA",
+    "uf": "SC",
+    "ano": 2024,
+    "casos_antes": 144919,
+    "casos": 144919
+   },
+   {
+    "fonte": "SIA",
+    "uf": "SC",
+    "ano": 2025,
+    "casos_antes": 138268,
+    "casos": 164813
+   },
+   {
+    "fonte": "SIA",
+    "uf": "SC",
+    "ano": 2026,
+    "casos_antes": 29706,
+    "casos": 145666
+   },
+   {
+    "fonte": "SIH",
+    "uf": "PR",
+    "ano": 2010,
+    "casos_antes": 83,
+    "casos": 253
+   },
+   {
+    "fonte": "SIH",
+    "uf": "PR",
+    "ano": 2011,
+    "casos_antes": 49,
+    "casos": 186
+   },
+   {
+    "fonte": "SIH",
+    "uf": "PR",
+    "ano": 2012,
+    "casos_antes": 65,
+    "casos": 170
+   },
+   {
+    "fonte": "SIH",
+    "uf": "PR",
+    "ano": 2013,
+    "casos_antes": 46,
+    "casos": 213
+   },
+   {
+    "fonte": "SIH",
+    "uf": "PR",
+    "ano": 2014,
+    "casos_antes": 48,
+    "casos": 374
+   },
+   {
+    "fonte": "SIH",
+    "uf": "PR",
+    "ano": 2015,
+    "casos_antes": 80,
+    "casos": 309
+   },
+   {
+    "fonte": "SIH",
+    "uf": "PR",
+    "ano": 2016,
+    "casos_antes": 58,
+    "casos": 493
+   },
+   {
+    "fonte": "SIH",
+    "uf": "PR",
+    "ano": 2017,
+    "casos_antes": 77,
+    "casos": 646
+   },
+   {
+    "fonte": "SIH",
+    "uf": "PR",
+    "ano": 2018,
+    "casos_antes": 164,
+    "casos": 1027
+   },
+   {
+    "fonte": "SIH",
+    "uf": "PR",
+    "ano": 2019,
+    "casos_antes": 41,
+    "casos": 875
+   },
+   {
+    "fonte": "SIH",
+    "uf": "PR",
+    "ano": 2020,
+    "casos_antes": 184,
+    "casos": 587
+   },
+   {
+    "fonte": "SIH",
+    "uf": "PR",
+    "ano": 2021,
+    "casos_antes": 0,
+    "casos": 836
+   },
+   {
+    "fonte": "SIH",
+    "uf": "PR",
+    "ano": 2022,
+    "casos_antes": 86,
+    "casos": 659
+   },
+   {
+    "fonte": "SIH",
+    "uf": "PR",
+    "ano": 2023,
+    "casos_antes": 85,
+    "casos": 895
+   },
+   {
+    "fonte": "SIH",
+    "uf": "PR",
+    "ano": 2024,
+    "casos_antes": 70,
+    "casos": 788
+   },
+   {
+    "fonte": "SIH",
+    "uf": "PR",
+    "ano": 2025,
+    "casos_antes": 133,
+    "casos": 945
+   },
+   {
+    "fonte": "SIH",
+    "uf": "PR",
+    "ano": 2026,
+    "casos_antes": 213,
+    "casos": 977
+   },
+   {
+    "fonte": "SIH",
+    "uf": "RS",
+    "ano": 2010,
+    "casos_antes": 9,
+    "casos": 56
+   },
+   {
+    "fonte": "SIH",
+    "uf": "RS",
+    "ano": 2011,
+    "casos_antes": 22,
+    "casos": 58
+   },
+   {
+    "fonte": "SIH",
+    "uf": "RS",
+    "ano": 2012,
+    "casos_antes": 12,
+    "casos": 44
+   },
+   {
+    "fonte": "SIH",
+    "uf": "RS",
+    "ano": 2013,
+    "casos_antes": 7,
+    "casos": 31
+   },
+   {
+    "fonte": "SIH",
+    "uf": "RS",
+    "ano": 2014,
+    "casos_antes": 10,
+    "casos": 57
+   },
+   {
+    "fonte": "SIH",
+    "uf": "RS",
+    "ano": 2015,
+    "casos_antes": 17,
+    "casos": 64
+   },
+   {
+    "fonte": "SIH",
+    "uf": "RS",
+    "ano": 2016,
+    "casos_antes": 28,
+    "casos": 67
+   },
+   {
+    "fonte": "SIH",
+    "uf": "RS",
+    "ano": 2017,
+    "casos_antes": 16,
+    "casos": 129
+   },
+   {
+    "fonte": "SIH",
+    "uf": "RS",
+    "ano": 2018,
+    "casos_antes": 0,
+    "casos": 184
+   },
+   {
+    "fonte": "SIH",
+    "uf": "RS",
+    "ano": 2019,
+    "casos_antes": 6,
+    "casos": 197
+   },
+   {
+    "fonte": "SIH",
+    "uf": "RS",
+    "ano": 2020,
+    "casos_antes": 26,
+    "casos": 113
+   },
+   {
+    "fonte": "SIH",
+    "uf": "RS",
+    "ano": 2021,
+    "casos_antes": 45,
+    "casos": 136
+   },
+   {
+    "fonte": "SIH",
+    "uf": "RS",
+    "ano": 2022,
+    "casos_antes": 16,
+    "casos": 125
+   },
+   {
+    "fonte": "SIH",
+    "uf": "RS",
+    "ano": 2023,
+    "casos_antes": 0,
+    "casos": 132
+   },
+   {
+    "fonte": "SIH",
+    "uf": "RS",
+    "ano": 2024,
+    "casos_antes": 22,
+    "casos": 124
+   },
+   {
+    "fonte": "SIH",
+    "uf": "RS",
+    "ano": 2025,
+    "casos_antes": 6,
+    "casos": 170
+   },
+   {
+    "fonte": "SIH",
+    "uf": "RS",
+    "ano": 2026,
+    "casos_antes": 0,
+    "casos": 183
+   },
+   {
+    "fonte": "SIH",
+    "uf": "SC",
+    "ano": 2010,
+    "casos_antes": 28,
+    "casos": 136
+   },
+   {
+    "fonte": "SIH",
+    "uf": "SC",
+    "ano": 2011,
+    "casos_antes": 44,
+    "casos": 165
+   },
+   {
+    "fonte": "SIH",
+    "uf": "SC",
+    "ano": 2012,
+    "casos_antes": 29,
+    "casos": 163
+   },
+   {
+    "fonte": "SIH",
+    "uf": "SC",
+    "ano": 2013,
+    "casos_antes": 10,
+    "casos": 213
+   },
+   {
+    "fonte": "SIH",
+    "uf": "SC",
+    "ano": 2014,
+    "casos_antes": 0,
+    "casos": 178
+   },
+   {
+    "fonte": "SIH",
+    "uf": "SC",
+    "ano": 2015,
+    "casos_antes": 38,
+    "casos": 239
+   },
+   {
+    "fonte": "SIH",
+    "uf": "SC",
+    "ano": 2016,
+    "casos_antes": 114,
+    "casos": 253
+   },
+   {
+    "fonte": "SIH",
+    "uf": "SC",
+    "ano": 2017,
+    "casos_antes": 18,
+    "casos": 252
+   },
+   {
+    "fonte": "SIH",
+    "uf": "SC",
+    "ano": 2018,
+    "casos_antes": 0,
+    "casos": 207
+   },
+   {
+    "fonte": "SIH",
+    "uf": "SC",
+    "ano": 2019,
+    "casos_antes": 79,
+    "casos": 369
+   },
+   {
+    "fonte": "SIH",
+    "uf": "SC",
+    "ano": 2020,
+    "casos_antes": 0,
+    "casos": 330
+   },
+   {
+    "fonte": "SIH",
+    "uf": "SC",
+    "ano": 2021,
+    "casos_antes": 33,
+    "casos": 350
+   },
+   {
+    "fonte": "SIH",
+    "uf": "SC",
+    "ano": 2022,
+    "casos_antes": 33,
+    "casos": 475
+   },
+   {
+    "fonte": "SIH",
+    "uf": "SC",
+    "ano": 2023,
+    "casos_antes": 0,
+    "casos": 476
+   },
+   {
+    "fonte": "SIH",
+    "uf": "SC",
+    "ano": 2024,
+    "casos_antes": 115,
+    "casos": 429
+   },
+   {
+    "fonte": "SIH",
+    "uf": "SC",
+    "ano": 2025,
+    "casos_antes": 225,
+    "casos": 569
+   },
+   {
+    "fonte": "SIH",
+    "uf": "SC",
+    "ano": 2026,
+    "casos_antes": 0,
+    "casos": 589
+   }
+  ]
+ }
+}

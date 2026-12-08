@@ -1,0 +1,4 @@
+conferencia,meses,razao_min,razao_max,passou
+"RS 2015–2018 (UF do arquivo): razão extração ÷ TabNet em [0,98, 1,02] nos 48 meses",48,1.0,1.0,True
+"PR · Macrorregional Norte 2021–2024 (município do estabelecimento): razão extração ÷ TabNet em [0,98, 1,02] nos 48 meses",48,1.0,1.0,True
+"PA do PR 2021–2024 no bruto: 48 competências, uma parte cada, sem republicação",48,,,True

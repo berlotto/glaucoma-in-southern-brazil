@@ -1,0 +1,41 @@
+area_i;macro_i;nome_i;area_j;macro_j;interestadual;contiguo_sem_tolerancia;distancia_km;fronteira_comum_km_aprox;nome_j
+1;PR-4105;PR · Macrorregional Norte;2;PR-4106;False;True;0,0;423,2;PR · Macrorregional Noroeste
+1;PR-4105;PR · Macrorregional Norte;3;PR-4107;False;True;0,0;1006,3;PR · Macrorregional Leste
+2;PR-4106;PR · Macrorregional Noroeste;3;PR-4107;False;True;0,0;58,8;PR · Macrorregional Leste
+2;PR-4106;PR · Macrorregional Noroeste;4;PR-4108;False;True;0,0;339,0;PR · Macrorregiao Oeste
+3;PR-4107;PR · Macrorregional Leste;4;PR-4108;False;True;0,0;463,4;PR · Macrorregiao Oeste
+3;PR-4107;PR · Macrorregional Leste;13;SC-4211;True;True;0,0;453,0;SC · Planalto Norte E Nordeste
+3;PR-4107;PR · Macrorregional Leste;18;SC-4217;True;True;0,0;86,3;SC · Meio Oeste
+4;PR-4108;PR · Macrorregiao Oeste;14;SC-4213;True;True;0,0;223,4;SC · Grande Oeste
+4;PR-4108;PR · Macrorregiao Oeste;18;SC-4217;True;True;0,0;34,7;SC · Meio Oeste
+5;RS-4308;RS · Vales;6;RS-4309;False;True;0,0;399,4;RS · Sul
+5;RS-4308;RS · Vales;7;RS-4310;False;True;0,0;154,3;RS · Serra
+5;RS-4308;RS · Vales;8;RS-4311;False;True;0,0;192,0;RS · Norte
+5;RS-4308;RS · Vales;9;RS-4312;False;True;0,0;36,5;RS · Missioneira
+5;RS-4308;RS · Vales;10;RS-4313;False;True;0,0;346,1;RS · Metropolitana
+5;RS-4308;RS · Vales;11;RS-4314;False;True;0,0;254,3;RS · Centro-Oeste
+6;RS-4309;RS · Sul;10;RS-4313;False;True;0,0;208,8;RS · Metropolitana
+6;RS-4309;RS · Sul;11;RS-4314;False;True;0,0;254,4;RS · Centro-Oeste
+7;RS-4310;RS · Serra;8;RS-4311;False;True;0,0;341,7;RS · Norte
+7;RS-4310;RS · Serra;10;RS-4313;False;True;0,0;490,3;RS · Metropolitana
+7;RS-4310;RS · Serra;12;SC-4210;True;True;0,0;70,8;SC · Sul
+7;RS-4310;RS · Serra;18;SC-4217;True;True;0,0;5,0;SC · Meio Oeste
+7;RS-4310;RS · Serra;19;SC-4218;True;True;0,0;320,8;SC · Serra Catarinense
+8;RS-4311;RS · Norte;9;RS-4312;False;True;0,0;471,3;RS · Missioneira
+8;RS-4311;RS · Norte;14;SC-4213;True;True;0,0;258,4;SC · Grande Oeste
+8;RS-4311;RS · Norte;18;SC-4217;True;True;0,0;264,2;SC · Meio Oeste
+9;RS-4312;RS · Missioneira;11;RS-4314;False;True;0,0;566,3;RS · Centro-Oeste
+10;RS-4313;RS · Metropolitana;12;SC-4210;True;True;0,0;164,7;SC · Sul
+12;SC-4210;SC · Sul;15;SC-4214;False;True;0,0;91,5;SC · Grande Florianopolis
+12;SC-4210;SC · Sul;19;SC-4218;False;True;0,0;117,6;SC · Serra Catarinense
+13;SC-4211;SC · Planalto Norte E Nordeste;16;SC-4215;False;True;0,0;58,4;SC · Foz Do Rio Itajai
+13;SC-4211;SC · Planalto Norte E Nordeste;17;SC-4216;False;True;0,0;256,3;SC · Vale Do Itajai
+13;SC-4211;SC · Planalto Norte E Nordeste;18;SC-4217;False;True;0,0;168,9;SC · Meio Oeste
+14;SC-4213;SC · Grande Oeste;18;SC-4217;False;True;0,0;220,7;SC · Meio Oeste
+15;SC-4214;SC · Grande Florianopolis;16;SC-4215;False;True;0,0;33,4;SC · Foz Do Rio Itajai
+15;SC-4214;SC · Grande Florianopolis;17;SC-4216;False;True;0,0;116,7;SC · Vale Do Itajai
+15;SC-4214;SC · Grande Florianopolis;19;SC-4218;False;True;0,0;56,0;SC · Serra Catarinense
+16;SC-4215;SC · Foz Do Rio Itajai;17;SC-4216;False;True;0,0;59,8;SC · Vale Do Itajai
+17;SC-4216;SC · Vale Do Itajai;18;SC-4217;False;True;0,0;71,6;SC · Meio Oeste
+17;SC-4216;SC · Vale Do Itajai;19;SC-4218;False;True;0,0;116,5;SC · Serra Catarinense
+18;SC-4217;SC · Meio Oeste;19;SC-4218;False;True;0,0;237,7;SC · Serra Catarinense

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Se usar este código ou estes resultados, cite a dissertação e este repositório."
+title: "Glaucoma no Sul do Brasil: modelagem espaço-temporal dos registros do SUS por macrorregião de saúde e projeção da demanda até 2050 — código e resultados"
+type: software
+authors:
+  - family-names: "Berlotto Junior"
+    given-names: "Sérgio Hilton"
+date-released: "2026"
+version: "versão final da metodologia (plano 0016)"
+repository-code: ""   # a preencher pelo pesquisador
+doi: ""               # a preencher pelo pesquisador
+license: ""           # a preencher pelo pesquisador (licença ainda não escolhida)
+references:
+  - type: thesis
+    title: "Glaucoma no Sul do Brasil: modelagem espaço-temporal dos registros do SUS por macrorregião de saúde e projeção da demanda até 2050"
+    authors:
+      - family-names: "Berlotto Junior"
+        given-names: "Sérgio Hilton"
+    institution:
+      name: "Universidade da Região de Joinville (UNIVILLE), Programa de Pós-Graduação em Saúde e Meio Ambiente"
+    year: 2026
+    thesis-type: "Dissertação (Mestrado em Saúde e Meio Ambiente)"

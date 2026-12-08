@@ -1,0 +1,13 @@
+oferta;medida_tratamento;spearman_rho;p_valor;n
+vinculos_100mil;taxa_padronizada_pacientes;0,4789;0,038;19
+vinculos_100mil;oe_pacientes;0,4789;0,038;19
+vinculos_100mil;pct_esperados_em_tratamento;0,5035;0,028;19
+profissionais_distintos_100mil;taxa_padronizada_pacientes;0,3509;0,1408;19
+profissionais_distintos_100mil;oe_pacientes;0,3509;0,1408;19
+profissionais_distintos_100mil;pct_esperados_em_tratamento;0,3649;0,1245;19
+eti_100mil;taxa_padronizada_pacientes;0,2491;0,3037;19
+eti_100mil;oe_pacientes;0,2491;0,3037;19
+eti_100mil;pct_esperados_em_tratamento;0,2649;0,2731;19
+estab_habilitados_glaucoma_media_anual;taxa_padronizada_pacientes;0,1448;0,5542;19
+estab_habilitados_glaucoma_media_anual;oe_pacientes;0,1448;0,5542;19
+estab_habilitados_glaucoma_media_anual;pct_esperados_em_tratamento;0,1609;0,5105;19

@@ -1,0 +1,191 @@
+area,nome,uf,ano,y,E
+1,PR · Macrorregional Norte,PR,2016,1001,920.772
+2,PR · Macrorregional Noroeste,PR,2016,1422,847.5299
+3,PR · Macrorregional Leste,PR,2016,1847,2116.7157
+4,PR · Macrorregiao Oeste,PR,2016,393,794.7042
+5,RS · Vales,RS,2016,40,468.0906
+6,RS · Sul,RS,2016,7,544.1271
+7,RS · Serra,RS,2016,6,539.7308
+8,RS · Norte,RS,2016,110,640.1902
+9,RS · Missioneira,RS,2016,31,474.9813
+10,RS · Metropolitana,RS,2016,482,2280.0192
+11,RS · Centro-Oeste,RS,2016,84,541.3019
+12,SC · Sul,SC,2016,771,418.5952
+13,SC · Planalto Norte E Nordeste,SC,2016,626,507.114
+14,SC · Grande Oeste,SC,2016,172,328.9718
+15,SC · Grande Florianopolis,SC,2016,362,453.1364
+16,SC · Foz Do Rio Itajai,SC,2016,275,242.5876
+17,SC · Vale Do Itajai,SC,2016,488,413.2486
+18,SC · Meio Oeste,SC,2016,100,259.8591
+19,SC · Serra Catarinense,SC,2016,5,123.3301
+1,PR · Macrorregional Norte,PR,2017,1308,947.3754
+2,PR · Macrorregional Noroeste,PR,2017,1736,872.1405
+3,PR · Macrorregional Leste,PR,2017,2138,2194.6677
+4,PR · Macrorregiao Oeste,PR,2017,549,818.6925
+5,RS · Vales,RS,2017,123,480.317
+6,RS · Sul,RS,2017,78,556.4931
+7,RS · Serra,RS,2017,101,557.544
+8,RS · Norte,RS,2017,160,656.2759
+9,RS · Missioneira,RS,2017,120,485.579
+10,RS · Metropolitana,RS,2017,1277,2350.1795
+11,RS · Centro-Oeste,RS,2017,120,554.2166
+12,SC · Sul,SC,2017,945,433.496
+13,SC · Planalto Norte E Nordeste,SC,2017,861,527.7991
+14,SC · Grande Oeste,SC,2017,255,339.2041
+15,SC · Grande Florianopolis,SC,2017,351,472.134
+16,SC · Foz Do Rio Itajai,SC,2017,315,253.979
+17,SC · Vale Do Itajai,SC,2017,477,429.1173
+18,SC · Meio Oeste,SC,2017,124,267.7517
+19,SC · Serra Catarinense,SC,2017,6,126.2987
+1,PR · Macrorregional Norte,PR,2018,1439,964.2833
+2,PR · Macrorregional Noroeste,PR,2018,1873,890.5974
+3,PR · Macrorregional Leste,PR,2018,2358,2270.5027
+4,PR · Macrorregiao Oeste,PR,2018,529,835.1654
+5,RS · Vales,RS,2018,178,490.9716
+6,RS · Sul,RS,2018,93,561.8418
+7,RS · Serra,RS,2018,87,588.1348
+8,RS · Norte,RS,2018,188,660.839
+9,RS · Missioneira,RS,2018,178,480.9053
+10,RS · Metropolitana,RS,2018,1657,2429.3039
+11,RS · Centro-Oeste,RS,2018,162,554.6505
+12,SC · Sul,SC,2018,953,447.3809
+13,SC · Planalto Norte E Nordeste,SC,2018,967,547.6846
+14,SC · Grande Oeste,SC,2018,291,348.3829
+15,SC · Grande Florianopolis,SC,2018,360,490.6211
+16,SC · Foz Do Rio Itajai,SC,2018,292,265.4108
+17,SC · Vale Do Itajai,SC,2018,480,444.2928
+18,SC · Meio Oeste,SC,2018,137,274.7658
+19,SC · Serra Catarinense,SC,2018,15,128.7291
+1,PR · Macrorregional Norte,PR,2019,1514,990.8495
+2,PR · Macrorregional Noroeste,PR,2019,1901,915.8998
+3,PR · Macrorregional Leste,PR,2019,2255,2352.6863
+4,PR · Macrorregiao Oeste,PR,2019,684,859.3373
+5,RS · Vales,RS,2019,215,503.7357
+6,RS · Sul,RS,2019,102,574.0221
+7,RS · Serra,RS,2019,154,609.1059
+8,RS · Norte,RS,2019,237,676.0884
+9,RS · Missioneira,RS,2019,211,489.8345
+10,RS · Metropolitana,RS,2019,2222,2505.0923
+11,RS · Centro-Oeste,RS,2019,226,566.4853
+12,SC · Sul,SC,2019,915,462.5412
+13,SC · Planalto Norte E Nordeste,SC,2019,874,568.9814
+14,SC · Grande Oeste,SC,2019,316,358.6071
+15,SC · Grande Florianopolis,SC,2019,443,510.3049
+16,SC · Foz Do Rio Itajai,SC,2019,298,277.364
+17,SC · Vale Do Itajai,SC,2019,518,460.6243
+18,SC · Meio Oeste,SC,2019,140,282.6467
+19,SC · Serra Catarinense,SC,2019,26,131.6014
+1,PR · Macrorregional Norte,PR,2020,1535,1017.4842
+2,PR · Macrorregional Noroeste,PR,2020,1952,941.3064
+3,PR · Macrorregional Leste,PR,2020,1758,2435.4332
+4,PR · Macrorregiao Oeste,PR,2020,638,883.5948
+5,RS · Vales,RS,2020,232,516.5025
+6,RS · Sul,RS,2020,149,586.202
+7,RS · Serra,RS,2020,223,630.0376
+8,RS · Norte,RS,2020,238,691.3487
+9,RS · Missioneira,RS,2020,167,498.7579
+10,RS · Metropolitana,RS,2020,2400,2581.1458
+11,RS · Centro-Oeste,RS,2020,204,578.3204
+12,SC · Sul,SC,2020,1022,477.827
+13,SC · Planalto Norte E Nordeste,SC,2020,1005,590.4997
+14,SC · Grande Oeste,SC,2020,349,368.8699
+15,SC · Grande Florianopolis,SC,2020,483,530.2119
+16,SC · Foz Do Rio Itajai,SC,2020,282,289.4699
+17,SC · Vale Do Itajai,SC,2020,523,477.1163
+18,SC · Meio Oeste,SC,2020,162,290.559
+19,SC · Serra Catarinense,SC,2020,37,134.4704
+1,PR · Macrorregional Norte,PR,2021,1523,1044.1785
+2,PR · Macrorregional Noroeste,PR,2021,2102,966.7999
+3,PR · Macrorregional Leste,PR,2021,1764,2518.6778
+4,PR · Macrorregiao Oeste,PR,2021,542,907.9284
+5,RS · Vales,RS,2021,253,529.2557
+6,RS · Sul,RS,2021,156,598.3743
+7,RS · Serra,RS,2021,250,651.0145
+8,RS · Norte,RS,2021,264,706.5865
+9,RS · Missioneira,RS,2021,257,507.6786
+10,RS · Metropolitana,RS,2021,2532,2657.1393
+11,RS · Centro-Oeste,RS,2021,209,590.1635
+12,SC · Sul,SC,2021,1175,493.2276
+13,SC · Planalto Norte E Nordeste,SC,2021,1190,612.2184
+14,SC · Grande Oeste,SC,2021,434,379.1628
+15,SC · Grande Florianopolis,SC,2021,554,550.3202
+16,SC · Foz Do Rio Itajai,SC,2021,318,301.7067
+17,SC · Vale Do Itajai,SC,2021,545,493.747
+18,SC · Meio Oeste,SC,2021,183,298.4987
+19,SC · Serra Catarinense,SC,2021,51,137.3343
+1,PR · Macrorregional Norte,PR,2022,1051,1043.137
+2,PR · Macrorregional Noroeste,PR,2022,2393,993.4574
+3,PR · Macrorregional Leste,PR,2022,1996,2459.7492
+4,PR · Macrorregiao Oeste,PR,2022,506,975.5475
+5,RS · Vales,RS,2022,276,519.2515
+6,RS · Sul,RS,2022,179,573.2548
+7,RS · Serra,RS,2022,291,628.0975
+8,RS · Norte,RS,2022,270,719.0267
+9,RS · Missioneira,RS,2022,339,522.6332
+10,RS · Metropolitana,RS,2022,2922,2515.5605
+11,RS · Centro-Oeste,RS,2022,182,579.5902
+12,SC · Sul,SC,2022,1181,516.5717
+13,SC · Planalto Norte E Nordeste,SC,2022,1088,637.7283
+14,SC · Grande Oeste,SC,2022,513,408.7513
+15,SC · Grande Florianopolis,SC,2022,605,608.0602
+16,SC · Foz Do Rio Itajai,SC,2022,330,329.5244
+17,SC · Vale Do Itajai,SC,2022,575,503.8392
+18,SC · Meio Oeste,SC,2022,182,305.8684
+19,SC · Serra Catarinense,SC,2022,72,144.3018
+1,PR · Macrorregional Norte,PR,2023,684,1056.7982
+2,PR · Macrorregional Noroeste,PR,2023,2902,1008.6346
+3,PR · Macrorregional Leste,PR,2023,2304,2501.2115
+4,PR · Macrorregiao Oeste,PR,2023,475,992.4991
+5,RS · Vales,RS,2023,314,526.7033
+6,RS · Sul,RS,2023,248,582.0943
+7,RS · Serra,RS,2023,348,638.0232
+8,RS · Norte,RS,2023,341,728.5988
+9,RS · Missioneira,RS,2023,399,529.1106
+10,RS · Metropolitana,RS,2023,3504,2560.209
+11,RS · Centro-Oeste,RS,2023,256,587.8905
+12,SC · Sul,SC,2023,1298,528.9901
+13,SC · Planalto Norte E Nordeste,SC,2023,1056,656.5873
+14,SC · Grande Oeste,SC,2023,606,417.7888
+15,SC · Grande Florianopolis,SC,2023,664,631.0186
+16,SC · Foz Do Rio Itajai,SC,2023,346,343.562
+17,SC · Vale Do Itajai,SC,2023,590,517.2705
+18,SC · Meio Oeste,SC,2023,204,310.9776
+19,SC · Serra Catarinense,SC,2023,80,146.5149
+1,PR · Macrorregional Norte,PR,2024,1271,1070.4594
+2,PR · Macrorregional Noroeste,PR,2024,3423,1023.8117
+3,PR · Macrorregional Leste,PR,2024,2727,2542.6737
+4,PR · Macrorregiao Oeste,PR,2024,560,1009.4508
+5,RS · Vales,RS,2024,342,534.1552
+6,RS · Sul,RS,2024,283,590.9338
+7,RS · Serra,RS,2024,373,647.9489
+8,RS · Norte,RS,2024,363,738.1709
+9,RS · Missioneira,RS,2024,435,535.588
+10,RS · Metropolitana,RS,2024,3898,2604.8575
+11,RS · Centro-Oeste,RS,2024,287,596.1908
+12,SC · Sul,SC,2024,1426,541.4085
+13,SC · Planalto Norte E Nordeste,SC,2024,1168,675.4463
+14,SC · Grande Oeste,SC,2024,715,426.8264
+15,SC · Grande Florianopolis,SC,2024,721,653.977
+16,SC · Foz Do Rio Itajai,SC,2024,407,357.5996
+17,SC · Vale Do Itajai,SC,2024,593,530.7018
+18,SC · Meio Oeste,SC,2024,242,316.0868
+19,SC · Serra Catarinense,SC,2024,88,148.7281
+1,PR · Macrorregional Norte,PR,2025,1474,1073.5912
+2,PR · Macrorregional Noroeste,PR,2025,3983,1029.6425
+3,PR · Macrorregional Leste,PR,2025,3335,2554.3737
+4,PR · Macrorregiao Oeste,PR,2025,554,1017.0252
+5,RS · Vales,RS,2025,387,534.3618
+6,RS · Sul,RS,2025,309,590.8798
+7,RS · Serra,RS,2025,437,648.5585
+8,RS · Norte,RS,2025,421,738.392
+9,RS · Missioneira,RS,2025,504,535.5873
+10,RS · Metropolitana,RS,2025,3969,2605.5078
+11,RS · Centro-Oeste,RS,2025,323,596.0848
+12,SC · Sul,SC,2025,1628,547.9859
+13,SC · Planalto Norte E Nordeste,SC,2025,1210,685.8604
+14,SC · Grande Oeste,SC,2025,799,431.4852
+15,SC · Grande Florianopolis,SC,2025,791,668.2061
+16,SC · Foz Do Rio Itajai,SC,2025,407,367.0668
+17,SC · Vale Do Itajai,SC,2025,659,538.3475
+18,SC · Meio Oeste,SC,2025,297,318.049
+19,SC · Serra Catarinense,SC,2025,102,149.1698

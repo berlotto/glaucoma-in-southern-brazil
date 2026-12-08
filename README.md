@@ -1,0 +1,131 @@
+# Glaucoma no Sul do Brasil: código e resultados da dissertação
+
+Este repositório reproduz os resultados da dissertação:
+
+> BERLOTTO JUNIOR, Sérgio Hilton. **Glaucoma no Sul do Brasil: modelagem espaço-temporal dos registros do SUS por macrorregião de saúde e projeção da demanda até 2050.** Dissertação (Mestrado em Saúde e Meio Ambiente) — Programa de Pós-Graduação em Saúde e Meio Ambiente, Universidade da Região de Joinville (UNIVILLE), Joinville, 2026. Orientador: Prof. Dr. Gilmar Sidnei Erzinger.
+
+O que está aqui:
+- todo o código que produz um número, uma tabela ou uma figura da dissertação, e só ele;
+- os resultados (CSV e PNG), para conferir sem reexecutar;
+- os manifestos que provam a procedência dos dados.
+
+Os dados não estão aqui. São públicos e se baixam com os próprios scripts (seção 3).
+
+O desfecho do estudo são **registros de atendimento do SUS e pacientes em tratamento**, não incidência nem prevalência de glaucoma.
+
+## 1. Conteúdo
+
+| Pasta ou arquivo | O que tem |
+|---|---|
+| `Metodologia/01_extracao/` | Extração: espelho imutável do DATASUS e do IBGE (`bruto/`) e camada filtrada de glaucoma |
+| `Metodologia/02_tratamento/` | Auditoria, laudos APAC, correção da idade do SIH, lista de procedimentos |
+| `Metodologia/03_base_analitica/` | População por faixa, cubo de glaucoma, catálogo de dados (`catalogo_dados/`: quadro de fontes, dicionário), orquestrador `rodar_tudo.py` |
+| `Metodologia/04_analises/04.02_*` a `04.19_*` | Uma pasta por análise: script, README, tabelas (`tab_*.csv`) e figuras (`fig_*.png`) |
+| `Metodologia/04_analises/rastreabilidade_dissertacao.csv` | Cada Tabela, Gráfico, Figura e Quadro da dissertação → script → comando → arquivo → SHA-256 |
+| `Metodologia/04_analises/conferir_figuras_dissertacao.py` | Confere, pelo SHA-256, se cada imagem do .docx é o PNG atual sob o número certo |
+| `Metodologia/comum/` | Módulos comuns e tabelas de referência (`data/`: municípios e município → macrorregião de saúde do DATASUS) |
+| `Metodologia/00_planejamento/planos/` | Regras de decisão pré-registradas e desvios do modelo espacial (`0010/008_*`), especificação do post hoc (`0013/000_especificacao.md`) e arquivos lidos ou gravados por passos do pipeline (`0003/`, `0007/`, `0009/`) |
+| `Metodologia/detalhamento.md` | Referência técnica do método: cada etapa, números de referência, limitações |
+| `procedencia/` | Manifestos do bruto (`bruto/<fonte>/manifest.jsonl`: URL, data, tamanho, SHA-256, registros) e da camada filtrada (`raw/sus/manifest.json`) |
+| `src/` | Só um pacote de apelidos: `python -m src.<nome>` encontra o código nas pastas numeradas |
+| `MAPA_PIPELINE.md`, `MAPA_PIPELINE.csv` | Os 53 passos, na ordem, com comando, entradas, saídas e o que alimentam na dissertação |
+| `DIFERENCAS.md` | O que difere do repositório de trabalho de onde esta cópia foi tirada |
+| `ambiente_R/` | Versões do R e do INLA e instalação |
+
+## 2. Instalação
+
+**Sistema:** Windows 11 64 bits (é onde tudo foi rodado). O código usa `pathlib`, mas o R/INLA e alguns caminhos padrão foram testados só no Windows.
+
+**Python 3.11** com [pipenv](https://pipenv.pypa.io/). O ambiente vem do `Pipfile.lock`, com as versões exatas:
+
+```bash
+pipenv sync
+```
+
+O lock inclui também pacotes do projeto de doutorado (xarray, earthaccess, cdsapi etc.) que estes scripts não usam. Ele foi mantido inteiro para o ambiente ser o mesmo da rodada testada.
+
+**R 4.5.3 com INLA 25.10.19:** ver `ambiente_R/README.md`. Só a análise 04.17 usa o R.
+
+**`pdftotext`** (poppler): só para `conferir_sakata`, que confere a tabela de prevalência contra o PDF do artigo.
+
+**Variáveis de ambiente:** copie `.env.example` para `.env` e preencha. Só `DATA_ROOT_DIR` é obrigatória: é a pasta onde ficam os dados baixados, as bases intermediárias e os temporários. Deixe-a fora do disco do sistema.
+
+## 3. Dados
+
+Todas as fontes são públicas. O endereço exato e a data de acesso de cada uma estão em `Metodologia/03_base_analitica/catalogo_dados/quadro_fontes.csv` (Quadro 1 da dissertação).
+
+| Fonte | Endereço | Comando |
+|---|---|---|
+| SIH/SUS (RD), SIA/SUS (PA, AM), CNES (PF, HB), SIGTAP | `ftp://ftp.datasus.gov.br/dissemin/publicos/` (SIHSUS/200801_, SIASUS/200801_, CNES/200508_) e `ftp://ftp2.datasus.gov.br/pub/sistemas/tup/downloads/` | `python -m src.bruto.datasus` |
+| Base territorial do DATASUS (município → região → macrorregião de saúde) | `ftp://ftp.datasus.gov.br/territorio/tabelas/` | `python -m src.bruto.base_territorial --conferir` |
+| IBGE: estimativas, Censos 2010 e 2022, malhas v3 (2022), projeções (revisão 2024) | `https://apisidra.ibge.gov.br/`, `https://servicodados.ibge.gov.br/api/v3/malhas/`, FTP de projeções | `python -m src.bruto.ibge` |
+| TabNet CNES e SIA (conferências externas) | `http://tabnet.datasus.gov.br/` | `python -m src.analises.oferta_cnes --baixar-tabnet`; `python -m src.analises.conferencia_externa_posthoc --baixar` |
+| Sakata et al. (2007), tabela 3 | PDF do artigo (Invest. Ophthalmol. Vis. Sci.) | `python -m src.bruto.literatura --arquivo <pdf> --id sakata_2007_iovs ...` |
+
+**Como conferir o que foi baixado:** cada arquivo é guardado byte a byte, como publicado, em `DATA_ROOT_DIR/bruto/<fonte>/`, só leitura, e ganha uma linha no `manifest.jsonl` com SHA-256 e número de registros. Para saber se o seu download é o mesmo usado na dissertação, compare o SHA-256 com os manifestos de `procedencia/`. O DATASUS republica arquivos de vez em quando; um arquivo republicado tem outro SHA-256 e entra no manifesto com versão maior, guardado em `_republicados/<data>/` sem apagar o original. Os scripts leem sempre a versão vigente (campo `arquivo` do manifesto). A dissertação usa o SIA de 2025-10 a 2026-08 republicado em 2026-11 e baixado em 2026-12-06 (versão 2 no manifesto de `procedencia/`).
+
+**Volume:**
+- espelho completo do DATASUS para RS, SC e PR: ~112 GB nas versões vigentes, ~123 GB com as versões republicadas guardadas;
+- o que a dissertação usa: ~48 GB (PA 2010–2026: 41,3 GB; AM: 3,6 GB; RD: 2,7 GB; CNES PF/HB de dezembro, 2016–2025: 0,4 GB; SIGTAP: 0,4 GB);
+- IBGE: 0,5 GB.
+
+`python -m src.bruto.datasus --sistema SIH SIA CNES SIGTAP` baixa tudo o que falta desses sistemas.
+
+**Limite de portabilidade:** o `manifest.json` da camada filtrada (`procedencia/raw/sus/manifest.json`) grava o caminho absoluto de cada shard na máquina onde a extração foi feita, e a validação V2 do `rodar_tudo` confere que esse arquivo existe. Numa extração nova, o manifesto novo terá os caminhos da sua máquina. O de `procedencia/` serve para conferir competências, registros lidos e registros no FTP, não para ser reutilizado.
+
+## 4. Ordem de execução
+
+A ordem completa, com comandos, entradas e saídas, está em `MAPA_PIPELINE.md`. Os comandos rodam na raiz desta pasta: `pipenv run python -m src.<nome>`; no Windows, com `PYTHONIOENCODING=utf-8`.
+
+1. **Extração:**
+   - `src.bruto.datasus`, `src.bruto.ibge`, `src.bruto.base_territorial --conferir` e `src.bruto.literatura`;
+   - depois a camada filtrada: `src.extract_sus --start-ano 2010 --end-ano 2026` e `src.extract_populacao_ibge`.
+2. **Preparação de dois insumos** (não há script para isso; ver as notas a seguir):
+   1. copie `bruto/ibge/malhas/municipios_PR.geojson`, `municipios_SC.geojson` e `municipios_RS.geojson` para `DATA_ROOT_DIR/processed/malhas_ibge/41_municipio.geojson`, `42_municipio.geojson` e `43_municipio.geojson`;
+   2. na primeira construção, providencie `DATA_ROOT_DIR/processed/glaucoma_cubo_meta.json` (ver a nota sobre o ciclo).
+3. **Validação e auditoria:** `src.rodar_tudo --de V1 --ate V2 [--sha256]` e `src.auditar_sus --amostra 0`.
+4. **Base e análises:**
+   ```bash
+   python -m src.rodar_tudo --de B1 --ate B1
+   python -m src.rodar_tudo --de A02a --ate A02a
+   python -m src.rodar_tudo --de B2 --ate B7
+   python -m src.rodar_tudo --de A02b --ate C2
+   python -m src.analises.modelo_espacial_posthoc
+   python -m src.analises.conferencia_externa_posthoc
+   ```
+5. **Conferência das figuras de uma versão da dissertação:**
+   ```bash
+   python Metodologia/04_analises/conferir_figuras_dissertacao.py <dissertacao.docx>
+   ```
+
+Cada script tem conferências contra referências independentes e sai com código 1 se uma falhar. O `rodar_tudo` para na primeira falha. A única falha conhecida e aceita é a da 04.11, conferência 3: laudo AM de Santa Catarina, por APAC sem laudo. Ela está documentada no README da análise e só é tolerada com a assinatura exata.
+
+### Duas dependências que o `rodar_tudo` não resolve sozinho
+
+- **O ciclo B2 ↔ A02a ↔ cubo.**
+  - O extrator por procedimento (B2) exige a varredura do CID no SIA (A02a) como referência.
+  - A A02a lê do metadado do cubo (`glaucoma_cubo_meta.json`, campo `proc_nome`) os nomes SIGTAP dos procedimentos.
+  - O cubo (B7) exige a saída do B2.
+
+  No repositório de trabalho, isso nunca apareceu porque `processed/` já existia. Numa construção do zero, o `glaucoma_cubo_meta.json` precisa existir antes da A02a. Na reprodução descrita na seção 5, ele foi copiado da base existente e conferido no fim: o regenerado tem os mesmos `proc_nome`. Sem essa base, a saída é rodar o cubo uma vez sem a definição por procedimento, o que o código atual não permite: é uma limitação registrada.
+- **O cache de malhas.** `processed/malhas_ibge/` era gravado pelo painel interativo do repositório de trabalho, que não está nesta cópia. O conteúdo é idêntico, byte a byte, às malhas do bruto (passo 2 acima).
+
+## 5. Tempo, disco e reprodução
+
+<<REPRODUCAO>>
+
+## 6. O que é determinístico
+
+- **Extração e base:** determinísticas. Os mesmos arquivos do bruto dão os mesmos CSV e Parquet.
+- **Análises 04.02 a 04.16, 04.18, 04.19 e catálogo:** determinísticas. Reamostragens (bootstrap em blocos da 04.10, permutações) usam semente fixa.
+- **Modelo espacial (04.17, R/INLA):** **não** é determinístico entre rodadas.
+  - A variação aparece na 3ª casa decimal; por exemplo, a probabilidade posterior da fração do estado no modelo aditivo ficou entre 0,691 e 0,705 em rodadas repetidas.
+  - Ela não muda a classificação das macrorregiões nem as decisões das hipóteses (H0 rejeitada; H1 pela regra pré-registrada no modelo de referência).
+  - Os CSV e as figuras da 04.17 nesta cópia são os da rodada citada na dissertação.
+
+## 7. Origem
+
+- **Repositório de trabalho:** esta cópia foi tirada do `masters-thesis` (privado), commit `2ce7452516e15827f879c6dc98187b612ed2a4cb` (2026-12-06, plano 0018: janela analítica na lista de procedimentos e em mais quatro leitores).
+- **Hashes de commit nos documentos:** são desse repositório, onde está o histórico completo (planos, registro de mudanças, versões anteriores das figuras).
+- **Diferenças em relação à origem:** `DIFERENCAS.md`.
+- **Licença:** ainda não definida. O repositório, o DOI e a licença estão no `CITATION.cff`, marcados como "a preencher pelo pesquisador".

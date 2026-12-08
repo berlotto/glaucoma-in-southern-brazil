@@ -1,0 +1,10 @@
+etapa;descricao;entrada;excluidos;motivo_exclusao;saida;fecha
+A;Registros nos arquivos SIH/RD e SIA/PA de RS, SC e PR, 2010-01 a 2026-08;1312619478;0;;1312619478;True
+B;Lidos pelo extrator (prova de leitura);1312619478;0;não lidos;1312619478;True
+C;"Com CID de glaucoma (H40, H42, Q15.0; principal ou secundário)";1312619478;1309790682;sem CID de glaucoma;2828796;True
+D;SIA sem CID de glaucoma com procedimento específico de glaucoma;2476798;2208;BPA consolidado (sem paciente);2474590;True
+E;Base da definição ampliada (C + D);5303386;0;;5303386;True
+F;Residência no Sul;5303386;10688;residência fora do Sul ou ignorada;5292698;True
+G;Registros 2010–2025 (base descritiva);5292698;424674;2026 (ano incompleto, sem população);4868024;True
+P1;Pacientes em tratamento: APAC distintas por competência, residência no Sul, 2010–2026;2123954;0;;2123954;True
+P2;APAC-mês na janela do modelo, 2016–2025;2123954;385210;2010–2015 (198.944) e 2026 (186.266);1738744;True

@@ -1,0 +1,41 @@
+fonte;uf;macrorregiao;nome;n;km_mediana;km_p90;km_media;pct_mesmo_municipio
+apac;PR;PR-4105;PR · Macrorregional Norte;36063;23,06;72,27;29,01;39,79
+apac;PR;PR-4106;PR · Macrorregional Noroeste;104619;16,24;90,63;31,22;48,46
+apac;PR;PR-4107;PR · Macrorregional Leste;84321;0,0;60,92;17,95;66,87
+apac;PR;PR-4108;PR · Macrorregiao Oeste;18493;29,1;69,8;35,88;42,97
+apac;RS;RS-4308;RS · Vales;11190;24,72;63,78;30,87;21,87
+apac;RS;RS-4309;RS · Sul;8526;0,0;85,49;35,79;52,01
+apac;RS;RS-4310;RS · Serra;12147;37,5;68,44;37,96;25,31
+apac;RS;RS-4311;RS · Norte;11685;40,34;82,3;41,4;26,79
+apac;RS;RS-4312;RS · Missioneira;14072;36,15;93,46;42,9;27,82
+apac;RS;RS-4313;RS · Metropolitana;123886;0,0;41,43;15,62;57,34
+apac;RS;RS-4314;RS · Centro-Oeste;8689;70,18;154,03;78,65;11,91
+apac;SC;SC-4210;SC · Sul;50;112,89;185,79;125,4;0,0
+apac;SC;SC-4211;SC · Planalto Norte E Nordeste;65;154,14;249,21;165,25;0,0
+apac;SC;SC-4213;SC · Grande Oeste;28;465,38;513,17;459,55;0,0
+apac;SC;SC-4214;SC · Grande Florianopolis;779;0,0;41,27;14,29;50,32
+apac;SC;SC-4215;SC · Foz Do Rio Itajai;166;0,0;71,65;17,9;53,61
+apac;SC;SC-4216;SC · Vale Do Itajai;1238;0,0;0,0;5,02;94,1
+apac;SC;SC-4217;SC · Meio Oeste;20;270,78;366,61;298,11;0,0
+apac;SC;SC-4218;SC · Serra Catarinense;24;187,06;187,06;188,01;0,0
+apac;Sul;Sul;Sul;436061;0,0;69,14;26,07;50,47
+sih;PR;PR-4105;PR · Macrorregional Norte;667;33,5;90,8;36,16;40,93
+sih;PR;PR-4106;PR · Macrorregional Noroeste;215;144,94;432,8;195,04;30,7
+sih;PR;PR-4107;PR · Macrorregional Leste;1371;0,0;79,06;26,67;57,04
+sih;PR;PR-4108;PR · Macrorregiao Oeste;88;85,28;477,3;192,18;23,86
+sih;RS;RS-4308;RS · Vales;53;111,81;175,97;106,78;11,32
+sih;RS;RS-4309;RS · Sul;12;263,3;352,34;253,1;0,0
+sih;RS;RS-4310;RS · Serra;15;90,62;110,93;74,81;33,33
+sih;RS;RS-4311;RS · Norte;28;51,37;322,08;85,65;21,43
+sih;RS;RS-4312;RS · Missioneira;17;110,35;407,09;199,42;11,76
+sih;RS;RS-4313;RS · Metropolitana;198;20,35;84,88;31,49;38,89
+sih;RS;RS-4314;RS · Centro-Oeste;58;75,24;317,63;133,6;1,72
+sih;SC;SC-4210;SC · Sul;202;125,55;180,86;129,43;0,0
+sih;SC;SC-4211;SC · Planalto Norte E Nordeste;185;150,72;234,67;153,84;1,62
+sih;SC;SC-4213;SC · Grande Oeste;100;459,17;503,55;440,06;1,0
+sih;SC;SC-4214;SC · Grande Florianopolis;492;16,51;37,0;17,03;31,3
+sih;SC;SC-4215;SC · Foz Do Rio Itajai;151;71,65;86,47;71,99;0,66
+sih;SC;SC-4216;SC · Vale Do Itajai;119;88,35;125,87;87,53;1,68
+sih;SC;SC-4217;SC · Meio Oeste;101;256,43;333,53;248,65;1,98
+sih;SC;SC-4218;SC · Serra Catarinense;30;173,01;187,06;158,31;0,0
+sih;Sul;Sul;Sul;4102;31,62;204,87;74,9;34,18

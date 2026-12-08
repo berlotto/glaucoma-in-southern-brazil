@@ -1,0 +1,9 @@
+"medida","valor"
+"Moran I dos resíduos de Pearson médios por área",-0.0643876341700317
+"p (permutação, 999, unilateral I ≥ observado)",0.507
+"E[I] sob H0",-0.0555555555555556
+"células com y fora do IC 95% preditivo",8
+"células com p preditivo < 0,025 ou > 0,975",8
+"células com falha de CPO",0
+"PIT: p do teste de Kolmogorov-Smirnov contra uniforme",0.0170775555156614
+"LCPO",6.46006531349846

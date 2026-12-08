@@ -1,0 +1,5 @@
+cod_idade;faixa_extrator;faixa_correta;registros
+2;0-17 anos;0-17 anos;90
+2;18+ (errado);0-17 anos;38
+3;0-17 anos;0-17 anos;478
+5;0-17 anos;80+ anos;1
