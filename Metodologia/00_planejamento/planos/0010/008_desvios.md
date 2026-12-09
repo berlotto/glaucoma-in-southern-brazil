@@ -1,5 +1,7 @@
 # 008 — Desvios de implementação em relação a `008_regras_decisao.md`
 
+> **Nota da cópia (versão final da metodologia):** os hashes de commit citados neste texto são do repositório de trabalho `masters-thesis`, onde está o histórico; esta cópia foi tirada dele (ver `README.md` na raiz).
+
 **Nenhuma regra de decisão foi alterada.** Este arquivo registra o que a execução precisou fazer e as regras não diziam, e o que se mostrou frágil.
 
 ## Ambiente
@@ -45,3 +47,17 @@ O intervalo da fração no tipo IV é estreito (0,44 a 0,48) porque a média dos
    - na janela 2016–2025, a fração do IV só depende do intercepto, do efeito de estado e do componente de área;
    - **o intervalo encolhe porque a superdispersão some** (tamanho da binomial negativa de cerca de 10 no aditivo para milhares no IV): com ruído quase Poisson e contagens grandes, os log-riscos médios ficam determinados com erro pequeno;
    - nas subjanelas (2016–2018, 2023–2025), δ entra de verdade.
+
+## Acréscimo de 2026-12-08 (plano 0020; o texto acima não foi reescrito)
+
+**Correção de uma descrição da variação do INLA entre rodadas.** A frase "a variação aparece na 3ª casa decimal" estava em dois lugares: no README da cópia pública (seção 6, publicada em `14b6e70`) e em `planos/0012/005_reprodutibilidade.md`. A reprodução pela versão publicada (plano 0019) mostrou diferenças já na 2ª casa (P(fração < 0,5) do aditivo 0,705 × 0,691). A frase era uma descrição empírica, e não uma regra de decisão: as regras deste plano (`008_regras_decisao.md`) não mudam, e nenhuma decisão mudou.
+
+**Redação nova** (README da cópia, `0012/005`, `detalhamento.md`, README da 04.17 e dissertação v11.7): o ajuste é praticamente idêntico entre rodadas (o WAIC do modelo aditivo difere na 3ª casa decimal), e as quantidades calculadas das 1.000 amostras da posterior variam na 2ª ou na 3ª casa, na ordem do erro de Monte Carlo de 1.000 amostras: P(fração do estado < 0,5) do aditivo foi de 0,705 numa rodada e de 0,691 em outra, com erro-padrão de cerca de 0,015 (√(p(1−p)/1000)). As decisões e a classificação dos dois modelos principais foram as mesmas em todas as rodadas; o SC · Vale do Itajaí (P(RR > 1) = 0,941 no aditivo, a 1,2 erro-padrão de 0,95) é a exceção perto do limiar, em que a classe poderia mudar. A outra classe de saída que varia é a posição dos rótulos do Gráfico 18 (`04.07/fig13b`, `adjustText`).
+
+## Acréscimo de 2026-12-08 (plano 0021; o texto acima não foi reescrito)
+
+**Correção da redação do acréscimo do plano 0020.** A primeira frase da redação acima, sobre o ajuste entre rodadas, não vale para todos os modelos: o próprio plano 0020 mediu diferenças no ajuste de parte deles (`planos/0020/000_resumo.md`). A leitura correta é que, com a semente fixa, a amostragem se repete quando o ajuste se repete; a variação das quantidades amostradas vem da mudança do ajuste em parte dos modelos, propagada à amostragem. Nenhuma decisão muda.
+
+**Redação nova** (README da cópia, `detalhamento.md`, README da 04.17 e dissertação v11.8, seção 6.9): o ajuste muda pouco entre rodadas em parte dos modelos: no aditivo, os hiperparâmetros variam até 0,3% (mediana) e o WAIC, na 3ª casa decimal; no modelo por região de saúde (69 áreas), até 5,7%; no modelo com interação do tipo IV (Knorr-Held IV), ajuste e amostras são idênticos. Com a semente fixa, essa mudança do ajuste se propaga às quantidades calculadas das 1.000 amostras da posterior, que variam na 2ª ou na 3ª casa; a variação não vem de um novo sorteio. P(fração do estado < 0,5) do aditivo foi de 0,705 numa rodada e de 0,691 em outra. A variação é da ordem do erro de Monte Carlo dessa amostragem (erro-padrão de cerca de 0,015, √(p(1−p)/1000)), e as decisões e a classificação dos dois modelos principais foram as mesmas em todas as rodadas; o SC · Vale do Itajaí (P(RR > 1) = 0,941 no aditivo, a 1,2 erro-padrão de 0,95) é a exceção perto do limiar, em que a classe poderia mudar. A outra classe de saída que varia é a posição dos rótulos do Gráfico 18 (`04.07/fig13b`, `adjustText`).
+
+**Fonte dos números:** plano 0020, HEAD × clone publicado `14b6e70` (`planos/0020/002_hiperparametros.txt`; resumo em `planos/0020/000_resumo.md`). Os hiperparâmetros e efeitos fixos vêm do ajuste (`summary.hyperpar`, `summary.fixed`). Maior diferença relativa da mediana: 0,29% no aditivo principal (precisão do termo temporal; Phi 0,11%) e 5,74% (Phi) no modelo de 69 regiões; nos modelos auxiliares, 4,07% (sem efeito de área) e 2,86% (sem efeito de estado); na s4a, 1,11%. WAIC: aditivo −0,006, Knorr-Held II +0,027, Knorr-Held III +0,136. Knorr-Held I, Knorr-Held IV e as outras 5 sensibilidades: 0,00% e WAIC igual; as quantidades amostradas do Knorr-Held IV também são iguais (`decomposicao_melhor_interacao.csv`). A comparação descreve a magnitude; a causa da mudança do ajuste segue como pergunta 16 ao estatístico.

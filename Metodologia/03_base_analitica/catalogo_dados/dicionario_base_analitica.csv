@@ -27,7 +27,7 @@ mes;glaucoma_pacientes_mun_faixa_mes;inteiro;Mês da competência;nome do arquiv
 pacientes;glaucoma_pacientes_mun_faixa_mes;inteiro;Pacientes em tratamento no mês = APAC distintas (PA_AUTORIZ) na competência;SIA PA_AUTORIZ, PA_DOCORIG (P/S), PA_PROC_ID;pessoas no mês;regra única para APAC com linhas divergentes no mês: menor idade, depois menor município (162 de 2.121.926 APAC-mês);sim;"1 vez por mês; até 12 vezes no ano; a mesma pessoa com duas APAC no mês contaria 2 (não verificado)"
 macrorregiao;tab_entrada_modelo;texto;Macrorregião de saúde de residência;04.11;<UF>-<código> (19);—;;
 ano;tab_entrada_modelo;inteiro;Ano;—;2016–2025;janela do modelo;;
-area;tab_entrada_modelo;inteiro;Índice da área no grafo de vizinhança (1–19) e número do mapa de referência (04.13);04.12;1–19;ordem do código da macrorregião;;
+area;tab_entrada_modelo;inteiro;Índice da área no grafo de vizinhança (1–19) e número da macrorregião no mapa de referência (Figura 1);04.12;1–19;ordem do código da macrorregião;;
 uf;tab_entrada_modelo;texto;UF da macrorregião;código;"RS; SC; PR";—;;
 nome;tab_entrada_modelo;texto;Nome da macrorregião;tabela do DATASUS;texto;—;;
 pacientes_mes;tab_entrada_modelo;inteiro;Soma, nos meses do ano, dos pacientes em tratamento no mês;04.11;pacientes-mês;Σ pacientes dos 12 meses;sim;até 12 vezes (uma por mês em tratamento): não é contagem de pessoas

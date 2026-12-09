@@ -71,7 +71,7 @@ V = [
      "sim", "1 vez por mês; até 12 vezes no ano; a mesma pessoa com duas APAC no mês contaria 2 (não verificado)"),
     ("macrorregiao", "tab_entrada_modelo", "texto", "Macrorregião de saúde de residência", "04.11", "<UF>-<código> (19)", "—", "", ""),
     ("ano", "tab_entrada_modelo", "inteiro", "Ano", "—", "2016–2025", "janela do modelo", "", ""),
-    ("area", "tab_entrada_modelo", "inteiro", "Índice da área no grafo de vizinhança (1–19) e número do mapa de referência (04.13)", "04.12", "1–19", "ordem do código da macrorregião", "", ""),
+    ("area", "tab_entrada_modelo", "inteiro", "Índice da área no grafo de vizinhança (1–19) e número da macrorregião no mapa de referência (Figura 1)", "04.12", "1–19", "ordem do código da macrorregião", "", ""),
     ("uf", "tab_entrada_modelo", "texto", "UF da macrorregião", "código", "RS; SC; PR", "—", "", ""),
     ("nome", "tab_entrada_modelo", "texto", "Nome da macrorregião", "tabela do DATASUS", "texto", "—", "", ""),
     ("pacientes_mes", "tab_entrada_modelo", "inteiro", "Soma, nos meses do ano, dos pacientes em tratamento no mês", "04.11", "pacientes-mês",

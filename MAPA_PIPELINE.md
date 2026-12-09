@@ -4,7 +4,7 @@ Caminhos relativos à raiz desta cópia, que tem a mesma estrutura do repositór
 
 **O que este mapa cobre:** tudo o que produz um número, uma tabela ou uma figura da dissertação v11.3, e nada além disso.
 
-**Tabela completa:** `MAPA_PIPELINE.csv`, com 53 linhas na ordem de execução. Colunas:
+**Tabela completa:** `MAPA_PIPELINE.csv`, com 54 linhas na ordem de execução. Colunas:
 - ordem;
 - etapa;
 - script;
@@ -70,7 +70,7 @@ flowchart TD
     O["04.13–04.16, 04.18, 04.19"]
   end
   CAT["Catálogo: quadro_fontes (Quadro 1),<br/>dicionário (Quadro 4, Tabela 23)"]
-  RAS["rastreabilidade + conferir_figuras_dissertacao<br/>(.docx só leitura)"]
+  RAS["rastreabilidade + conferir_figuras_dissertacao<br/>+ conferencia_dissertacao (.docx só leitura)"]
 
   FTP --> BD & BT & ES
   IBGE --> BI & EP
@@ -123,7 +123,7 @@ flowchart TD
    - as consultas ao TabNet (`--baixar-tabnet`, `--baixar`);
    - `auditar_sus`;
    - `bruto.auditoria`;
-   - a rastreabilidade e a conferência das figuras.
+   - a rastreabilidade e as conferências das figuras e dos números.
 4. **Insumos versionados no repositório que nenhum passo do mapa produz:**
    - `comum/data/municipios_sul.csv` e `comum/data/regioes_saude_sul.csv` (tabelas vendorizadas; a segunda tem procedência no bruto desde o plano 0014);
    - `04.05_validade/referencias_internacionais.csv` (literatura);
@@ -143,16 +143,16 @@ flowchart TD
 
 Calculado no repositório de trabalho (`fecho_dependencias.py`, que não faz parte desta cópia).
 
-**Código:** 65 arquivos.
-- 61 são do mestrado:
-  - os 53 passos do mapa, que somam 48 scripts distintos;
+**Código:** 66 arquivos.
+- 62 são do mestrado:
+  - os 54 passos do mapa, que somam 49 scripts distintos;
   - `sus_glaucoma_csv.py`, usado como biblioteca (`listar`, `cabecalho_dbf`);
   - `bruto/comum.py`;
   - 11 módulos de `comum/`: `config`, `estilo_graficos`, `manifest`, `municipios`, `pacientes_apac`, `populacao_ibge`, `procedimentos_glaucoma`, `regioes_saude`, `resource_guard`, `taxas_glaucoma`, `cartografia`.
 - 4 são do pacote apelido: `src/__init__.py`, `src/common/__init__.py`, `src/bruto/__init__.py` e `src/analises/__init__.py`.
 - **Nenhum arquivo do fecho vem de `doutorado/`, de `05_explorer/` ou de `legacy/`**, e todos os imports `src.*` resolvem. A conferência sai com código 0.
 
-**Dados lidos pelo nome:** 128 arquivos candidatos.
+**Dados lidos pelo nome:** 133 arquivos candidatos.
 - Quase todos são saídas de outros passos.
 - Os insumos versionados são os da lista do item 4 acima.
 
@@ -172,6 +172,7 @@ O rastreio de imports da rodada real foi feito na reprodução a partir desta c�
 |---|---|
 | `04_analises/04.01_janela_dados/` (`janela_dados.py`, `janela_dados_html.py`) | **Importa do doutorado** (`src.analises.relatorio_ozonio_estados` e `relatorio_ozonio_sintese`, estilos de HTML). Não alimenta nenhum elemento da v11.3: **fica fora do mapa e da cópia.** É o único script do mestrado com essa dependência. |
 | `comum/conferencia_v9.py` | Conferência dos números da v9 (plano 0011). Não produz resultado: fica fora. |
+| `comum/conferencia_dissertacao.py` | Conferência dos números de uma versão da dissertação (plano 0018; passo 54 desde o plano 0019). Não produz resultado, mas entra na cópia para que o leitor confira os números como confere as figuras. Lê o .docx só com a biblioteca padrão. Lê uma saída arquivada que o pipeline não regera: `04.04_taxas_idade/_definicao_cid/tab6_taxas_uf_ano.csv` (taxa do PR em 2022 só por diagnóstico, citada no texto; plano 0007). |
 | `02_tratamento/sus_glaucoma_csv.py` | Entra só como biblioteca. A exportação completa em CSV não alimenta a dissertação. |
 | `03_base_analitica/glaucoma_mensal_sexo.py` | Exportação para uso externo: fora. |
 | `01_extracao/bruto/http.py` | INMET e TEMIS (fontes do doutorado): fora. Nenhum script do fecho o importa. |
@@ -257,3 +258,4 @@ O rastreio de imports da rodada real foi feito na reprodução a partir desta c�
 | 51 | orquestração | `Metodologia/03_base_analitica/rodar_tudo.py` | `python -m src.rodar_tudo  (B1 a C2; não roda a 04.17 post hoc, a conferência TabNet nem a rastreabilidade)` | todas | 0014 |
 | 52 | rastreabilidade | `Metodologia/comum/rastreabilidade.py` | `python -m src.common.rastreabilidade <dissertacao.docx>` | todas (mapa número → arquivo) | 0016 |
 | 53 | rastreabilidade | `Metodologia/04_analises/conferir_figuras_dissertacao.py` | `python Metodologia/04_analises/conferir_figuras_dissertacao.py <dissertacao.docx> [--pngs <pasta>]` | todas as 33 imagens | 0016 |
+| 54 | rastreabilidade | `Metodologia/comum/conferencia_dissertacao.py` | `python -m src.common.conferencia_dissertacao <dissertacao.docx> [--saida <csv>]` | todas as tabelas e quadros com saída de código; texto de 7.1, 7.3, 7.4, 7.14 a 7.19, Resumo e Abstract | 0018 |

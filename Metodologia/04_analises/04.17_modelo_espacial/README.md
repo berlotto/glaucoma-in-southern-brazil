@@ -127,6 +127,9 @@ O Rscript é chamado por `C:\Program Files\R\R-4.5.3\bin\Rscript.exe`, que pode 
 
 - **O que está modelado:** é registro de tratamento por APAC, não doença. RR > 1 quer dizer mais pacientes em tratamento registrados do que o esperado pela idade, relativo ao Sul. As 19 áreas dão pouca informação para separar o efeito de estado do componente espacial.
 - **Hiperparâmetros por modelo:** `saida/hiperparametros.csv`. Comparações e decisões: `saida/`.
+- **Reprodutibilidade entre rodadas (planos 0012, 0019, 0020 e 0021):** o INLA não é determinístico entre rodadas, com a mesma semente e `num.threads = 1:1`. O ajuste muda pouco entre rodadas em parte dos modelos: no aditivo, os hiperparâmetros variam até 0,3% (mediana) e o WAIC, na 3ª casa decimal; no modelo por região de saúde (69 áreas), até 5,7%; no modelo com interação do tipo IV (Knorr-Held IV), ajuste e amostras são idênticos. Com a semente fixa, essa mudança do ajuste se propaga às quantidades calculadas das 1.000 amostras da posterior, que variam na 2ª ou na 3ª casa; a variação não vem de um novo sorteio. P(fração do estado < 0,5) do aditivo foi de 0,705 numa rodada e de 0,691 em outra. A variação é da ordem do erro de Monte Carlo dessa amostragem (erro-padrão de cerca de 0,015, √(p(1−p)/1000)), e as decisões e a classificação dos dois modelos principais foram as mesmas em todas as rodadas; o SC · Vale do Itajaí (P(RR > 1) = 0,941 no aditivo, a 1,2 erro-padrão de 0,95) é a exceção perto do limiar, em que a classe poderia mudar. A outra classe de saída que varia é a posição dos rótulos do Gráfico 18 (`04.07/fig13b`, `adjustText`).
+  - Fonte dos números: plano 0020, HEAD × clone publicado `14b6e70` (`planos/0020/002_hiperparametros.txt`; resumo em `planos/0020/000_resumo.md`). Os hiperparâmetros e efeitos fixos vêm do ajuste (`summary.hyperpar`, `summary.fixed`). Maior diferença relativa da mediana: 0,29% no aditivo principal (precisão do termo temporal; Phi 0,11%) e 5,74% (Phi) no modelo de 69 regiões; nos modelos auxiliares, 4,07% (sem efeito de área) e 2,86% (sem efeito de estado); na s4a, 1,11%. WAIC: aditivo −0,006, Knorr-Held II +0,027, Knorr-Held III +0,136. Knorr-Held I, Knorr-Held IV e as outras 5 sensibilidades: 0,00% e WAIC igual; as quantidades amostradas do Knorr-Held IV também são iguais (`decomposicao_melhor_interacao.csv`). A comparação descreve a magnitude; a causa da mudança do ajuste segue como pergunta 16 ao estatístico.
+  - As saídas de `saida/` e `saida_posthoc/` são as da rodada citada na dissertação e foram mantidas.
 - **Dependências que ficam abertas:** o BYM2 não depende da prevalência nem da revisão clínica da lista. A exclusão do teste de provocação não atinge as APAC.
 
 ## Análises post hoc (plano 0013)
@@ -147,7 +150,7 @@ PYTHONIOENCODING=utf-8 pipenv run python -m src.analises.modelo_espacial_posthoc
 PYTHONIOENCODING=utf-8 pipenv run python -m src.analises.conferencia_externa_posthoc [--baixar]
 ```
 
-**Os modelos de referência foram reajustados** e variam na 3ª casa em relação a `saida/` (INLA não determinístico; `planos/0012/005`).
+**Os modelos de referência foram reajustados** e variam em relação a `saida/` (INLA não determinístico; ver "Reprodutibilidade entre rodadas" em "Limites").
 
 | Pergunta (parecer) | Resultado post hoc | Muda a leitura? |
 |---|---|---|
