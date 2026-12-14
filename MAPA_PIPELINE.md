@@ -2,9 +2,9 @@
 
 Caminhos relativos à raiz desta cópia, que tem a mesma estrutura do repositório de trabalho. Os comandos rodam na raiz, com o ambiente do `Pipfile.lock` (`pipenv run python -m src.<nome>`; prefixo `PYTHONIOENCODING=utf-8` no Windows). O "plano" é o do repositório de trabalho; os planos não estão nesta cópia, salvo os três citados no `README.md`.
 
-**O que este mapa cobre:** tudo o que produz um número, uma tabela ou uma figura da dissertação v11.3, e nada além disso.
+**O que este mapa cobre:** tudo o que produz um número, uma tabela ou uma figura da dissertação v11.3, e nada além disso. Desde o plano 0022, também o passo 55 (04.20, estatística descritiva e distribuição por macrorregião), que desde o plano 0023 gera as Tabelas 11 e 12 e o Gráfico 15. A coluna "alimenta" usa a numeração da v11.10 com a seção descritiva (plano 0023): tabelas a partir da antiga 11 + 2, gráficos a partir do antigo 15 + 1.
 
-**Tabela completa:** `MAPA_PIPELINE.csv`, com 54 linhas na ordem de execução. Colunas:
+**Tabela completa:** `MAPA_PIPELINE.csv`, com 55 linhas na ordem de execução. Colunas:
 - ordem;
 - etapa;
 - script;
@@ -67,9 +67,9 @@ flowchart TD
     Q["04.02–04.08<br/>qualidade, série, taxas, validade,<br/>desigualdade, 2020, definições"]
     P["04.09–04.11<br/>esperado, projeção, pacientes"]
     M["04.12 → 04.17 BYM2 (R/INLA)<br/>+ post hoc"]
-    O["04.13–04.16, 04.18, 04.19"]
+    O["04.13–04.16, 04.18, 04.19, 04.20"]
   end
-  CAT["Catálogo: quadro_fontes (Quadro 1),<br/>dicionário (Quadro 4, Tabela 23)"]
+  CAT["Catálogo: quadro_fontes (Quadro 1),<br/>dicionário (Quadro 4, Tabela 25)"]
   RAS["rastreabilidade + conferir_figuras_dissertacao<br/>+ conferencia_dissertacao (.docx só leitura)"]
 
   FTP --> BD & BT & ES
@@ -118,12 +118,13 @@ flowchart TD
 
    Na cópia, isso vira um passo de preparação documentado (copiar os três arquivos do bruto com o nome do cache), sem mudar código.
 3. **Fora do `rodar_tudo`, mas no mapa:**
-   - `modelo_espacial_posthoc` (com `bym2_posthoc.R`), que gera o Gráfico 24 e as linhas post hoc das Tabelas 19 e 20;
+   - `modelo_espacial_posthoc` (com `bym2_posthoc.R`), que gera o Gráfico 25 e as linhas post hoc das Tabelas 21 e 22;
    - `conferencia_externa_posthoc`;
    - as consultas ao TabNet (`--baixar-tabnet`, `--baixar`);
    - `auditar_sus`;
    - `bruto.auditoria`;
    - a rastreabilidade e as conferências das figuras e dos números.
+   - a 04.20 (passo 55, plano 0022), que só lê saídas de outros passos.
 4. **Insumos versionados no repositório que nenhum passo do mapa produz:**
    - `comum/data/municipios_sul.csv` e `comum/data/regioes_saude_sul.csv` (tabelas vendorizadas; a segunda tem procedência no bruto desde o plano 0014);
    - `04.05_validade/referencias_internacionais.csv` (literatura);
@@ -143,22 +144,22 @@ flowchart TD
 
 Calculado no repositório de trabalho (`fecho_dependencias.py`, que não faz parte desta cópia).
 
-**Código:** 66 arquivos.
-- 62 são do mestrado:
-  - os 54 passos do mapa, que somam 49 scripts distintos;
+**Código:** 67 arquivos.
+- 63 são do mestrado:
+  - os 55 passos do mapa, que somam 50 scripts distintos;
   - `sus_glaucoma_csv.py`, usado como biblioteca (`listar`, `cabecalho_dbf`);
   - `bruto/comum.py`;
   - 11 módulos de `comum/`: `config`, `estilo_graficos`, `manifest`, `municipios`, `pacientes_apac`, `populacao_ibge`, `procedimentos_glaucoma`, `regioes_saude`, `resource_guard`, `taxas_glaucoma`, `cartografia`.
 - 4 são do pacote apelido: `src/__init__.py`, `src/common/__init__.py`, `src/bruto/__init__.py` e `src/analises/__init__.py`.
 - **Nenhum arquivo do fecho vem de `doutorado/`, de `05_explorer/` ou de `legacy/`**, e todos os imports `src.*` resolvem. A conferência sai com código 0.
 
-**Dados lidos pelo nome:** 133 arquivos candidatos.
+**Dados lidos pelo nome:** 138 arquivos candidatos.
 - Quase todos são saídas de outros passos.
 - Os insumos versionados são os da lista do item 4 acima.
 
-**Pacotes de terceiros (Python):** adjustText, python-dotenv, geopandas, matplotlib, networkx, numpy, openpyxl, pandas, psutil, pyarrow, pyproj, pyreaddbc, pysus, requests, scipy, statsmodels.
+**Pacotes de terceiros (Python):** adjustText, python-dotenv, geopandas, matplotlib, networkx, numpy, openpyxl, pandas, psutil, pyarrow, pyproj, pyreaddbc, pysus, requests, scipy, shapely (desde o plano 0022, na área da 04.13), statsmodels.
 
-**R:** INLA. O `sn` não é chamado pelos scripts, mas foi instalado com o INLA e consta do `sessionInfo()`.
+**R:** INLA; a 04.20 chama o `shapiro.test` do R base (pacote `stats`) só para conferir o Shapiro–Wilk (plano 0022). O `sn` não é chamado pelos scripts, mas foi instalado com o INLA e consta do `sessionInfo()`.
 
 **Programa externo:** `pdftotext` (poppler), só no `conferir_sakata`.
 
@@ -209,10 +210,10 @@ O rastreio de imports da rodada real foi feito na reprodução a partir desta c�
 | 2 | extração | `Metodologia/01_extracao/bruto/datasus.py` | `python -m src.bruto.datasus --conferir` | Tabela 5 (etapa 1 conferida contra o cabeçalho) | 0006 |
 | 3 | extração | `Metodologia/01_extracao/bruto/ibge.py` | `python -m src.bruto.ibge ; python -m src.bruto.ibge --apenas projecao_2024` | Tabelas 3 e 4; Figuras 1, 3 a 8 (malha); denominadores de todas as taxas | 0006 |
 | 4 | extração | `Metodologia/01_extracao/bruto/base_territorial.py` | `python -m src.bruto.base_territorial --conferir` | Quadro 1; procedência de COMUM_DATA_DIR/regioes_saude_sul.csv (Tabela 4, Figura 1, todo resultado por macrorregião) | 0014 |
-| 5 | extração | `Metodologia/01_extracao/bruto/literatura.py` | `python -m src.bruto.literatura --arquivo <pdf> --id sakata_2007_iovs --origem "<origem>" --referencia "<referência>" --sha256-prefixo b8a0e9d792a7595f` | Tabela 13 e cenários da projeção (prevalência por faixa etária) | 0011 |
+| 5 | extração | `Metodologia/01_extracao/bruto/literatura.py` | `python -m src.bruto.literatura --arquivo <pdf> --id sakata_2007_iovs --origem "<origem>" --referencia "<referência>" --sha256-prefixo b8a0e9d792a7595f` | Tabela 15 e cenários da projeção (prevalência por faixa etária) | 0011 |
 | 6 | extração | `Metodologia/01_extracao/extract_sus.py` | `python -m src.extract_sus --start-ano 2010 --end-ano 2026 ; python -m src.extract_sus --fonte SIH --start-ano 2010 --end-ano 2026 --revalidar-ftp` | Tabela 5; cubo (todas as análises de registros) | 0012 |
 | 7 | extração | `Metodologia/01_extracao/extract_populacao_ibge.py` | `python -m src.extract_populacao_ibge` | glaucoma_pop_mun do cubo (população por município) | 0006 |
-| 8 | extração (conferência TabNet) | `Metodologia/04_analises/04.19_oferta_cnes/oferta_cnes.py` | `python -m src.analises.oferta_cnes --baixar-tabnet` | Quadro 1; referência independente da 04.19 (Figura 8, Tabela 21, Gráfico 25) | 0012 |
+| 8 | extração (conferência TabNet) | `Metodologia/04_analises/04.19_oferta_cnes/oferta_cnes.py` | `python -m src.analises.oferta_cnes --baixar-tabnet` | Quadro 1; referência independente da 04.19 (Figura 8, Tabela 23, Gráfico 26) | 0012 |
 | 9 | extração (conferência TabNet) | `Metodologia/04_analises/04.17_modelo_espacial/conferencia_externa_posthoc.py` | `python -m src.analises.conferencia_externa_posthoc --baixar` | Quadro 1; conferência externa de RS 2016 e PR · Norte 2022–2023 (seção do modelo espacial) | 0013 |
 | 10 | extração (auditoria) | `Metodologia/01_extracao/bruto/auditoria.py` | `python -m src.bruto.auditoria` | Quadro 1 (procedência) | 0006 |
 | 11 | tratamento e auditoria | `Metodologia/02_tratamento/auditar_sus.py` | `python -m src.auditar_sus  (sem rede: --amostra 0)` | Tabela 5 (correção do plano 0003) | 0006 |
@@ -223,39 +224,40 @@ O rastreio de imports da rodada real foi feito na reprodução a partir desta c�
 | 16 | base analítica | `Metodologia/02_tratamento/lista_procedimentos_glaucoma.py` | `python -m src.lista_procedimentos_glaucoma` | Quadro 3; definição de caso (lida por comum/procedimentos_glaucoma.py);  | 0007 (pela docstring; commit sem número de plano) |
 | 17 | base analítica | `Metodologia/02_tratamento/apac_glaucoma_laudos.py` | `python -m src.apac_glaucoma_laudos --workers 3` | 04.09 e 04.11 (conferência com o laudo) | 0008 |
 | 18 | base analítica | `Metodologia/02_tratamento/conferir_idade_sih.py` | `python -m src.conferir_idade_sih --workers 4` | cubo (idade do SIH corrigida) | 0009 |
-| 19 | base analítica | `Metodologia/03_base_analitica/build_populacao_idade.py` | `python -m src.build_populacao_idade` | denominadores de todas as taxas (Gráficos 11–16, Figuras 3–5, Tabelas 11, 13) | 0007 (pela docstring; commit sem número de plano) |
+| 19 | base analítica | `Metodologia/03_base_analitica/build_populacao_idade.py` | `python -m src.build_populacao_idade` | denominadores de todas as taxas (Gráficos 11–17, Figuras 3–5, Tabelas 11 a 13 e 15) | 0007 (pela docstring; commit sem número de plano) |
 | 20 | base analítica | `Metodologia/03_base_analitica/build_glaucoma_cubo.py` | `python -m src.build_glaucoma_cubo` | todas as análises de registros | 0011 |
 | 21 | análise | `Metodologia/04_analises/04.02_qualidade_registro/cobertura_por_instrumento.py` | `python -m src.analises.cobertura_por_instrumento` | Tabela 7 | 0009 |
 | 22 | análise | `Metodologia/04_analises/04.02_qualidade_registro/qualidade_registro.py` | `python -m src.analises.qualidade_registro` | Gráfico 1; Gráfico 2; Gráfico 3; Gráfico 4; Gráfico 6; Gráfico 7; Gráfico 8 | 0011 |
 | 23 | análise | `Metodologia/04_analises/04.03_serie_crua/serie_crua.py` | `python -m src.analises.serie_crua` | Gráfico 9; Gráfico 10 | 0011 |
 | 24 | análise | `Metodologia/04_analises/04.04_taxas_idade/taxas_idade.py` | `python -m src.analises.taxas_idade` | Gráfico 11; Gráfico 12 | 0011 |
 | 25 | análise | `Metodologia/04_analises/04.04_taxas_idade/projecao_ibge_60mais.py` | `python -m src.analises.projecao_ibge_60mais` | Tabela 3 | 0008 |
-| 26 | análise | `Metodologia/04_analises/04.05_validade/validade.py` | `python -m src.analises.validade` | Gráfico 13; Tabela 12; Tabela 12 (referências) | 0008 |
-| 27 | análise | `Metodologia/04_analises/04.06_desigualdade/desigualdade_territorial.py` | `python -m src.analises.desigualdade_territorial` | Figura 3; Gráfico 15; Figura 4 | 0009 |
-| 28 | análise | `Metodologia/04_analises/04.07_choque_2020/choque_2020.py` | `python -m src.analises.choque_2020` | Gráfico 17; Gráfico 18 | 0007 (pela docstring; commit sem número de plano) |
+| 26 | análise | `Metodologia/04_analises/04.05_validade/validade.py` | `python -m src.analises.validade` | Gráfico 13; Tabela 14; Tabela 14 (referências) | 0008 |
+| 27 | análise | `Metodologia/04_analises/04.06_desigualdade/desigualdade_territorial.py` | `python -m src.analises.desigualdade_territorial` | Figura 3; Gráfico 16; Figura 4 | 0009 |
+| 28 | análise | `Metodologia/04_analises/04.07_choque_2020/choque_2020.py` | `python -m src.analises.choque_2020` | Gráfico 18; Gráfico 19 | 0007 (pela docstring; commit sem número de plano) |
 | 29 | análise | `Metodologia/04_analises/04.09_atendimentos_esperados/conferir_sakata.py` | `python -m src.analises.conferir_sakata` | (insumo de outra etapa; texto) | 0011 |
-| 30 | análise | `Metodologia/04_analises/04.09_atendimentos_esperados/atendimentos_esperados.py` | `python -m src.analises.atendimentos_esperados` | Tabela 9; Tabela 11 (coluna % esp.); Tabela 13; Gráfico 19 | 0015 |
-| 31 | análise | `Metodologia/04_analises/04.10_projecao_demanda/projecao_demanda.py` | `python -m src.analises.projecao_demanda` | Tabela 14; Gráfico 20; Gráfico 22 | 0015 |
-| 32 | análise | `Metodologia/04_analises/04.10_projecao_demanda/validacao_projecao.py` | `python -m src.analises.validacao_projecao` | Tabela 15; Gráfico 21 | 0015 |
-| 33 | análise | `Metodologia/04_analises/04.11_pacientes_macrorregiao/pacientes_macrorregiao.py` | `python -m src.analises.pacientes_macrorregiao` | Figura 5; Gráfico 16 | 0009 |
+| 30 | análise | `Metodologia/04_analises/04.09_atendimentos_esperados/atendimentos_esperados.py` | `python -m src.analises.atendimentos_esperados` | Tabela 9; Tabela 13 (coluna % esp.); Tabela 15; Gráfico 20 | 0015 |
+| 31 | análise | `Metodologia/04_analises/04.10_projecao_demanda/projecao_demanda.py` | `python -m src.analises.projecao_demanda` | Tabela 16; Gráfico 21; Gráfico 23 | 0015 |
+| 32 | análise | `Metodologia/04_analises/04.10_projecao_demanda/validacao_projecao.py` | `python -m src.analises.validacao_projecao` | Tabela 17; Gráfico 22 | 0015 |
+| 33 | análise | `Metodologia/04_analises/04.11_pacientes_macrorregiao/pacientes_macrorregiao.py` | `python -m src.analises.pacientes_macrorregiao` | Figura 5; Gráfico 17 | 0009 |
 | 34 | análise | `Metodologia/04_analises/04.11_pacientes_macrorregiao/investigacao_sc_laudos.py` | `python -m src.analises.investigacao_sc_laudos` | (insumo de outra etapa; texto) | 0009 |
 | 35 | análise | `Metodologia/04_analises/04.12_insumos_bym2/insumos_bym2.py` | `python -m src.analises.insumos_bym2` | (insumo de outra etapa; texto) | 0010 |
 | 36 | análise | `Metodologia/04_analises/04.13_area_estudo/area_estudo.py` | `python -m src.analises.area_estudo` | Figura 1; Tabela 4 | 0010 |
-| 37 | análise | `Metodologia/04_analises/04.06_desigualdade/tabela_macrorregioes_consolidada.py` | `python -m src.analises.tabela_macrorregioes_consolidada` | Tabela 11 | 0011 |
+| 37 | análise | `Metodologia/04_analises/04.06_desigualdade/tabela_macrorregioes_consolidada.py` | `python -m src.analises.tabela_macrorregioes_consolidada` | Tabela 13 | 0011 |
 | 38 | análise | `Metodologia/04_analises/04.14_fluxo_selecao/fluxo_selecao.py` | `python -m src.analises.fluxo_selecao` | Tabela 5; Figura 2 | 0010 |
 | 39 | análise | `Metodologia/04_analises/04.08_definicao_caso/comparacao_definicoes.py` | `python -m src.analises.comparacao_definicoes` | Tabela 8; Gráfico 5 | 0011 |
-| 40 | análise | `Metodologia/04_analises/04.15_validacao_pacientes/validacao_pacientes.py` | `python -m src.analises.validacao_pacientes --workers 4` | Tabela 16 | 0010 |
-| 41 | análise | `Metodologia/04_analises/04.16_deslocamento/deslocamento.py` | `python -m src.analises.deslocamento --reler` | Figura 6; Tabela 17; Gráfico 23 | 0010 |
+| 40 | análise | `Metodologia/04_analises/04.15_validacao_pacientes/validacao_pacientes.py` | `python -m src.analises.validacao_pacientes --workers 4` | Tabela 18 | 0010 |
+| 41 | análise | `Metodologia/04_analises/04.16_deslocamento/deslocamento.py` | `python -m src.analises.deslocamento --reler` | Figura 6; Tabela 19; Gráfico 24 | 0010 |
 | 42 | análise | `Metodologia/04_analises/04.17_modelo_espacial/modelo_espacial.py` | `python -m src.analises.modelo_espacial` | Figura 7 | 0013 |
-| 43 | análise | `Metodologia/04_analises/04.17_modelo_espacial/bym2.R` | `Rscript bym2.R (chamado por src.analises.modelo_espacial; não rodar à mão)` | Tabela 18; Tabela 19; Tabela 19 (tipo IV); Tabela 20 | 0010 |
-| 44 | análise | `Metodologia/04_analises/04.17_modelo_espacial/modelo_espacial_posthoc.py` | `python -m src.analises.modelo_espacial_posthoc` | Gráfico 24 | 0013 |
-| 45 | análise | `Metodologia/04_analises/04.17_modelo_espacial/bym2_posthoc.R` | `Rscript bym2_posthoc.R (chamado por src.analises.modelo_espacial_posthoc; reutiliza funções do bym2.R)` | Tabela 19 (linhas post hoc); Tabela 20 (tipo IV e estabilidade) | 0013 |
+| 43 | análise | `Metodologia/04_analises/04.17_modelo_espacial/bym2.R` | `Rscript bym2.R (chamado por src.analises.modelo_espacial; não rodar à mão)` | Tabela 20; Tabela 21; Tabela 21 (tipo IV); Tabela 22 | 0010 |
+| 44 | análise | `Metodologia/04_analises/04.17_modelo_espacial/modelo_espacial_posthoc.py` | `python -m src.analises.modelo_espacial_posthoc` | Gráfico 25 | 0013 |
+| 45 | análise | `Metodologia/04_analises/04.17_modelo_espacial/bym2_posthoc.R` | `Rscript bym2_posthoc.R (chamado por src.analises.modelo_espacial_posthoc; reutiliza funções do bym2.R)` | Tabela 21 (linhas post hoc); Tabela 22 (tipo IV e estabilidade) | 0013 |
 | 46 | análise | `Metodologia/04_analises/04.17_modelo_espacial/conferencia_externa_posthoc.py` | `python -m src.analises.conferencia_externa_posthoc` | (insumo de outra etapa; texto) | 0013 |
 | 47 | análise | `Metodologia/04_analises/04.18_teste_sexo_codigo/teste_sexo_codigo.py` | `python -m src.analises.teste_sexo_codigo` | Tabela 10; Gráfico 14 | 0012 |
-| 48 | análise | `Metodologia/04_analises/04.19_oferta_cnes/oferta_cnes.py` | `python -m src.analises.oferta_cnes --reler` | Figura 8; Tabela 21; Gráfico 25; Texto (oferta CNES): correlações de Spearman | 0012 |
+| 48 | análise | `Metodologia/04_analises/04.19_oferta_cnes/oferta_cnes.py` | `python -m src.analises.oferta_cnes --reler` | Figura 8; Tabela 23; Gráfico 26; Texto (oferta CNES): correlações de Spearman | 0012 |
 | 49 | base analítica (catálogo) | `Metodologia/03_base_analitica/quadro_fontes.py` | `python -m src.quadro_fontes` | Quadro 1 | 0014 |
-| 50 | base analítica (catálogo) | `Metodologia/03_base_analitica/dicionario_base_analitica.py` | `python -m src.dicionario_base_analitica` | Quadro 4; Tabela 23 | 0009 |
+| 50 | base analítica (catálogo) | `Metodologia/03_base_analitica/dicionario_base_analitica.py` | `python -m src.dicionario_base_analitica` | Quadro 4; Tabela 25 | 0009 |
 | 51 | orquestração | `Metodologia/03_base_analitica/rodar_tudo.py` | `python -m src.rodar_tudo  (B1 a C2; não roda a 04.17 post hoc, a conferência TabNet nem a rastreabilidade)` | todas | 0014 |
 | 52 | rastreabilidade | `Metodologia/comum/rastreabilidade.py` | `python -m src.common.rastreabilidade <dissertacao.docx>` | todas (mapa número → arquivo) | 0016 |
-| 53 | rastreabilidade | `Metodologia/04_analises/conferir_figuras_dissertacao.py` | `python Metodologia/04_analises/conferir_figuras_dissertacao.py <dissertacao.docx> [--pngs <pasta>]` | todas as 33 imagens | 0016 |
-| 54 | rastreabilidade | `Metodologia/comum/conferencia_dissertacao.py` | `python -m src.common.conferencia_dissertacao <dissertacao.docx> [--saida <csv>]` | todas as tabelas e quadros com saída de código; texto de 7.1, 7.3, 7.4, 7.14 a 7.19, Resumo e Abstract | 0018 |
+| 53 | rastreabilidade | `Metodologia/04_analises/conferir_figuras_dissertacao.py` | `python Metodologia/04_analises/conferir_figuras_dissertacao.py <dissertacao.docx> [--pngs <pasta>]` | todas as 34 imagens | 0016 |
+| 54 | rastreabilidade | `Metodologia/comum/conferencia_dissertacao.py` | `python -m src.common.conferencia_dissertacao <dissertacao.docx> [--saida <csv>]` | todas as tabelas e quadros com saída de código; texto de 7.1, 7.3, 7.4, 7.11 (parágrafos da seção descritiva), 7.14 a 7.19, Resumo e Abstract | 0018 |
+| 55 | análise | `Metodologia/04_analises/04.20_descritiva_distribuicao/descritiva_distribuicao.py` | `python -m src.analises.descritiva_distribuicao [--docx <dissertacao.docx>]` | Tabelas 11 e 12; Gráfico 15; texto da 7.11 (superdispersão) | 0022 |

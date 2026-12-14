@@ -14,6 +14,15 @@
    b. população do Censo 2022 por UF (soma das macrorregiões) = total publicado pelo IBGE e = soma do bruto
       SIDRA 9514 (total, todas as idades) da UF;
    c. nenhum município sem macrorregião nem em duas.
+4. Área e densidade (plano 0022, tarefa 1), acrescentadas ao quadro (`area_km2`, `densidade_hab_km2`):
+   - área de cada município da malha municipal de 2022 (`bruto/ibge/malhas/municipios_<UF>.geojson`) sobre o
+     elipsoide GRS80 (SIRGAS 2000), `pyproj.Geod(ellps="GRS80").polygon_area_perimeter`: anel externo menos buracos;
+   - soma por macrorregião pela tabela territorial em uso; densidade = população do Censo 2022 ÷ área.
+   Conferências (podem falhar; o script sai com código 1):
+   d. soma por UF a menos de 0,1% da área oficial do IBGE (malha 2022) no PR e em SC. No RS a soma não inclui as
+      lagoas dos Patos e Mirim, que não pertencem a nenhum município: a diferença é reportada (informativa), junto
+      com a área do polígono da UF da mesma API de malhas;
+   e. valores arredondados = Tabela 4 da v11.10 (área em km² inteiros, densidade com uma casa, por macrorregião e total).
 
 Uso: python -m src.analises.area_estudo
 """
@@ -31,6 +40,8 @@ import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
 import pandas as pd
+from pyproj import Geod
+from shapely.geometry import Polygon
 
 from src.bruto.comum import BRUTO_DIR
 from src.common import cartografia as C
@@ -49,6 +60,56 @@ TONS = {  # 4 tons por estado (vermelho = RS, azul = SC, verde = PR, como COR_UF
     "PR": ["#A3CBAE", "#3F8556", "#DDEDE1", "#6FA77F"],
 }
 FAIXAS_60 = ["60-69 anos", "70-79 anos", "80+ anos"]
+# Área territorial oficial por UF, malha 2022 (IBGE, Anuário Estatístico; valores do prompt do plano 0022)
+AREA_OFICIAL_KM2 = {"PR": 199_298.981, "SC": 95_730.690, "RS": 281_707.151}
+TOL_AREA_UF = 0.001  # 0,1%
+# Tabela 4 da dissertação v11.10, na ordem do rótulo 1..19, e total (conferência e)
+V11_10_AREA = [34315, 43048, 80915, 41019, 24452, 49384, 18873, 37232, 34994, 33391, 70268, 9596, 14912, 15295, 7469,
+               1511, 11999, 18848, 16101]
+V11_10_AREA_TOTAL = 563624
+V11_10_DENS = ["57.2", "44.7", "67.4", "51.2", "36.3", "20.3", "62.6", "33.4", "24.6", "141.0", "14.2", "109.5", "99.3",
+               "56.1", "181.7", "536.8", "93.6", "33.7", "18.3"]
+V11_10_DENS_TOTAL = "53.1"
+GEOD = Geod(ellps="GRS80")
+
+
+def _area_anel(anel) -> float:
+    x, y = zip(*anel.coords)
+    return abs(GEOD.polygon_area_perimeter(x, y)[0])
+
+
+def area_km2(geom) -> float:
+    """Área geodésica (GRS80) de um polígono ou multipolígono em graus: anel externo menos buracos, em km²."""
+    partes = [geom] if isinstance(geom, Polygon) else list(geom.geoms)
+    return sum(_area_anel(p.exterior) - sum(_area_anel(i) for i in p.interiors) for p in partes) / 1e6
+
+
+def conferencias_area(q, area_mun_uf: dict, area_poligono_uf: dict) -> list[dict]:
+    out = []
+    for uf in ("PR", "SC"):
+        dif = area_mun_uf[uf] / AREA_OFICIAL_KM2[uf] - 1
+        out.append({"conferencia": f"d. área {uf}: soma dos municípios a menos de 0,1% da área oficial do IBGE (malha 2022)",
+                    "passou": abs(dif) < TOL_AREA_UF, "referencia": AREA_OFICIAL_KM2[uf], "obtido": round(area_mun_uf[uf], 3),
+                    "detalhe": f"diferença {100 * dif:+.4f}%", "tipo": "conferência"})
+    dif = area_mun_uf["RS"] - AREA_OFICIAL_KM2["RS"]
+    out.append({"conferencia": "d. área RS: soma dos municípios × área oficial (não inclui as lagoas dos Patos e Mirim)",
+                "passou": None, "referencia": AREA_OFICIAL_KM2["RS"], "obtido": round(area_mun_uf["RS"], 3),
+                "detalhe": f"diferença {dif:,.1f} km² ({100 * dif / AREA_OFICIAL_KM2['RS']:+.2f}%)", "tipo": "informativa"})
+    for uf in ("PR", "SC", "RS"):
+        d = area_poligono_uf[uf] / area_mun_uf[uf] - 1
+        out.append({"conferencia": f"d. área {uf}: polígono da UF (malhas v3, ufs_brasil.geojson) × soma dos municípios",
+                    "passou": None, "referencia": round(area_mun_uf[uf], 3), "obtido": round(area_poligono_uf[uf], 3),
+                    "detalhe": f"diferença {100 * d:+.3f}%", "tipo": "informativa"})
+    for i, r in enumerate(q.itertuples()):
+        a, d = round(r.area_km2), f"{r.densidade_hab_km2:.1f}"
+        out.append({"conferencia": f"e. {r.rotulo}. {r.codigo}: área e densidade = Tabela 4 da v11.10",
+                    "passou": a == V11_10_AREA[i] and d == V11_10_DENS[i], "referencia": f"{V11_10_AREA[i]}; {V11_10_DENS[i]}",
+                    "obtido": f"{a}; {d}", "detalhe": "", "tipo": "conferência"})
+    at = q.area_km2.sum()
+    dt = f"{q.populacao_censo_2022.sum() / at:.1f}"
+    out.append({"conferencia": "e. total: área e densidade = Tabela 4 da v11.10", "passou": round(at) == V11_10_AREA_TOTAL and dt == V11_10_DENS_TOTAL,
+                "referencia": f"{V11_10_AREA_TOTAL}; {V11_10_DENS_TOTAL}", "obtido": f"{round(at)}; {dt}", "detalhe": "", "tipo": "conferência"})
+    return out
 
 
 def conferencias(terr, malha_mun, pop22) -> list[dict]:
@@ -110,6 +171,8 @@ def main() -> int:
     pop22 = pop[pop.ano == 2022]
 
     conf = conferencias(terr, malha_mun, pop22)
+    for c in conf:
+        c["tipo"] = "conferência"
     pd.DataFrame(conf).to_csv(AQUI / "tab_conferencias.csv", sep=";", index=False)
     for c in conf:
         print(("✓" if c["passou"] else "✗"), c["conferencia"], "| ref", c["referencia"], "| obtido", c["obtido"], c["detalhe"] if not c["passou"] else "")
@@ -132,6 +195,26 @@ def main() -> int:
         "populacao_censo_2022": p.reindex(area.index).round(0).astype(int),
         "pct_60_mais_2022": (100 * p60 / p).reindex(area.index).round(1),
     }).sort_values("rotulo")
+
+    # área e densidade (plano 0022, tarefa 1)
+    malha_mun["area_km2"] = malha_mun.geometry.map(area_km2)
+    am = malha_mun.merge(terr[["municipio", "macrorregiao"]], on="municipio", how="left", validate="one_to_one")
+    if am.macrorregiao.isna().any():
+        raise SystemExit("✗ município da malha sem macrorregião no cálculo da área")
+    q["area_km2"] = am.groupby("macrorregiao").area_km2.sum().reindex(q.codigo).to_numpy().round(3)
+    q["densidade_hab_km2"] = (q.populacao_censo_2022 / q.area_km2).round(4)
+    area_mun_uf = {uf: float(malha_mun.loc[malha_mun.codarea.str[:2] == c, "area_km2"].sum()) for uf, c in COD_UF.items()}
+    ufs = gpd.read_file(BRUTO_DIR / "ibge" / "malhas" / "ufs_brasil.geojson")
+    area_pol_uf = {uf: area_km2(ufs.loc[ufs.codarea.astype(str) == c].geometry.iloc[0]) for uf, c in COD_UF.items()}
+    conf_area = conferencias_area(q, area_mun_uf, area_pol_uf)
+    conf += conf_area
+    pd.DataFrame(conf).to_csv(AQUI / "tab_conferencias.csv", sep=";", index=False)
+    for c in conf_area:
+        marca = "·" if c["tipo"] == "informativa" else ("✓" if c["passou"] else "✗")
+        print(marca, c["conferencia"], "| ref", c["referencia"], "| obtido", c["obtido"], c["detalhe"])
+    if not all(c["passou"] for c in conf_area if c["tipo"] == "conferência"):
+        print("✗ conferência da área falhou: parar e reportar (plano 0022). O quadro não foi regravado.")
+        return 1
     q.to_csv(AQUI / "tab_macrorregioes_referencia.csv", sep=";", decimal=",", index=False)
     tot = q.groupby("uf")[["municipios", "regioes_saude", "populacao_censo_2022"]].sum()
     print(q.to_string(index=False))

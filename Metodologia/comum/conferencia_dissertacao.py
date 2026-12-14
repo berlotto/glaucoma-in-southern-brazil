@@ -4,8 +4,10 @@ Adaptação do `conferencia_v9.py` (plano 0011), que fica como está, para a num
   - **as tabelas são achadas pelo CSV de rastreabilidade** (`04_analises/rastreabilidade_dissertacao.csv`): cada
     conferência é escrita para um arquivo de saída, e o número da tabela no .docx vem do CSV. Se a numeração mudar e o
     CSV for regerado, a conferência acompanha; se o arquivo não estiver no CSV, a tabela é dada como "sem rastreio";
-  - cobre todas as tabelas e quadros com saída de código (Tabelas 3, 4, 5, 7 a 21 e 23; Quadros 1, 3 e 4);
-  - texto: seções 7.1, 7.3 (os totais da janela: 30,5%, 44,7%, 14,5–67,9%, 0–98,5%), 7.4 e 7.14 a 7.19, Resumo e Abstract.
+  - cobre todas as tabelas e quadros com saída de código (numeração da v11.10 com a seção descritiva, plano 0023: Tabelas 3,
+    4, 5, 7 a 23 e 25; Quadros 1, 3 e 4); as Tabelas 11 e 12 (04.20) são lidas pelo cabeçalho;
+  - texto: seções 7.1, 7.3 (os totais da janela: 30,5%, 44,7%, 14,5–67,9%, 0–98,5%), 7.4, os parágrafos novos da 7.11
+    (plano 0023) e 7.14 a 7.19, Resumo e Abstract.
 
 Só **lê** o .docx (cópia em `DATA_ROOT_DIR/tmp/<nome>/`). O valor do documento é tirado da célula ou do texto (expressão
 regular) e comparado com a saída arredondada ao **mesmo número de casas que o documento mostra** (igual = o número do
@@ -239,15 +241,28 @@ def conferir(b) -> pd.DataFrame:
     T, t = tab("04.13_area_estudo/tab_macrorregioes_referencia.csv")
     if t:
         m = csv("04.13_area_estudo/tab_macrorregioes_referencia.csv").set_index("rotulo")
+        # colunas pelo cabeçalho (plano 0022: a v11.10 acrescentou área e densidade antes da coluna de 60+)
+        cab = [sem_acento(h).lower() for h in t[0]]
+        pos = {}
+        for col, chave in (("municipios", "municipios"), ("regioes_saude", "regioes de saude"), ("populacao_censo_2022", "populacao"),
+                           ("area_km2", "area"), ("densidade_hab_km2", "densidade"), ("pct_60_mais_2022", "60 anos")):
+            achou = [j for j, h in enumerate(cab) if h.startswith(chave)]
+            if achou:
+                pos[col] = achou[0]
         for r in t[1:]:
             if not r[0].isdigit():
-                c.add(T, "total: municípios", r[3], m.municipios.sum(), "04.13 (soma)")
-                c.add(T, "total: regiões de saúde", r[4], m.regioes_saude.sum(), "04.13 (soma)")
-                c.add(T, "total: população", r[5], m.populacao_censo_2022.sum(), "04.13 (soma)")
+                c.add(T, "total: municípios", r[pos["municipios"]], m.municipios.sum(), "04.13 (soma)")
+                c.add(T, "total: regiões de saúde", r[pos["regioes_saude"]], m.regioes_saude.sum(), "04.13 (soma)")
+                c.add(T, "total: população", r[pos["populacao_censo_2022"]], m.populacao_censo_2022.sum(), "04.13 (soma)")
+                if "area_km2" in pos:
+                    c.add(T, "total: área (km²)", r[pos["area_km2"]], m.area_km2.sum(), "04.13 (soma)")
+                if "densidade_hab_km2" in pos:
+                    c.add(T, "total: densidade (população ÷ área)", r[pos["densidade_hab_km2"]],
+                          m.populacao_censo_2022.sum() / m.area_km2.sum(), "04.13 (soma)")
                 continue
             x = m.loc[int(r[0])]
             c.add(T, f"{r[0]}. nome (sem acento: a base territorial do DATASUS não tem acento)", sem_acento(r[2]), sem_acento(str(x.macrorregiao)), "04.13")
-            for j, col in ((3, "municipios"), (4, "regioes_saude"), (5, "populacao_censo_2022"), (6, "pct_60_mais_2022")):
+            for col, j in pos.items():
                 c.add(T, f"{r[0]}. {col}", r[j], x[col], "04.13 tab_macrorregioes_referencia.csv")
     # Quadro 1 — fontes (catálogo): período usado das fontes do SUS e datas de acesso
     T, t = tab("03_base_analitica/catalogo_dados/quadro_fontes.csv")
@@ -355,7 +370,80 @@ def conferir(b) -> pd.DataFrame:
                 for k_, col in enumerate((v, i_, s_)):
                     c.add(T, f"{r[0][:30]}: {col}", vv[k_], x[col], "04.18 tab_resultados.csv")
             c.add(T, f"{r[0][:30]}: H0", r[4], "rejeitada" if str(x.h0_rejeitada) == "True" else "não rejeitada", "04.18 tab_resultados.csv")
-    # Tabela 11 — consolidada (04.06)
+    # Tabela 11 — por macrorregião, 2016–2025 (04.20; plano 0023): colunas pelo cabeçalho de duas linhas
+    T, t = tab("04.20_descritiva_distribuicao/tab_descritiva_macro_ano.csv")
+    if t:
+        da = csv("04.20_descritiva_distribuicao/tab_descritiva_macro_ano.csv").set_index(["variavel", "macrorregiao"])
+        ref = csv("04.13_area_estudo/tab_macrorregioes_referencia.csv").set_index("rotulo")
+        grupo = [sem_acento(h).lower() for h in t[0]]
+        medida = [sem_acento(h).lower() for h in t[1]]
+        cols = []  # (posição, variável, medida)
+        for j, (g_, m_) in enumerate(zip(grupo, medida)):
+            var = "a" if g_.startswith("pacientes") else "b" if g_.startswith("registros") else None
+            med = "mediana" if m_.startswith("mediana") else "minmax" if m_.startswith("minimo") else "cv" if m_.startswith("cv") else None
+            if var and med:
+                cols.append((j, var, med))
+        if len(cols) != 6:
+            c.add(T, "cabeçalho (6 colunas: mediana, mín.–máx. e CV de pacientes e registros)", None, len(cols), "cabeçalho do .docx")
+        for r in t[2:]:
+            if not r[0].isdigit():
+                continue
+            cd = ref.at[int(r[0]), "codigo"]
+            c.add(T, f"{r[0]}. UF", r[1], str(ref.at[int(r[0]), "uf"]), "04.13 (nº do mapa → UF)")
+            c.add(T, f"{r[0]}. nome (sem acento)", sem_acento(r[2]).lower(), sem_acento(str(ref.at[int(r[0]), "macrorregiao"])).lower(), "04.13 (nº do mapa → nome)")
+            for j, var, med in cols:
+                x = da.loc[(var, cd)]
+                rot = f"{r[0]}. {'pacientes' if var == 'a' else 'registros'}"
+                vv = re.findall(NUM, r[j])
+                if med == "mediana":
+                    c.add(T, f"{rot}: mediana", vv[0], x.mediana, "04.20 tab_descritiva_macro_ano.csv")
+                    c.add(T, f"{rot}: IIQ (q3 − q1)", vv[1] if len(vv) > 1 else None, x.q3 - x.q1, "04.20 tab_descritiva_macro_ano.csv")
+                elif med == "minmax":
+                    c.add(T, f"{rot}: mínimo", vv[0], x.minimo, "04.20 tab_descritiva_macro_ano.csv")
+                    c.add(T, f"{rot}: máximo", vv[1] if len(vv) > 1 else None, x.maximo, "04.20 tab_descritiva_macro_ano.csv")
+                else:
+                    c.add(T, f"{rot}: CV (%)", vv[0], x.cv_pct, "04.20 tab_descritiva_macro_ano.csv")
+    # Tabela 12 — distribuição entre as 19 macrorregiões, 2022–2024 (04.20; plano 0023): linhas e colunas pelos rótulos
+    T, t = tab("04.20_descritiva_distribuicao/tab_descritiva_entre_macros.csv")
+    if t:
+        de_ = csv("04.20_descritiva_distribuicao/tab_descritiva_entre_macros.csv").set_index("variavel")
+        di_ = csv("04.20_descritiva_distribuicao/tab_distribuicao.csv").set_index(["variavel", "escala"])
+        cab = [sem_acento(h).lower() for h in t[0]]
+        colv = {j: ("a" if h.startswith("pacientes") else "b" if h.startswith("registros") else "c" if h.startswith("pessoas esperadas") else None)
+                for j, h in enumerate(cab)}
+        colv = {j: v for j, v in colv.items() if v}
+        if sorted(colv.values()) != ["a", "b", "c"]:
+            c.add(T, "cabeçalho (pacientes, registros, pessoas esperadas)", None, str(sorted(colv.values())), "cabeçalho do .docx")
+        linhas12 = [("media", "entre", "media"), ("desvio-padrao", "entre", "dp"), ("mediana", "entre", "mediana"),
+                    ("intervalo interquartil", "entre", "iiq"), ("minimo", "entre", "minimo"), ("maximo", "entre", "maximo"),
+                    ("razao maximo/minimo", "entre", "razao_max_min"), ("coeficiente de variacao", "entre", "cv_pct"),
+                    ("assimetria, escala original", "entre", "assimetria"), ("assimetria, escala logaritmica", "log", "assimetria"),
+                    ("curtose em excesso, escala original", "entre", "curtose_excesso"),
+                    ("curtose em excesso, escala logaritmica", "log", "curtose_excesso"),
+                    ("shapiro–wilk, escala original", "original", "W"), ("shapiro–wilk, escala logaritmica", "log", "W")]
+        vistos = set()
+        for r in t[1:]:
+            rot = sem_acento(r[0]).lower()
+            # o rótulo mais longo que casa ("mediana" começa com "media")
+            achou = max(((k, fonte, col) for k, fonte, col in linhas12 if rot.startswith(k)), key=lambda z: len(z[0]), default=None)
+            if achou is None:
+                c.add(T, f"linha '{r[0]}'", r[0], "sem linha correspondente na saída", "04.20")
+                continue
+            k, fonte, col = achou
+            vistos.add(k)
+            for j, var in colv.items():
+                if fonte == "entre":
+                    c.add(T, f"{r[0]}: {var}", r[j], de_.at[var, col], "04.20 tab_descritiva_entre_macros.csv")
+                elif col == "W":
+                    vv = re.findall(NUM, r[j])
+                    c.add(T, f"{r[0]}: {var} W", vv[0], di_.at[(var, fonte), "W"], "04.20 tab_distribuicao.csv")
+                    c.add(T, f"{r[0]}: {var} p", vv[1] if len(vv) > 1 else None, di_.at[(var, fonte), "p"], "04.20 tab_distribuicao.csv")
+                else:
+                    c.add(T, f"{r[0]}: {var}", r[j], di_.at[(var, fonte), col], "04.20 tab_distribuicao.csv")
+        for k, _, _ in linhas12:
+            if k not in vistos:
+                c.add(T, f"linha esperada '{k}'", None, "está na saída", "04.20")
+    # Tabela 13 — consolidada (04.06)
     T, t = tab("04.06_desigualdade/tab_macrorregioes_consolidada.csv")
     if t:
         tc = csv("04.06_desigualdade/tab_macrorregioes_consolidada.csv", comment="#").set_index("rotulo")
@@ -376,7 +464,7 @@ def conferir(b) -> pd.DataFrame:
             c.add(T, f"{nm}: O/E pac. IC inf", oe[1], x.pac_oe_ic95_inf, "04.06 consolidada")
             c.add(T, f"{nm}: O/E pac. IC sup", oe[2], x.pac_oe_ic95_sup, "04.06 consolidada")
             c.add(T, f"{nm}: % esp.", r[7], x.pct_esperados_em_tratamento, "04.06 consolidada ← 04.09 tab_oe_externo")
-    # Tabela 12 — procedimentos e referências (04.05)
+    # Tabela 14 — procedimentos e referências (04.05)
     T, t = tab("04.05_validade/tab9_taxas_procedimento.csv")
     if t:
         tp = csv("04.05_validade/tab9_taxas_procedimento.csv").set_index("uf")
@@ -394,7 +482,7 @@ def conferir(b) -> pd.DataFrame:
                     continue
                 x = ri[(ri.pais == pais) & (ri.par_fig9 == col)]
                 c.add(T, f"{pais}: {col}", re.search(NUM, r[j]).group(0), x.valor_por_100mil.iloc[0] if len(x) else None, "04.05 referencias_internacionais.csv")
-    # Tabela 13 — 04.09
+    # Tabela 15 — 04.09
     e = csv("04.09_atendimentos_esperados/tab_esperado_uf_ano.csv").set_index(["uf", "ano"])
     T, t = tab("04.09_atendimentos_esperados/tab_esperado_uf_ano.csv")
     if t:
@@ -407,7 +495,7 @@ def conferir(b) -> pd.DataFrame:
                     c.add(T, f"{uf} 2025: pacientes por mês", r[j], e.at[(uf, 2025), "pacientes_mes_medio"], "04.09 tab_esperado_uf_ano.csv")
                 elif r[0].startswith("Pessoas"):
                     c.add(T, f"{uf} 2025: pessoas esperadas", r[j], e.at[(uf, 2025), "casos_esperados"], "04.09 tab_esperado_uf_ano.csv")
-    # Tabela 14 — 04.10
+    # Tabela 16 — 04.10
     p = csv("04.10_projecao_demanda/tab_projecao_2030_2040_2050.csv")
     pS = p[p.territorio == "Sul"]
     T, t = tab("04.10_projecao_demanda/tab_projecao_2030_2040_2050.csv")
@@ -425,7 +513,7 @@ def conferir(b) -> pd.DataFrame:
                 c.add(T, f"{a} {nome} IC inf", v[1], linha.inf, "04.10 tab_projecao")
                 c.add(T, f"{a} {nome} IC sup", v[2], linha.sup, "04.10 tab_projecao")
             c.add(T, f"{a} teto", r[4], cb.teto, "04.10 tab_projecao")
-    # Tabela 15 — 04.10 validação
+    # Tabela 17 — 04.10 validação
     v = csv("04.10_projecao_demanda/tab_validacao_fora_amostra.csv").set_index(["territorio", "modelo"])
     T, t = tab("04.10_projecao_demanda/tab_validacao_fora_amostra.csv")
     if t:
@@ -435,7 +523,7 @@ def conferir(b) -> pd.DataFrame:
                 x = re.findall(NUM, r[j].replace("−", "−"))
                 c.add(T, f"{r[0]} {mm}: MAPE", x[0], v.at[(terr[r[0]], mm), "mape_36_meses_pct"], "04.10 tab_validacao_fora_amostra.csv")
                 c.add(T, f"{r[0]} {mm}: erro 2025", x[1], v.at[(terr[r[0]], mm), "erro_2025_pct"], "04.10 tab_validacao_fora_amostra.csv")
-    # Tabela 16 — 04.15
+    # Tabela 18 — 04.15
     T, t = tab("04.15_validacao_pacientes/tab_efeito_numeros_dissertacao.csv")
     if t:
         ef = csv("04.15_validacao_pacientes/tab_efeito_numeros_dissertacao.csv")
@@ -457,7 +545,7 @@ def conferir(b) -> pd.DataFrame:
                     c.add(T, f"parte entre estados ({vv})", r[j], ef_v(vv, "% da variância", "Sul", "2022–2024"), "04.15")
                 elif r[0].startswith("Amplitude"):
                     c.add(T, f"amplitude ({vv})", r[j], ef_v(vv, "taxa padronizada, amplitude", "Sul", "2022–2024"), "04.15")
-    # Tabela 17 — 04.16
+    # Tabela 19 — 04.16
     T, t = tab("04.16_deslocamento/tab_propria_macro_2022_2024.csv")
     ref = csv("04.13_area_estudo/tab_macrorregioes_referencia.csv").set_index("rotulo").codigo
     if t:
@@ -472,7 +560,7 @@ def conferir(b) -> pd.DataFrame:
                     c.add(T, f"{r[0][:30]} {fonte}: % própria (traço = n < 90)", "—", "—" if nn < 90 else "valor", "04.16 (regra do traço)")
                 else:
                     c.add(T, f"{r[0][:30]} {fonte}: % própria", r[col_p], x["pct_própria macrorregião"].iloc[0], "04.16 tab_propria_macro_2022_2024.csv")
-    # Tabela 18 — 04.17
+    # Tabela 20 — 04.17
     cm = pd.read_csv(A / "04.17_modelo_espacial/saida/comparacao_modelos.csv").set_index("modelo")
     T, t = tab("04.17_modelo_espacial/saida/comparacao_modelos.csv")
     if t:
@@ -482,7 +570,7 @@ def conferir(b) -> pd.DataFrame:
             k = mapa18.get(r[0]) or "interação Knorr-Held tipo " + r[0].split("tipo ")[1]
             for j, col in ((1, "waic"), (2, "dic"), (3, "lcpo")):
                 c.add(T, f"{r[0]}: {col.upper()}", r[j], cm.at[k, col], "04.17 saida/comparacao_modelos.csv")
-    # Tabela 19 — 04.17, regra e post hoc
+    # Tabela 21 — 04.17, regra e post hoc
     de = pd.read_csv(A / "04.17_modelo_espacial/saida/decisoes.csv").set_index("modelo")
     dm = pd.read_csv(A / "04.17_modelo_espacial/saida/decomposicao_melhor_interacao.csv").set_index("janela")
     ph = pd.read_csv(A / "04.17_modelo_espacial/saida_posthoc/t2_t3_quantidades_padrao.csv").set_index("analise")
@@ -535,7 +623,7 @@ def conferir(b) -> pd.DataFrame:
             el, rd = re.findall(NUM, r[5])
             c.add(T, f"{r[0]}: elevadas", el, x.n_elevado, "04.17 decisoes.csv")
             c.add(T, f"{r[0]}: reduzidas", rd, x.n_reduzido, "04.17 decisoes.csv")
-    # Tabela 20 — 04.17: RR aditivo (rr_area) e tipo IV e estabilidade (t5_classificacao)
+    # Tabela 22 — 04.17: RR aditivo (rr_area) e tipo IV e estabilidade (t5_classificacao)
     rr = pd.read_csv(A / "04.17_modelo_espacial/saida/rr_area.csv")
     rr = rr[rr.modelo == "principal"].set_index("area")
     t5 = pd.read_csv(A / "04.17_modelo_espacial/saida_posthoc/t5_classificacao.csv").set_index("area")
@@ -557,7 +645,7 @@ def conferir(b) -> pd.DataFrame:
             c.add(T, f"{r[0][:25]}: classe tipo IV", r[4], cls[y.classe_kh4], "04.17 saida_posthoc/t5_classificacao.csv")
             est = "sim" if (y.elevada_em_ambos_e_todas_sensibilidades or y.reduzida_em_ambos_e_todas_sensibilidades) else ""
             c.add(T, f"{r[0][:25]}: estável", r[5] or "(vazio)", est or "(vazio)", "04.17 saida_posthoc/t5_classificacao.csv")
-    # Tabela 21 — 04.19
+    # Tabela 23 — 04.19
     T, t = tab("04.19_oferta_cnes/tab_comparacao_2022_2024.csv")
     if t:
         o = csv("04.19_oferta_cnes/tab_comparacao_2022_2024.csv").set_index("macrorregiao")
@@ -581,7 +669,7 @@ def conferir(b) -> pd.DataFrame:
             c.add(T, f"{r[0]}: registros", r[2], x.registros_total, "planos/0007/lista_procedimentos_glaucoma.csv")
             if r[3] not in ("–", "-", ""):
                 c.add(T, f"{r[0]}: % com diagnóstico de glaucoma", r[3], x.pct_cid_glaucoma, "planos/0007/lista_procedimentos_glaucoma.csv")
-    # Quadro 4 — dicionário da tabela do modelo; Tabela 23 — exemplo
+    # Quadro 4 — dicionário da tabela do modelo; Tabela 25 — exemplo
     T, t = tab("03_base_analitica/catalogo_dados/dicionario_base_analitica.csv")
     if t:
         dic = csv("dicionario_base_analitica.csv", base=CAT, decimal=".")
@@ -716,6 +804,67 @@ def texto(b, c: Conf, e, p, v, cm, de, dm, rr, t5) -> None:
           csv("04.04_taxas_idade/_definicao_cid/tab6_taxas_uf_ano.csv").set_index(["uf", "ano"]).at[("PR", 2022), "taxa_padronizada"],
           "04.04 _definicao_cid/tab6_taxas_uf_ano.csv (definição só por diagnóstico, guardada no plano 0007)")
     c.add(T, "PR 2022 ampliada (por 100 mil)", cap(s, r"2022 passa de " + NUM + r" para (" + NUM + r") registros"), t6.at[("PR", 2022), "taxa_padronizada"], "04.04 tab6_taxas_uf_ano.csv")
+
+    # 7.11 — parágrafos novos da seção descritiva (04.20 e série anual da 04.11; plano 0023)
+    s11 = secao(b, "7.11.", "7.12.")
+    T = "7.11"
+    da = csv("04.20_descritiva_distribuicao/tab_descritiva_macro_ano.csv").set_index(["variavel", "macrorregiao"])
+    de_ = csv("04.20_descritiva_distribuicao/tab_descritiva_entre_macros.csv").set_index("variavel")
+    di_ = csv("04.20_descritiva_distribuicao/tab_distribuicao.csv").set_index(["variavel", "escala"])
+    sd = csv("04.20_descritiva_distribuicao/tab_superdispersao.csv")
+    pa = csv("04.11_pacientes_macrorregiao/tab_pacientes_macro_ano.csv").set_index(["macrorregiao", "ano"]).taxa_padronizada
+    F20, F11 = "04.20 tab_descritiva_macro_ano.csv", "04.11 tab_pacientes_macro_ano.csv (taxa_padronizada)"
+    c.add(T, "Vale do Itajaí: CV pacientes (%)", cap(s11, r"Vale do Itajaí tem coeficiente de variação de (" + NUM + r")%"), da.at[("a", "SC-4216"), "cv_pct"], F20)
+    c.add(T, "Vale do Itajaí: CV registros (%)", cap(s11, r"pacientes e de (" + NUM + r")% na de registros"), da.at[("b", "SC-4216"), "cv_pct"], F20)
+    c.add(T, "Foz do Rio Itajaí: CV pacientes (%)", cap(s11, r"Foz do Rio Itajaí, de (" + NUM + r")% na de pacientes"), da.at[("a", "SC-4215"), "cv_pct"], F20)
+    c.add(T, "Serra (RS): taxa de pacientes 2016", cap(s11, r"na Serra, a taxa de pacientes vai de (" + NUM + r") por"), pa.at[("RS-4310", 2016)], F11)
+    c.add(T, "Serra (RS): taxa de pacientes 2025", cap(s11, r"em 2016 a (" + NUM + r") em 2025"), pa.at[("RS-4310", 2025)], F11)
+    c.add(T, "Sul (RS): taxa de pacientes 2016", cap(s11, r"e no Sul, de (" + NUM + r") a"), pa.at[("RS-4309", 2016)], F11)
+    c.add(T, "Sul (RS): taxa de pacientes 2025", cap(s11, r"e no Sul, de " + NUM + r" a (" + NUM + r")"), pa.at[("RS-4309", 2025)], F11)
+    c.add(T, "Serra (RS): CV pacientes (%)", cap(s11, r"\((" + NUM + r")% na Serra"), da.at[("a", "RS-4310"), "cv_pct"], F20)
+    c.add(T, "Sul (RS): CV pacientes (%)", cap(s11, r"na Serra e (" + NUM + r")% no Sul\)"), da.at[("a", "RS-4309"), "cv_pct"], F20)
+    c.add(T, "Serra e Sul (RS): CV pacientes acima de 50%", cap(s11, r"passa de (" + NUM + r")% \("),
+          "50" if min(da.at[("a", "RS-4310"), "cv_pct"], da.at[("a", "RS-4309"), "cv_pct"]) > 50 else "não", F20 + " (os dois CV > 50)")
+    c.add(T, "Serra Catarinense: CV pacientes (%)", cap(s11, r"Serra Catarinense chega a (" + NUM + r")%"), da.at[("a", "SC-4218"), "cv_pct"], F20)
+    medb, meda = da.loc["b"].mediana, da.loc["a"].mediana
+    c.add(T, "Serra (RS): mediana da taxa de registros", cap(s11, r"taxa de registros do Sul, (" + NUM + r") por"), medb.at["RS-4310"], F20)
+    c.add(T, "Serra (RS): a maior mediana de registros das 19", cap(s11, r"tem a (maior) mediana da taxa de registros"),
+          "maior" if medb.idxmax() == "RS-4310" else f"{int(medb.rank(ascending=False).at['RS-4310'])}ª maior", F20)
+    c.add(T, "Serra (RS): mediana da taxa de pacientes", cap(s11, r"uma das menores de pacientes, (" + NUM + r")"), meda.at["RS-4310"], F20)
+    pos = int(meda.rank(method="min").at["RS-4310"])
+    c.add(T, "Serra (RS): 'uma das menores' medianas de pacientes (posição entre as 19, da menor)", cap(s11, r"e (uma das menores) de pacientes"),
+          "uma das menores" if pos <= 3 else f"{pos}ª menor", F20 + f" ({pos}ª menor)")
+    F = "04.20 tab_descritiva_entre_macros.csv"
+    for var, pad_m, pad_md in (("a", r"com (" + NUM + r") contra " + NUM + r" pacientes", r"com " + NUM + r" contra (" + NUM + r") pacientes"),
+                               ("b", r"(" + NUM + r") contra " + NUM + r" registros", r"pacientes por 100\.000, " + NUM + r" contra (" + NUM + r") registros"),
+                               ("c", r"e (" + NUM + r")% contra " + NUM + r"% das pessoas", r"e " + NUM + r"% contra (" + NUM + r")% das pessoas")):
+        c.add(T, f"média ({var})", cap(s11, pad_m), de_.at[var, "media"], F)
+        c.add(T, f"mediana ({var})", cap(s11, pad_md), de_.at[var, "mediana"], F)
+    c.add(T, "razão máx./mín.: menor das três", cap(s11, r"menor valor vai de (" + NUM + r") a"), de_.razao_max_min.min(), F)
+    c.add(T, "razão máx./mín.: maior das três", cap(s11, r"menor valor vai de " + NUM + r" a (" + NUM + r")"), de_.razao_max_min.max(), F)
+    po, pl = di_.xs("original", level="escala"), di_.xs("log", level="escala")
+    F = "04.20 tab_distribuicao.csv"
+    c.add(T, "Shapiro–Wilk original: menor p", cap(s11, r"nas três medidas \(p de (" + NUM + r") a"), po.p.min(), F)
+    c.add(T, "Shapiro–Wilk original: maior p", cap(s11, r"nas três medidas \(p de " + NUM + r" a (" + NUM + r")\)"), po.p.max(), F)
+    c.add(T, "assimetria no log: menor", cap(s11, r"assimetria cai para (" + NUM + r") a"), pl.assimetria.min(), F)
+    c.add(T, "assimetria no log: maior", cap(s11, r"assimetria cai para " + NUM + r" a (" + NUM + r")"), pl.assimetria.max(), F)
+    c.add(T, "Shapiro–Wilk log: menor p", cap(s11, r"não a rejeita \(p de (" + NUM + r") a"), pl.p.min(), F)
+    c.add(T, "Shapiro–Wilk log: maior p", cap(s11, r"não a rejeita \(p de " + NUM + r" a (" + NUM + r")\)"), pl.p.max(), F)
+    w_ = cap(s11, r"com W de (" + NUM + r") nas duas")
+    c.add(T, "W original, pacientes (a)", w_, po.at["a", "W"], F)
+    c.add(T, "W original, % esperados (c)", w_, po.at["c", "W"], F)
+    c.add(T, "curtose em excesso no log, registros (b)", cap(s11, r"curtose em excesso de (" + NUM + r")"), pl.at["b", "curtose_excesso"], F)
+    ent = csv("04.11_pacientes_macrorregiao/tab_pacientes_macro_2022_2024.csv").set_index("macrorregiao").taxa_padronizada
+    top2 = set(ent.sort_values(ascending=False).index[:2])
+    c.add(T, "cauda direita (pacientes): as duas maiores", cap(s11, r"puxada pela (Noroeste do Paraná e pela Sul de Santa Catarina)"),
+          "Noroeste do Paraná e pela Sul de Santa Catarina" if top2 == {"PR-4106", "SC-4210"} else ", ".join(sorted(top2)),
+          "04.11 tab_pacientes_macro_2022_2024.csv (valores da 04.20, a)")
+    # o "oito" do salto (plano 0023, sem saída) saiu do texto no plano 0024: a frase agora remete ao Gráfico 15, sem número
+    rot = {"pacientes-mês": r"de (" + NUM + r") para a soma anual", "registros por ano": r"e de (" + NUM + r") para os registros anuais",
+           "média mensal": r"de (" + NUM + r") para a média mensal de pacientes"}
+    for chave, pad in rot.items():
+        lin = sd[sd.contagem.str.startswith(chave)]
+        c.add(T, f"superdispersão: {chave} (χ² de Pearson ÷ gl)", cap(s11, pad), lin.razao_pearson_gl.iloc[0] if len(lin) else None, "04.20 tab_superdispersao.csv")
 
     # 7.14
     m = csv("04.09_atendimentos_esperados/tab_oe_externo_macro_2022_2024.csv").set_index("macrorregiao")

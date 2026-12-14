@@ -20,16 +20,16 @@ O desfecho do estudo são **registros de atendimento do SUS e pacientes em trata
 | `Metodologia/01_extracao/` | Extração: espelho imutável do DATASUS e do IBGE (`bruto/`) e camada filtrada de glaucoma |
 | `Metodologia/02_tratamento/` | Auditoria, laudos APAC, correção da idade do SIH, lista de procedimentos |
 | `Metodologia/03_base_analitica/` | População por faixa, cubo de glaucoma, catálogo de dados (`catalogo_dados/`: quadro de fontes, dicionário), orquestrador `rodar_tudo.py` |
-| `Metodologia/04_analises/04.02_*` a `04.19_*` | Uma pasta por análise: script, README, tabelas (`tab_*.csv`) e figuras (`fig_*.png`) |
+| `Metodologia/04_analises/04.02_*` a `04.20_*` | Uma pasta por análise: script, README, tabelas (`tab_*.csv`) e figuras (`fig_*.png`) |
 | `Metodologia/04_analises/rastreabilidade_dissertacao.csv` | Cada Tabela, Gráfico, Figura e Quadro da dissertação → script → comando → arquivo → SHA-256 |
 | `Metodologia/04_analises/conferir_figuras_dissertacao.py` | Confere, pelo SHA-256, se cada imagem do .docx é o PNG atual sob o número certo |
-| `Metodologia/comum/conferencia_dissertacao.py` | Confere os números do .docx (todas as tabelas e quadros com saída de código; texto de 7.1, 7.3, 7.4, 7.14 a 7.19, Resumo e Abstract) contra as saídas, item a item |
+| `Metodologia/comum/conferencia_dissertacao.py` | Confere os números do .docx (todas as tabelas e quadros com saída de código; texto de 7.1, 7.3, 7.4, 7.11 (parágrafos da seção descritiva), 7.14 a 7.19, Resumo e Abstract) contra as saídas, item a item |
 | `Metodologia/comum/` | Módulos comuns e tabelas de referência (`data/`: municípios e município → macrorregião de saúde do DATASUS) |
 | `Metodologia/00_planejamento/planos/` | Regras de decisão pré-registradas e desvios do modelo espacial (`0010/008_*`), especificação do post hoc (`0013/000_especificacao.md`) e arquivos lidos ou gravados por passos do pipeline (`0003/`, `0007/`, `0009/`) |
 | `Metodologia/detalhamento.md` | Referência técnica do método: cada etapa, números de referência, limitações |
 | `procedencia/` | Manifestos do bruto (`bruto/<fonte>/manifest.jsonl`: URL, data, tamanho, SHA-256, registros) e da camada filtrada (`raw/sus/manifest.json`) |
 | `src/` | Só um pacote de apelidos: `python -m src.<nome>` encontra o código nas pastas numeradas |
-| `MAPA_PIPELINE.md`, `MAPA_PIPELINE.csv` | Os 54 passos, na ordem, com comando, entradas, saídas e o que alimentam na dissertação |
+| `MAPA_PIPELINE.md`, `MAPA_PIPELINE.csv` | Os 55 passos, na ordem, com comando, entradas, saídas e o que alimentam na dissertação |
 | `DIFERENCAS.md` | O que difere do repositório de trabalho de onde esta cópia foi tirada |
 | `ambiente_R/` | Versões do R e do INLA e instalação |
 
@@ -137,21 +137,21 @@ A versão publicada (commit `14b6e70`) foi reproduzida de 2026-12-07 23:36 a 202
 - **171 arquivos de resultado determinísticos idênticos,** valor a valor: CSV célula a célula, PNG pelo SHA-256 e textos.
 - **Duas classes de saída variam entre execuções, como descrito na seção 6:**
   - os 34 arquivos do modelo espacial (04.17): as decisões e a classificação são iguais (0 de 2.421 células de decisão diferentes), mas 2.371 de 10.718 células numéricas diferem já na 3ª casa decimal, e algumas na 2ª;
-  - a posição dos rótulos do Gráfico 18 (`04.07/fig13b`).
+  - a posição dos rótulos do Gráfico 19 (`04.07/fig13b`; Gráfico 18 até a v11.10 sem a seção descritiva).
 - **Conferência das figuras da dissertação contra os PNG da rodada:** 31 de 33 iguais pelo SHA-256. As duas diferentes são as das classes acima: o Gráfico 18 e a Figura 7 (mapa da 04.17).
 - **Dados originais intactos:** os 77.467 arquivos de `bruto/`, `raw/` e `processed/` do `DATA_ROOT_DIR` de trabalho tinham o mesmo tamanho e a mesma data de modificação antes e depois da rodada. Nenhum foi alterado, apagado ou criado.
 
 ## 6. O que é determinístico
 
 - **Extração e base:** determinísticas. Os mesmos arquivos do bruto dão os mesmos CSV e Parquet.
-- **Análises 04.02 a 04.16, 04.18, 04.19 e catálogo:** determinísticas. Reamostragens (bootstrap em blocos da 04.10, permutações) usam semente fixa.
+- **Análises 04.02 a 04.16, 04.18 a 04.20 e catálogo:** determinísticas. Reamostragens (bootstrap em blocos da 04.10, permutações) usam semente fixa.
 - **Modelo espacial (04.17, R/INLA):** **não** é determinístico entre rodadas.
   - O ajuste muda pouco entre rodadas em parte dos modelos. No modelo aditivo, os hiperparâmetros variam até 0,3% e o WAIC difere na 3ª casa decimal; no modelo por região de saúde, até 5,7%; no modelo com interação do tipo IV, ajuste e amostras são idênticos (medido no repositório de trabalho, plano 0020).
   - Com a semente fixa, essa mudança do ajuste se propaga às quantidades calculadas das 1.000 amostras da distribuição posterior, que variam na 2ª ou na 3ª casa. A variação é da ordem do erro de Monte Carlo dessa amostragem. Por exemplo, a probabilidade de a fração do estado ser menor que 0,5 no modelo aditivo foi de 0,705 numa rodada e de 0,691 em outra; o erro de Monte Carlo de uma probabilidade perto de 0,7, com 1.000 amostras, é de cerca de 0,015.
   - As decisões das hipóteses (H0 rejeitada; H1 pela regra pré-registrada no modelo de referência) e a classificação das macrorregiões nos dois modelos principais foram as mesmas em todas as rodadas.
   - A exceção possível é o SC · Vale do Itajaí: no modelo aditivo, a probabilidade de risco relativo maior que 1 é de 0,941, a 1,2 erro de Monte Carlo do limiar de 0,95, e a classe dele pode mudar entre rodadas.
   - Nas sensibilidades, há outras áreas perto do limiar. Numa rodada de teste, a SC · Foz do Rio Itajaí passou a elevada na sensibilidade s4b (0,951 contra 0,946 nesta cópia). Nenhuma delas pode entrar ou sair da lista das 9 macrorregiões com a mesma classe nos dois modelos e em todas as sensibilidades, e nenhuma dessas 9 está perto do limiar.
-- **Posição dos rótulos do Gráfico 18 (`04.07/fig13b`):** varia entre rodadas; os rótulos são posicionados pelo `adjustText`. As tabelas da 04.07, de onde vêm os valores do gráfico, são idênticas.
+- **Posição dos rótulos do Gráfico 19 (`04.07/fig13b`; 18 até a v11.10 sem a seção descritiva):** varia entre rodadas; os rótulos são posicionados pelo `adjustText`. As tabelas da 04.07, de onde vêm os valores do gráfico, são idênticas.
   - Os CSV e as figuras da 04.17 nesta cópia são os da rodada citada na dissertação.
 
 ## 7. Origem

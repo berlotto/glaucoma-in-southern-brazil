@@ -1,0 +1,14 @@
+conferencia;passou;referencia;obtido;detalhe
+1. (b) 2022–2024 pela função da 04.06 = 04.06 tab10 (2 casas);True;19 iguais;19 iguais;maior diferença 0.0000
+2. (a) 04.11 = consolidada pac_taxa_padronizada (4 casas);True;19 iguais;19 iguais;maior diferença 0.000000
+2. (b) 04.06 tab10 = consolidada taxa_pad_reg_2022_2024 (2 casas);True;19 iguais;19 iguais;maior diferença 0.000000
+2. (c) 04.09 = consolidada pct_esperados_em_tratamento (4 casas);True;19 iguais;19 iguais;maior diferença 0.000000
+3. registros por macrorregião e ano (b) = 04.12 registros, 2016–2025;True;190 iguais;190 iguais de 190;
+3. pacientes_mes por macrorregião e ano (04.11) = 04.12, 2016–2025;True;190 iguais;190 iguais de 190;
+4. Tabela 13 (consolidada) de dissertacao-glaucoma-sul-v11.10.docx: Reg. 2022–24, Pac. e % esp. = valores usados;True;57 iguais;57 iguais de 57;
+5. Shapiro–Wilk (a, original): scipy = R shapiro.test até a 4ª casa;True;"W 0.822499; p 0.002472 (R version 4.5.3 (2026-03-11 ucrt))";"W 0.822499; p 0.002472";
+5. Shapiro–Wilk (a, log): scipy = R shapiro.test até a 4ª casa;True;"W 0.946781; p 0.347859 (R version 4.5.3 (2026-03-11 ucrt))";"W 0.946781; p 0.347859";
+5. Shapiro–Wilk (b, original): scipy = R shapiro.test até a 4ª casa;True;"W 0.863632; p 0.011271 (R version 4.5.3 (2026-03-11 ucrt))";"W 0.863632; p 0.011271";
+5. Shapiro–Wilk (b, log): scipy = R shapiro.test até a 4ª casa;True;"W 0.912645; p 0.082794 (R version 4.5.3 (2026-03-11 ucrt))";"W 0.912645; p 0.082794";
+5. Shapiro–Wilk (c, original): scipy = R shapiro.test até a 4ª casa;True;"W 0.822420; p 0.002465 (R version 4.5.3 (2026-03-11 ucrt))";"W 0.822420; p 0.002465";
+5. Shapiro–Wilk (c, log): scipy = R shapiro.test até a 4ª casa;True;"W 0.945341; p 0.328261 (R version 4.5.3 (2026-03-11 ucrt))";"W 0.945341; p 0.328261";

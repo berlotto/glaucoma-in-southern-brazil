@@ -1,0 +1,4 @@
+variavel;descricao;periodo;n;media;dp;mediana;q1;q3;iiq;minimo;maximo;razao_max_min;cv_pct;assimetria;curtose_excesso
+a;Taxa padronizada de pacientes em tratamento (por 100 mil, mês típico);2022–2024;19;39,1354;25,6582;34,4482;20,2318;46,1482;25,9164;15,3468;108,9521;7,0993;65,5625;1,597;2,3251
+b;Taxa padronizada de registros (por 100 mil hab.-ano);2022–2024;19;1214,4232;657,0072;1033,16;676,555;1587,37;910,815;542,14;2487,82;4,5889;54,1004;0,8277;-0,6514
+c;Pessoas esperadas em tratamento (%);2022–2024;19;2,8667;1,8793;2,5528;1,481;3,4084;1,9275;1,1378;7,9313;6,9707;65,5543;1,5834;2,2514

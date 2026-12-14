@@ -1,0 +1,4 @@
+contagem;n;parametros;gl;chi2_pearson;razao_pearson_gl;desviancia;razao_desviancia_gl;media_contagem;mediana_contagem
+pacientes-mês por ano (soma dos 12 meses);190;28;162;72329,1884;446,4765;78777,618;486,2816;9151,2842;4968,5
+registros por ano;190;28;162;368059,8234;2271,9742;391942,0128;2419,3951;21083,0684;16164,0
+"média mensal de pacientes arredondada (contagem do modelo espacial; informativa)";190;28;162;6026,8139;37,2026;6566,423;40,5335;762,6105;414,0

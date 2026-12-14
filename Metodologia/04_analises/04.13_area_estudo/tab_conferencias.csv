@@ -1,13 +1,39 @@
-conferencia;passou;referencia;obtido;detalhe
-a. municípios PR: tabela DATASUS = malha IBGE 2022;True;399.0;399.0;"só na tabela: []; só na malha: []"
-a. municípios SC: tabela DATASUS = malha IBGE 2022;True;295.0;295.0;"só na tabela: []; só na malha: []"
-a. municípios RS: tabela DATASUS = malha IBGE 2022;True;497.0;497.0;"só na tabela: []; só na malha: []"
-b. população PR Censo 2022 = total publicado pelo IBGE;True;11444380.0;11444380.0;
-b. população PR Censo 2022 = bruto SIDRA 9514 (total);True;11444380.0;11444380.0;
-b. população SC Censo 2022 = total publicado pelo IBGE;True;7610361.0;7610361.0;
-b. população SC Censo 2022 = bruto SIDRA 9514 (total);True;7610361.0;7610361.0;
-b. população RS Censo 2022 = total publicado pelo IBGE;True;10882965.0;10882965.0;
-b. população RS Censo 2022 = bruto SIDRA 9514 (total);True;10882965.0;10882965.0;
-c. nenhum município em duas macrorregiões;True;0.0;0.0;
-c. nenhum município sem macrorregião;True;0.0;0.0;
-c. todo município da malha tem macrorregião;True;0.0;0.0;
+conferencia;passou;referencia;obtido;detalhe;tipo
+a. municípios PR: tabela DATASUS = malha IBGE 2022;True;399;399;"só na tabela: []; só na malha: []";conferência
+a. municípios SC: tabela DATASUS = malha IBGE 2022;True;295;295;"só na tabela: []; só na malha: []";conferência
+a. municípios RS: tabela DATASUS = malha IBGE 2022;True;497;497;"só na tabela: []; só na malha: []";conferência
+b. população PR Censo 2022 = total publicado pelo IBGE;True;11444380;11444380.0;;conferência
+b. população PR Censo 2022 = bruto SIDRA 9514 (total);True;11444380.0;11444380.0;;conferência
+b. população SC Censo 2022 = total publicado pelo IBGE;True;7610361;7610361.0;;conferência
+b. população SC Censo 2022 = bruto SIDRA 9514 (total);True;7610361.0;7610361.0;;conferência
+b. população RS Censo 2022 = total publicado pelo IBGE;True;10882965;10882965.0;;conferência
+b. população RS Censo 2022 = bruto SIDRA 9514 (total);True;10882965.0;10882965.0;;conferência
+c. nenhum município em duas macrorregiões;True;0;0;;conferência
+c. nenhum município sem macrorregião;True;0;0;;conferência
+c. todo município da malha tem macrorregião;True;0;0;;conferência
+d. área PR: soma dos municípios a menos de 0,1% da área oficial do IBGE (malha 2022);True;199298.981;199298.27;diferença -0.0004%;conferência
+d. área SC: soma dos municípios a menos de 0,1% da área oficial do IBGE (malha 2022);True;95730.69;95730.685;diferença -0.0000%;conferência
+d. área RS: soma dos municípios × área oficial (não inclui as lagoas dos Patos e Mirim);;281707.151;268594.742;diferença -13,112.4 km² (-4.65%);informativa
+d. área PR: polígono da UF (malhas v3, ufs_brasil.geojson) × soma dos municípios;;199298.27;199321.497;diferença +0.012%;informativa
+d. área SC: polígono da UF (malhas v3, ufs_brasil.geojson) × soma dos municípios;;95730.685;95682.777;diferença -0.050%;informativa
+d. área RS: polígono da UF (malhas v3, ufs_brasil.geojson) × soma dos municípios;;268594.742;268556.561;diferença -0.014%;informativa
+e. 1. PR-4105: área e densidade = Tabela 4 da v11.10;True;"34315; 57.2";"34315; 57.2";;conferência
+e. 2. PR-4106: área e densidade = Tabela 4 da v11.10;True;"43048; 44.7";"43048; 44.7";;conferência
+e. 3. PR-4107: área e densidade = Tabela 4 da v11.10;True;"80915; 67.4";"80915; 67.4";;conferência
+e. 4. PR-4108: área e densidade = Tabela 4 da v11.10;True;"41019; 51.2";"41019; 51.2";;conferência
+e. 5. RS-4308: área e densidade = Tabela 4 da v11.10;True;"24452; 36.3";"24452; 36.3";;conferência
+e. 6. RS-4309: área e densidade = Tabela 4 da v11.10;True;"49384; 20.3";"49384; 20.3";;conferência
+e. 7. RS-4310: área e densidade = Tabela 4 da v11.10;True;"18873; 62.6";"18873; 62.6";;conferência
+e. 8. RS-4311: área e densidade = Tabela 4 da v11.10;True;"37232; 33.4";"37232; 33.4";;conferência
+e. 9. RS-4312: área e densidade = Tabela 4 da v11.10;True;"34994; 24.6";"34994; 24.6";;conferência
+e. 10. RS-4313: área e densidade = Tabela 4 da v11.10;True;"33391; 141.0";"33391; 141.0";;conferência
+e. 11. RS-4314: área e densidade = Tabela 4 da v11.10;True;"70268; 14.2";"70268; 14.2";;conferência
+e. 12. SC-4210: área e densidade = Tabela 4 da v11.10;True;"9596; 109.5";"9596; 109.5";;conferência
+e. 13. SC-4211: área e densidade = Tabela 4 da v11.10;True;"14912; 99.3";"14912; 99.3";;conferência
+e. 14. SC-4213: área e densidade = Tabela 4 da v11.10;True;"15295; 56.1";"15295; 56.1";;conferência
+e. 15. SC-4214: área e densidade = Tabela 4 da v11.10;True;"7469; 181.7";"7469; 181.7";;conferência
+e. 16. SC-4215: área e densidade = Tabela 4 da v11.10;True;"1511; 536.8";"1511; 536.8";;conferência
+e. 17. SC-4216: área e densidade = Tabela 4 da v11.10;True;"11999; 93.6";"11999; 93.6";;conferência
+e. 18. SC-4217: área e densidade = Tabela 4 da v11.10;True;"18848; 33.7";"18848; 33.7";;conferência
+e. 19. SC-4218: área e densidade = Tabela 4 da v11.10;True;"16101; 18.3";"16101; 18.3";;conferência
+e. total: área e densidade = Tabela 4 da v11.10;True;"563624; 53.1";"563624; 53.1";;conferência

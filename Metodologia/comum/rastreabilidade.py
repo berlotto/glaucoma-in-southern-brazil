@@ -1,6 +1,6 @@
 """Matriz de rastreabilidade da dissertação (plano 0009, tarefa 7).
 
-Cada figura, tabela e quadro da dissertação (numeração da v11.3 desde o plano 0016, tarefa 1; antes v9, v7/v8) →
+Cada figura, tabela e quadro da dissertação (numeração da v11.10 com a seção descritiva desde o plano 0023; da v11.3 desde o plano 0016; antes v9, v7/v8) →
 legenda como está no .docx → script → comando → arquivo de saída → SHA-256 (figuras) → commit. O commit é o último que alterou o arquivo de saída (`git log -1`);
 se o arquivo tem mudança ainda não commitada, isso é dito na coluna `estado_git`. Depois, a versão do Python e dos
 pacotes que fazem conta, lidas do `Pipfile.lock`.
@@ -49,6 +49,7 @@ SCRIPTS = {
     "04.17_modelo_espacial": ("modelo_espacial.py", "src.analises.modelo_espacial"),
     "04.18_teste_sexo_codigo": ("teste_sexo_codigo.py", "src.analises.teste_sexo_codigo"),
     "04.19_oferta_cnes": ("oferta_cnes.py", "src.analises.oferta_cnes"),
+    "04.20_descritiva_distribuicao": ("descritiva_distribuicao.py", "src.analises.descritiva_distribuicao"),
 }
 # exceções: (pasta, arquivo) → (script, módulo)
 ESPECIAIS = {
@@ -73,7 +74,8 @@ OUTROS = {
     ("00_planejamento/planos/0007", "lista_procedimentos_glaucoma.csv"): ("02_tratamento/lista_procedimentos_glaucoma.py", "src.lista_procedimentos_glaucoma"),
 }
 SEM_CODIGO = "(sem saída de código: texto ou literatura)"
-# Numeração da dissertação v11.3 (plano 0016, tarefa 1): figuras conferidas pelo SHA-256 da imagem no .docx; tabelas e
+# Numeração da dissertação v11.10 com a seção descritiva (plano 0023: Tabelas 11 e 12 e Gráfico 15 novos, da 04.20; tabelas
+# antigas a partir da 11 + 2, gráficos a partir do 15 + 1). Antes, numeração da v11.3 (plano 0016, tarefa 1): figuras conferidas pelo SHA-256 da imagem no .docx; tabelas e
 # quadros pela legenda e pelo conteúdo. Linhas com sufixo entre parênteses são partes de um elemento vindas de outro arquivo.
 ELEMENTOS = [  # (elemento na dissertação, pasta, arquivo)
     ("Tabela 1", "", SEM_CODIGO),
@@ -104,44 +106,49 @@ ELEMENTOS = [  # (elemento na dissertação, pasta, arquivo)
     ("Gráfico 13", "04.05_validade", "fig8_razao_homem_mulher.png"),
     ("Tabela 10", "04.18_teste_sexo_codigo", "tab_resultados.csv"),
     ("Gráfico 14", "04.18_teste_sexo_codigo", "fig_razao_homem_mulher_codigo.png"),
+    ("Tabela 11", "04.20_descritiva_distribuicao", "tab_descritiva_macro_ano.csv"),
+    ("Tabela 12", "04.20_descritiva_distribuicao", "tab_descritiva_entre_macros.csv"),
+    ("Tabela 12 (Shapiro–Wilk, assimetria e curtose no log)", "04.20_descritiva_distribuicao", "tab_distribuicao.csv"),
+    ("Gráfico 15", "04.20_descritiva_distribuicao", "fig_qq_macrorregioes.png"),
+    ("Texto (7.11): superdispersão", "04.20_descritiva_distribuicao", "tab_superdispersao.csv"),
     ("Figura 3", "04.06_desigualdade", "fig10_mapa_taxa_padronizada_macro.png"),
-    ("Gráfico 15", "04.06_desigualdade", "fig11_boxplot_macro_por_estado.png"),
+    ("Gráfico 16", "04.06_desigualdade", "fig11_boxplot_macro_por_estado.png"),
     ("Figura 4", "04.06_desigualdade", "fig12_mapa_observado_esperado.png"),
     ("Figura 5", "04.11_pacientes_macrorregiao", "fig_mapa_pacientes_macro.png"),
-    ("Gráfico 16", "04.11_pacientes_macrorregiao", "fig_boxplot_pacientes_por_estado.png"),
-    ("Tabela 11", "04.06_desigualdade", "tab_macrorregioes_consolidada.csv"),
-    ("Tabela 11 (coluna % esp.)", "04.09_atendimentos_esperados", "tab_oe_externo_macro_2022_2024.csv"),
-    ("Gráfico 17", "04.07_choque_2020", "fig13_indice_2019_macro.png"),
-    ("Gráfico 18", "04.07_choque_2020", "fig13b_base_x_recuperacao.png"),
-    ("Tabela 12", "04.05_validade", "tab9_taxas_procedimento.csv"),
-    ("Tabela 12 (referências)", "04.05_validade", "referencias_internacionais.csv"),
-    ("Tabela 13", "04.09_atendimentos_esperados", "tab_esperado_uf_ano.csv"),
-    ("Gráfico 19", "04.09_atendimentos_esperados", "fig_pacientes_tratamento_macro.png"),
-    ("Tabela 14", "04.10_projecao_demanda", "tab_projecao_2030_2040_2050.csv"),
-    ("Gráfico 20", "04.10_projecao_demanda", "fig_projecao_cenarios.png"),
-    ("Tabela 15", "04.10_projecao_demanda", "tab_validacao_fora_amostra.csv"),
-    ("Gráfico 21", "04.10_projecao_demanda", "fig_validacao_fora_amostra.png"),
-    ("Gráfico 22", "04.10_projecao_demanda", "fig_projecao_sensibilidade_teto.png"),
-    ("Tabela 16", "04.15_validacao_pacientes", "tab_efeito_numeros_dissertacao.csv"),
+    ("Gráfico 17", "04.11_pacientes_macrorregiao", "fig_boxplot_pacientes_por_estado.png"),
+    ("Tabela 13", "04.06_desigualdade", "tab_macrorregioes_consolidada.csv"),
+    ("Tabela 13 (coluna % esp.)", "04.09_atendimentos_esperados", "tab_oe_externo_macro_2022_2024.csv"),
+    ("Gráfico 18", "04.07_choque_2020", "fig13_indice_2019_macro.png"),
+    ("Gráfico 19", "04.07_choque_2020", "fig13b_base_x_recuperacao.png"),
+    ("Tabela 14", "04.05_validade", "tab9_taxas_procedimento.csv"),
+    ("Tabela 14 (referências)", "04.05_validade", "referencias_internacionais.csv"),
+    ("Tabela 15", "04.09_atendimentos_esperados", "tab_esperado_uf_ano.csv"),
+    ("Gráfico 20", "04.09_atendimentos_esperados", "fig_pacientes_tratamento_macro.png"),
+    ("Tabela 16", "04.10_projecao_demanda", "tab_projecao_2030_2040_2050.csv"),
+    ("Gráfico 21", "04.10_projecao_demanda", "fig_projecao_cenarios.png"),
+    ("Tabela 17", "04.10_projecao_demanda", "tab_validacao_fora_amostra.csv"),
+    ("Gráfico 22", "04.10_projecao_demanda", "fig_validacao_fora_amostra.png"),
+    ("Gráfico 23", "04.10_projecao_demanda", "fig_projecao_sensibilidade_teto.png"),
+    ("Tabela 18", "04.15_validacao_pacientes", "tab_efeito_numeros_dissertacao.csv"),
     ("Figura 6", "04.16_deslocamento", "fig_mapa_propria_macro.png"),
-    ("Tabela 17", "04.16_deslocamento", "tab_propria_macro_2022_2024.csv"),
-    ("Gráfico 23", "04.16_deslocamento", "fig_serie_fora_macro.png"),
-    ("Tabela 18", "04.17_modelo_espacial", "saida/comparacao_modelos.csv"),
-    ("Gráfico 24", "04.17_modelo_espacial", "fig_posthoc_variancia_entre_dentro.png"),
-    ("Tabela 19", "04.17_modelo_espacial", "saida/decisoes.csv"),
-    ("Tabela 19 (tipo IV)", "04.17_modelo_espacial", "saida/decomposicao_melhor_interacao.csv"),
-    ("Tabela 19 (linhas post hoc)", "04.17_modelo_espacial", "saida_posthoc/t2_t3_quantidades_padrao.csv"),
+    ("Tabela 19", "04.16_deslocamento", "tab_propria_macro_2022_2024.csv"),
+    ("Gráfico 24", "04.16_deslocamento", "fig_serie_fora_macro.png"),
+    ("Tabela 20", "04.17_modelo_espacial", "saida/comparacao_modelos.csv"),
+    ("Gráfico 25", "04.17_modelo_espacial", "fig_posthoc_variancia_entre_dentro.png"),
+    ("Tabela 21", "04.17_modelo_espacial", "saida/decisoes.csv"),
+    ("Tabela 21 (tipo IV)", "04.17_modelo_espacial", "saida/decomposicao_melhor_interacao.csv"),
+    ("Tabela 21 (linhas post hoc)", "04.17_modelo_espacial", "saida_posthoc/t2_t3_quantidades_padrao.csv"),
     ("Figura 7", "04.17_modelo_espacial", "fig_mapa_rr_excedencia.png"),
-    ("Tabela 20", "04.17_modelo_espacial", "saida/rr_area.csv"),
-    ("Tabela 20 (tipo IV e estabilidade)", "04.17_modelo_espacial", "saida_posthoc/t5_classificacao.csv"),
+    ("Tabela 22", "04.17_modelo_espacial", "saida/rr_area.csv"),
+    ("Tabela 22 (tipo IV e estabilidade)", "04.17_modelo_espacial", "saida_posthoc/t5_classificacao.csv"),
     ("Figura 8", "04.19_oferta_cnes", "fig_mapa_oftalmologistas_eti.png"),
-    ("Tabela 21", "04.19_oferta_cnes", "tab_comparacao_2022_2024.csv"),
-    ("Gráfico 25", "04.19_oferta_cnes", "fig_dispersao_oftalmologistas_pacientes.png"),
+    ("Tabela 23", "04.19_oferta_cnes", "tab_comparacao_2022_2024.csv"),
+    ("Gráfico 26", "04.19_oferta_cnes", "fig_dispersao_oftalmologistas_pacientes.png"),
     ("Texto (oferta CNES): correlações de Spearman", "04.19_oferta_cnes", "tab_spearman_2022_2024.csv"),
-    ("Tabela 22", "", SEM_CODIGO),
+    ("Tabela 24", "", SEM_CODIGO),
     ("Quadro 3", "00_planejamento/planos/0007", "lista_procedimentos_glaucoma.csv"),
     ("Quadro 4", "03_base_analitica/catalogo_dados", "dicionario_base_analitica.csv"),
-    ("Tabela 23", "03_base_analitica/catalogo_dados", "exemplo_tabela_modelo.csv"),
+    ("Tabela 25", "03_base_analitica/catalogo_dados", "exemplo_tabela_modelo.csv"),
 ]
 PACOTES = ["pandas", "numpy", "scipy", "statsmodels", "geopandas", "shapely", "pyproj", "matplotlib", "networkx", "pyarrow",
            "openpyxl", "pyreaddbc", "pysus", "requests"]

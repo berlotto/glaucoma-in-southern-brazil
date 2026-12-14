@@ -1,0 +1,7 @@
+variavel;descricao;escala;n;W;p;assimetria;curtose_excesso;W_R;p_R
+a;Taxa padronizada de pacientes em tratamento (por 100 mil, mês típico);original;19;0,822499;0,002472;1,596988;2,325063;0,822499;0,002472
+a;Taxa padronizada de pacientes em tratamento (por 100 mil, mês típico);log;19;0,946781;0,347859;0,534004;-0,495267;0,946781;0,347859
+b;Taxa padronizada de registros (por 100 mil hab.-ano);original;19;0,863632;0,011271;0,827716;-0,651359;0,863632;0,011271
+b;Taxa padronizada de registros (por 100 mil hab.-ano);log;19;0,912645;0,082794;0,32405;-1,32927;0,912645;0,082794
+c;Pessoas esperadas em tratamento (%);original;19;0,82242;0,002465;1,583353;2,251402;0,82242;0,002465
+c;Pessoas esperadas em tratamento (%);log;19;0,945341;0,328261;0,522158;-0,507648;0,945341;0,328261

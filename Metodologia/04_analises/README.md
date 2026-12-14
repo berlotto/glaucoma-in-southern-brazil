@@ -40,6 +40,7 @@ Todas as análises são lidas e listadas pelo Explorer (aba Análises, fase 4 do
 | [04.17](04.17_modelo_espacial/README.md) | Modelo espacial BYM2 (plano 0010) | Primeiro ajuste: RR por macrorregião, comparação com Knorr-Held, sensibilidades, região de saúde, diagnóstico; leitura contra as regras fixadas antes | 2026-12-04 |
 | [04.18](04.18_teste_sexo_codigo/README.md) | Teste formal da hipótese secundária (plano 0012) | Razão homem/mulher H40.1 × H40.2 em binomial negativa com regras fixadas antes; H0 rejeitada na direção de H1 (I = 0,65), mas sem predomínio masculino no H40.1; 5 sensibilidades |
 | [04.19](04.19_oferta_cnes/README.md) | Oftalmologistas e serviços habilitados no CNES (plano 0012) | Vínculos, distintos e ETI por macrorregião e ano (2016–2025), habilitações 0506/0503/0504; reprodução exata do TabNet; Spearman com a taxa de pacientes (ETI 0,25); só para a discussão |
+| [04.20](04.20_descritiva_distribuicao/README.md) | Estatística descritiva e distribuição por macrorregião (plano 0022) | Descritivas por macrorregião (2016–2025) e entre as 19 (2022–2024) da taxa de pacientes, da taxa de registros e da % dos esperados em tratamento; Shapiro–Wilk nas escalas original e log (conferido com o R), Q–Q, superdispersão por Poisson; não é teste de pressuposto de modelo | 2026-12-13 |
 
 **Material de reprodutibilidade (plano 0009, 2026-12-03):**
 - [`formulas_implementadas.md`](formulas_implementadas.md): cada medida exatamente como o código calcula, e as divergências em relação à dissertação v7.
