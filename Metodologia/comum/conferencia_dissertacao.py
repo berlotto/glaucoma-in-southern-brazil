@@ -4,10 +4,12 @@ Adaptação do `conferencia_v9.py` (plano 0011), que fica como está, para a num
   - **as tabelas são achadas pelo CSV de rastreabilidade** (`04_analises/rastreabilidade_dissertacao.csv`): cada
     conferência é escrita para um arquivo de saída, e o número da tabela no .docx vem do CSV. Se a numeração mudar e o
     CSV for regerado, a conferência acompanha; se o arquivo não estiver no CSV, a tabela é dada como "sem rastreio";
-  - cobre todas as tabelas e quadros com saída de código (numeração da v11.10 com a seção descritiva, plano 0023: Tabelas 3,
-    4, 5, 7 a 23 e 25; Quadros 1, 3 e 4); as Tabelas 11 e 12 (04.20) são lidas pelo cabeçalho;
-  - texto: seções 7.1, 7.3 (os totais da janela: 30,5%, 44,7%, 14,5–67,9%, 0–98,5%), 7.4, os parágrafos novos da 7.11
-    (plano 0023) e 7.14 a 7.19, Resumo e Abstract.
+  - cobre todas as tabelas e quadros com saída de código (numeração da v11.11, plano 0026: Tabelas 3, 4, 5, 7 a 24;
+    Quadros 1, 3 e 4); as Tabelas 11 e 12 (04.20) são lidas pelo cabeçalho;
+  - texto (seções da v11.11, plano 0026; entre parênteses, o número até a v11.10): 6.4 (cobertura do diagnóstico), 6.9
+    (antiga 7.1), 7.2 (antiga 7.3; os totais da janela: 30,5%, 44,7%, 14,5–67,9%, 0–98,5%), 7.3 (7.4), 7.10 (7.11,
+    parágrafos da seção descritiva), 7.12 (7.13, internação × cirurgia), 7.13 a 7.18 (7.14 a 7.19), 8.4, Conclusão,
+    Resumo e Abstract.
 
 Só **lê** o .docx (cópia em `DATA_ROOT_DIR/tmp/<nome>/`). O valor do documento é tirado da célula ou do texto (expressão
 regular) e comparado com a saída arredondada ao **mesmo número de casas que o documento mostra** (igual = o número do
@@ -669,7 +671,7 @@ def conferir(b) -> pd.DataFrame:
             c.add(T, f"{r[0]}: registros", r[2], x.registros_total, "planos/0007/lista_procedimentos_glaucoma.csv")
             if r[3] not in ("–", "-", ""):
                 c.add(T, f"{r[0]}: % com diagnóstico de glaucoma", r[3], x.pct_cid_glaucoma, "planos/0007/lista_procedimentos_glaucoma.csv")
-    # Quadro 4 — dicionário da tabela do modelo; Tabela 25 — exemplo
+    # Quadro 4 — dicionário da tabela do modelo; Tabela 24 (25 até a v11.10) — exemplo
     T, t = tab("03_base_analitica/catalogo_dados/dicionario_base_analitica.csv")
     if t:
         dic = csv("dicionario_base_analitica.csv", base=CAT, decimal=".")
@@ -739,16 +741,24 @@ def texto(b, c: Conf, e, p, v, cm, de, dm, rr, t5) -> None:
     f = csv("04.14_fluxo_selecao/tab_fluxo_selecao.csv").set_index("etapa")
     g = lambda terr, cen, a, teto="3,4": p[(p.territorio == terr) & (p.cenario == cen) & (p.ano == a) & ((p.teto_cenario == float(teto.replace(",", "."))) if cen != "demografico" else True)].iloc[0]
 
-    # 7.1
-    s = secao(b, "7.1.", "7.2.")
-    T = "7.1"
+    # 6.4 — cobertura do diagnóstico nas APAC por estado (v11.11, plano 0026)
+    s64 = secao(b, "6.4.", "6.5.")
+    cid = csv("04.02_qualidade_registro/tab2_cid_apac_glaucoma_uf_ano.csv").set_index("ano")
+    c.add("6.4", "APAC de glaucoma com diagnóstico: Paraná (máximo até 2025, %)", cap(s64, r"cobertura de (" + NUM + r")% no Paraná"), cid.loc[:2025, "PR"].max(), "04.02 tab2 uf_ano")
+    msc = cid.loc[2015:2025, "SC"].max()
+    c.add("6.4", "APAC de glaucoma com diagnóstico: Santa Catarina 'quase 100%' (máximo 2015–2025 entre 99% e 100%)", cap(s64, r"a (quase 100)% em Santa Catarina"),
+          "quase 100" if 99 <= msc < 100 else f"{msc:.1f}", f"04.02 tab2 uf_ano (máximo {msc:.1f}%)")
+
+    # 6.9 (antiga 7.1; o primeiro parágrafo da 6.9 da v11.11 é o conteúdo da 7.1 da v11.10)
+    s = secao(b, "6.9.", "6.10.")
+    T = "6.9"
     ce = cid_e_procedimento()
     c.add(T, "CID e procedimento nos dois extratores, janela", cap(s, r"idêntico \((" + NUM + r") registros\)"), ce["janela"],
           "arquivo de procedimentos, cid_glaucoma, até 2026-08 (= conferência do cubo, que cobre o arquivo inteiro: " + f"{ce['arquivo']:,})".replace(",", "."))
 
-    # 7.3 (totais da janela inteira citados pelo prompt como 7.2)
-    s = secao(b, "7.3.", "7.4.")
-    T = "7.3"
+    # 7.2 (7.3 até a v11.10; totais da janela inteira)
+    s = secao(b, "7.2.", "7.3.")
+    T = "7.2"
     cs = cobertura_sia()
     c.add(T, "registros ambulatoriais com diagnóstico, Sul (%)", cap(s, r"(" + NUM + r")% dos registros ambulatoriais do Sul"), cs["todos"]["sul"], "varredura do PA (04.02), janela")
     c.add(T, "macrorregião-ano: mínimo (%)", cap(s, r"variação de (" + NUM + r")% a " + NUM + r"% entre macrorregiões"), cs["todos"]["min"], "varredura do PA (04.02), células ≥ 30")
@@ -758,7 +768,6 @@ def texto(b, c: Conf, e, p, v, cm, de, dm, rr, t5) -> None:
     c.add(T, "oftalmológicos: máximo (%)", cap(s, r"com variação de " + NUM + r"% a (" + NUM + r")%\. A Tabela"), cs["oftalmo"]["max"], "varredura do PA (04.02), células ≥ 30")
     i5 = csv("04.02_qualidade_registro/tab5_cobertura_por_instrumento.csv").set_index("pa_docorig")
     c.add(T, "APAC (procedimento principal) com diagnóstico (%)", cap(s, r"As APAC trazem diagnóstico em (" + NUM + r")%"), i5.at["P", "pct_com_diagnostico"], "04.02 tab5 (APAC principal, como na Tabela 7)")
-    cid = csv("04.02_qualidade_registro/tab2_cid_apac_glaucoma_uf_ano.csv").set_index("ano")
     c.add(T, "RS 2016 (%)", cap(s, r"entre (" + NUM + r")% em 2016"), cid.at[2016, "RS"], "04.02 tab2 uf_ano")
     c.add(T, "RS 2025 (%)", cap(s, r"em 2016 e (" + NUM + r")% em 2025"), cid.at[2025, "RS"], "04.02 tab2 uf_ano")
     c.add(T, "SC 2015 (%)", cap(s, r"entre (" + NUM + r")% em 2015"), cid.at[2015, "SC"], "04.02 tab2 uf_ano")
@@ -766,15 +775,29 @@ def texto(b, c: Conf, e, p, v, cm, de, dm, rr, t5) -> None:
     c.add(T, "SC fim da série (2023–2026) máximo (%)", cap(s, r"2015 e " + NUM + r"% a (" + NUM + r")% em Santa"), cid.loc[2023:2026, "SC"].max(), "04.02 tab2 uf_ano")
     c.add(T, "PR máximo da série (%)", cap(s, r"preenchido em (" + NUM + r")% dos registros do Paraná"), cid.loc[:2025, "PR"].max(), "04.02 tab2 uf_ano (≤ 2025)")
     cm2 = csv("04.02_qualidade_registro/tab2_cid_apac_glaucoma_macro_ano.csv", index_col=0)
-    met = cm2.loc[[i for i in cm2.index if "Metropolitana" in i][0], [str(a) for a in range(2017, 2027)]]
-    c.add(T, "Metropolitana 2017–2026 mínimo (%)", cap(s, r"permanece entre (" + NUM + r")% e"), met.min(), "04.02 tab2 macro_ano")
-    c.add(T, "Metropolitana 2017–2026 máximo (%)", cap(s, r"permanece entre " + NUM + r"% e (" + NUM + r")%"), met.max(), "04.02 tab2 macro_ano")
-    c.add(T, "APAC de glaucoma sem diagnóstico", cap(s, r"direta: (" + NUM + r") registros"), cs["apac_sem_cid"], "varredura do PA (04.02), janela")
+    nulos = [a for a in cid.index if (cid.loc[a, ["PR", "RS", "SC"]] == 0).all()]
+    c.add(T, "anos com proporção nula nos três estados", cap(s, r"Entre (\d{4} e \d{4}) a proporção é nula nos três"),
+          f"{min(nulos)} e {max(nulos)}" if nulos == list(range(min(nulos), max(nulos) + 1)) else ", ".join(map(str, nulos)),
+          "04.02 tab2 uf_ano (anos com 0,0 nos três; 2014: RS 5,4)")
+    lin = lambda nome: cm2.loc[[i for i in cm2.index if i == f"RS · {nome}"][0]]
+    anos = lambda a0, a1: [str(a) for a in range(a0, a1 + 1)]
+    ss = pd.concat([lin("Serra")[anos(2016, 2025)], lin("Sul")[anos(2016, 2025)]])
+    c.add(T, "Serra e Sul (RS): mínimo 2016–2025 (%)", cap(s, r"Serra e Sul, no Rio Grande do Sul, ficam em (" + NUM + r")%"), ss.min(),
+          "04.02 tab2 macro_ano (período não declarado no texto; 2016–2025, como o RS na mesma frase)")
+    va = lin("Vales")
+    ate = max(a for a in range(2016, 2026) if (va[anos(2016, a)] == 100).all())
+    c.add(T, "Vales (RS): último ano com 100% desde 2016", cap(s, r"Vales também até (\d{4})"), str(ate), "04.02 tab2 macro_ano")
+    c.add(T, "Vales (RS): mínimo depois (2023–2025, %)", cap(s, r"com (" + NUM + r")% a " + NUM + r"% depois"), va[anos(ate + 1, 2025)].min(), "04.02 tab2 macro_ano")
+    c.add(T, "Vales (RS): máximo depois (2023–2025, %)", cap(s, r"com " + NUM + r"% a (" + NUM + r")% depois"), va[anos(ate + 1, 2025)].max(), "04.02 tab2 macro_ano")
+    met = cm2.loc[[i for i in cm2.index if "Metropolitana" in i][0], anos(2017, 2025)]
+    c.add(T, "Metropolitana 2017–2025 mínimo (%)", cap(s, r"permanece entre (" + NUM + r")% e " + NUM + r"% de 2017 a 2025"), met.min(), "04.02 tab2 macro_ano")
+    c.add(T, "Metropolitana 2017–2025 máximo (%)", cap(s, r"permanece entre " + NUM + r"% e (" + NUM + r")% de 2017 a 2025"), met.max(), "04.02 tab2 macro_ano")
+    c.add(T, "APAC de glaucoma sem diagnóstico", cap(s, r"Ao todo, (" + NUM + r") registros de autorização"), cs["apac_sem_cid"], "varredura do PA (04.02), janela")
     c.add(T, "APAC de glaucoma com diagnóstico", cap(s, r"contra (" + NUM + r") que têm"), cs["apac_com_cid"], "varredura do PA (04.02), janela")
 
-    # 7.4
-    s = secao(b, "7.4.", "7.5.")
-    T = "7.4"
+    # 7.3 (7.4 até a v11.10)
+    s = secao(b, "7.3.", "7.4.")
+    T = "7.3"
     c.add(T, "base por diagnóstico", cap(s, r"passa de (" + NUM + r") para"), f.at["C", "saida"], "04.14 etapa C")
     c.add(T, "base ampliada", cap(s, r"para (" + NUM + r") registros"), f.at["E", "saida"], "04.14 etapa E")
     c.add(T, "só por procedimento", cap(s, r"dos quais (" + NUM + r") são"), f.at["D", "saida"], "04.14 etapa D")
@@ -805,9 +828,9 @@ def texto(b, c: Conf, e, p, v, cm, de, dm, rr, t5) -> None:
           "04.04 _definicao_cid/tab6_taxas_uf_ano.csv (definição só por diagnóstico, guardada no plano 0007)")
     c.add(T, "PR 2022 ampliada (por 100 mil)", cap(s, r"2022 passa de " + NUM + r" para (" + NUM + r") registros"), t6.at[("PR", 2022), "taxa_padronizada"], "04.04 tab6_taxas_uf_ano.csv")
 
-    # 7.11 — parágrafos novos da seção descritiva (04.20 e série anual da 04.11; plano 0023)
-    s11 = secao(b, "7.11.", "7.12.")
-    T = "7.11"
+    # 7.10 (7.11 até a v11.10) — parágrafos da seção descritiva (04.20 e série anual da 04.11; plano 0023)
+    s11 = secao(b, "7.10.", "7.11.")
+    T = "7.10"
     da = csv("04.20_descritiva_distribuicao/tab_descritiva_macro_ano.csv").set_index(["variavel", "macrorregiao"])
     de_ = csv("04.20_descritiva_distribuicao/tab_descritiva_entre_macros.csv").set_index("variavel")
     di_ = csv("04.20_descritiva_distribuicao/tab_distribuicao.csv").set_index(["variavel", "escala"])
@@ -866,10 +889,20 @@ def texto(b, c: Conf, e, p, v, cm, de, dm, rr, t5) -> None:
         lin = sd[sd.contagem.str.startswith(chave)]
         c.add(T, f"superdispersão: {chave} (χ² de Pearson ÷ gl)", cap(s11, pad), lin.razao_pearson_gl.iloc[0] if len(lin) else None, "04.20 tab_superdispersao.csv")
 
-    # 7.14
+    # 7.12 (7.13 até a v11.10) — internação e cirurgia não são medidas independentes (04.05 item 9b; plano 0026)
+    s12 = secao(b, "7.12.", "7.13.")
+    T = "7.12"
+    sb = csv("04.05_validade/tab9b_sobreposicao_internacao_cirurgia.csv").set_index("territorio").loc["Sul"]
+    F9 = "04.05 tab9b_sobreposicao_internacao_cirurgia.csv (Sul)"
+    c.add(T, "internações 2022–2024 com cirurgia da Tabela 14", cap(s12, r"(" + NUM + r") das " + NUM + r" internações de 2022"), sb.internacoes_com_cirurgia_ou_laser, F9)
+    c.add(T, "internações SIH 2022–2024", cap(s12, r"das (" + NUM + r") internações de 2022"), sb.internacoes_sih, F9)
+    c.add(T, "internações com cirurgia (%)", cap(s12, r"\((" + NUM + r")%\) têm como procedimento"), 100 * sb.internacoes_com_cirurgia_ou_laser / sb.internacoes_sih, F9 + " (razão das contagens)")
+    c.add(T, "SIH nas trabeculectomias (%)", cap(s12, r"o SIH responde por (" + NUM + r")% das trabeculectomias"), 100 * sb.trabec_sih / (sb.trabec_sia + sb.trabec_sih), F9 + " (razão das contagens)")
+
+    # 7.13 (7.14 até a v11.10)
     m = csv("04.09_atendimentos_esperados/tab_oe_externo_macro_2022_2024.csv").set_index("macrorregiao")
-    s14 = secao(b, "7.14.", "7.15.")
-    T = "7.14"
+    s14 = secao(b, "7.13.", "7.14.")
+    T = "7.13"
     c.add(T, "pacientes por mês 2025, Sul (cerca de)", cap(s14, r"cerca de (" + NUM + r") pessoas estavam"), round(e.at[("Sul", 2025), "pacientes_mes_medio"], -2), "04.09")
     c.add(T, "% esperados Sul 2025", cap(s14, r"no Sul, (" + NUM + r")% das cerca"), e.at[("Sul", 2025), "pct_esperados_em_tratamento"], "04.09")
     c.add(T, "esperados Sul 2025 (mil)", cap(s14, r"cerca de (" + NUM + r") mil esperadas"), e.at[("Sul", 2025), "casos_esperados"] / 1000, "04.09")
@@ -885,19 +918,19 @@ def texto(b, c: Conf, e, p, v, cm, de, dm, rr, t5) -> None:
     c.add(T, "macrorregiões acima de 5% (texto: Noroeste PR e Sul SC)", f"{cod[2]}, {cod[12]}" if "Ficam acima de 5% a Noroeste do Paraná e a Sul de Santa Catarina" in s14 else None, ", ".join(acima5), "04.09 tab_oe_externo")
     abaixo2 = sorted(m.index[m.pct_esperados_em_tratamento < 2])
     c.add(T, "nº de macrorregiões abaixo de 2% (texto lista 8)", "8" if "Ficam abaixo de 2%" in s14 else None, len(abaixo2), "04.09 tab_oe_externo")
-    c.add(T, "proporção baixa ≠ cobertura de X%", cap(s14, r"cobertura de (" + NUM + r")%"), e.at[("Sul", 2025), "pct_esperados_em_tratamento"], "04.09")
+    # "a proporção baixa não equivale a cobertura de 3,8%" saiu da 7.13 na v11.11; o 3,8% segue na 8.3 (conferido abaixo) e na Conclusão
     tp = csv("04.09_atendimentos_esperados/tab_pacientes_apac.csv")
     pd22 = tp[(tp.uf == "SC") & (tp.ano == 2022)].pacientes_distintos.iloc[0]
     c.add(T, "SC 2022: média mensal de APAC", cap(s14, r"média mensal de (" + NUM + r") APAC"), e.at[("SC", 2022), "pacientes_mes_medio"], "04.09 tab_esperado_uf_ano")
     c.add(T, "SC 2022: pacientes com laudo", cap(s14, r"dos (" + NUM + r") pacientes distintos"), pd22, "04.09 tab_pacientes_apac")
     c.add(T, "SC 2022: média ÷ pacientes (%)", cap(s14, r"corresponde a (" + NUM + r")%"), 100 * e.at[("SC", 2022), "pacientes_mes_medio"] / pd22, "04.09")
 
-    # 7.15
+    # 7.14 (7.15 até a v11.10)
     pl = csv("04.10_projecao_demanda/tab_parametros_logistica.csv")
     pl = pl[pl.f == 3.4].set_index("territorio")
     cm10 = csv("04.10_projecao_demanda/tab_comparacao_modelos.csv").set_index(["territorio", "modelo"])
-    s15 = secao(b, "7.15.", "7.16.")
-    T = "7.15"
+    s15 = secao(b, "7.14.", "7.15.")
+    T = "7.14"
     c.add(T, "2050 demográfico", cap(s15, r"(" + NUM + r") pacientes por mês só com"), g("Sul", "demografico", 2050).valor, "04.10 tab_projecao")
     c.add(T, "2050 linear", cap(s15, r"envelhecimento, (" + NUM + r") com a tendência"), g("Sul", "tendencia linear", 2050).valor, "04.10 tab_projecao")
     c.add(T, "2050 cobertura", cap(s15, r"linear e (" + NUM + r") com a expansão"), g("Sul", "cobertura", 2050).valor, "04.10 tab_projecao")
@@ -934,9 +967,9 @@ def texto(b, c: Conf, e, p, v, cm, de, dm, rr, t5) -> None:
     c.add(T, "SC linear 2050", cap(s15, r"Santa Catarina chega a (" + NUM + r")"), g("SC", "tendencia linear", 2050).valor, "04.10 tab_projecao")
     c.add(T, "PR linear 2050", cap(s15, r"o Paraná a (" + NUM + r") pacientes"), g("PR", "tendencia linear", 2050).valor, "04.10 tab_projecao")
 
-    # 7.16
-    s16 = secao(b, "7.16.", "7.17.")
-    T = "7.16"
+    # 7.15 (7.16 até a v11.10)
+    s16 = secao(b, "7.15.", "7.16.")
+    T = "7.15"
     a3 = csv("04.15_validacao_pacientes/tab_3a_apac_por_pessoa_uf_ano.csv")
     a3 = a3[a3.apac > 0]
     sc_ = a3[(a3.uf == "SC") & a3.ano.between(2015, 2025)]
@@ -962,9 +995,9 @@ def texto(b, c: Conf, e, p, v, cm, de, dm, rr, t5) -> None:
     c.add(T, "parte entre estados, 3c", cap(s16, r"entre estados de " + NUM + r"% para (" + NUM + r")%"),
           ef[(ef.variante == "3c_limite_inferior_RS") & ef.medida.str.startswith("% da var")].valor.iloc[0], "04.15")
 
-    # 7.17
-    s17 = secao(b, "7.17.", "7.18.")
-    T = "7.17"
+    # 7.16 (7.17 até a v11.10)
+    s17 = secao(b, "7.16.", "7.17.")
+    T = "7.16"
     ap = csv("04.16_deslocamento/tab_apac_uf_ano.csv").set_index(["uf", "ano"])
     sh = csv("04.16_deslocamento/tab_sih_uf_ano.csv").set_index(["uf", "ano"])
     pr_ = csv("04.16_deslocamento/tab_propria_macro_2022_2024.csv")
@@ -988,9 +1021,9 @@ def texto(b, c: Conf, e, p, v, cm, de, dm, rr, t5) -> None:
     go = dist[(dist.fonte == "sih") & (dist.macrorregiao == cod[14])]
     c.add(T, "distância SIH Grande Oeste (mediana, km)", cap(s17, r"chega a (" + NUM + r") km"), go.km_mediana.iloc[0] if len(go) else None, "04.16 tab_distancia")
 
-    # 7.18
-    s18 = secao(b, "7.18.", "7.19.")
-    T = "7.18"
+    # 7.17 (7.18 até a v11.10)
+    s18 = secao(b, "7.17.", "7.18.")
+    T = "7.17"
     x = de.loc["principal"]
     c.add(T, "σ mediana", cap(s18, r"mediana posterior de (" + NUM + r")"), x.sigma_mediana, "04.17 decisoes")
     c.add(T, "σ IC inf", cap(s18, r"95% de (" + NUM + r") a"), x.sigma_q025, "04.17 decisoes")
@@ -1022,9 +1055,9 @@ def texto(b, c: Conf, e, p, v, cm, de, dm, rr, t5) -> None:
     c.add(T, "células fora do IC (%)", cap(s18, r"\((" + NUM + r")%\) ficam fora"), 100 * dr["células com y fora do IC 95% preditivo"] / 190, "04.17 diagnostico_resumo.csv")
     c.add(T, "PIT KS p", cap(s18, r"uniforme \(p = (" + NUM + r")\)"), dr["PIT: p do teste de Kolmogorov-Smirnov contra uniforme"], "04.17 diagnostico_resumo.csv")
 
-    # 7.19
-    s19 = secao(b, "7.19.", "7.20.")
-    T = "7.19"
+    # 7.18 (7.19 até a v11.10)
+    s19 = secao(b, "7.18.", "8. DISCUSSÃO")
+    T = "7.18"
     o = csv("04.19_oferta_cnes/tab_comparacao_2022_2024.csv").set_index("macrorregiao")
     sp = csv("04.19_oferta_cnes/tab_spearman_2022_2024.csv").set_index(["oferta", "medida_tratamento"])
     c.add(T, "ETI mínimo (Centro-Oeste RS)", cap(s19, r"vai de (" + NUM + r") por 100\.000"), o.eti_100mil.min(), "04.19 tab_comparacao")
@@ -1041,6 +1074,37 @@ def texto(b, c: Conf, e, p, v, cm, de, dm, rr, t5) -> None:
         z = sp.loc[(oferta, "taxa_padronizada_pacientes")]
         c.add(T, f"Spearman {oferta}", cap(s19, pad_r), z.spearman_rho, "04.19 tab_spearman_2022_2024.csv")
         c.add(T, f"p {oferta}", cap(s19, pad_p), z.p_valor, "04.19 tab_spearman_2022_2024.csv")
+
+    # 8.3 — o mesmo 3,8% e a faixa entre estados (localizador novo do item que saiu da 7.13; plano 0026)
+    s83 = secao(b, "8.3.", "8.4.")
+    c.add("8.3", "% esperados em tratamento, Sul 2025", cap(s83, r"o seu valor, (" + NUM + r")% num mês"), e.at[("Sul", 2025), "pct_esperados_em_tratamento"], "04.09")
+    est = {u_: e.at[(u_, 2025), "pct_esperados_em_tratamento"] for u_ in ("PR", "RS", "SC")}
+    c.add("8.3", "estados 2025: mínimo (RS)", cap(s83, r"de (" + NUM + r")% no Rio Grande do Sul"), est["RS"] if min(est, key=est.get) == "RS" else None, "04.09 (RS é o menor dos três)")
+    c.add("8.3", "estados 2025: máximo", cap(s83, r"no Rio Grande do Sul a (" + NUM + r")% no Paraná"), est["PR"] if max(est, key=est.get) == "PR" else None, "04.09 (PR é o maior dos três)")
+
+    # 8.4 — variância entre e dentro dos estados por triênio, tipo IV (04.17 post hoc, t1; plano 0026)
+    s84 = secao(b, "8.4.", "8.5.")
+    T = "8.4"
+    vt = pd.read_csv(A / "04.17_modelo_espacial/saida_posthoc/t1_variancia_trienio.csv").set_index(["modelo", "janela"]).loc["Knorr-Held IV"]
+    FT = "04.17 saida_posthoc/t1_variancia_trienio.csv (Knorr-Held IV, mediana)"
+    c.add(T, "fração do estado, tipo IV, 2016–2025 (%)", cap(s84, r"com o estado explicando (" + NUM + r")% da variância"), 100 * w.fracao_mediana, "04.17 decomposicao")
+    c.add(T, "variância dentro dos estados 2016–2018", cap(s84, r"também diminuiu, de (" + NUM + r") para"), vt.at["2016–2018", "sq_dentro.mediana"], FT)
+    c.add(T, "variância dentro dos estados 2023–2025", cap(s84, r"também diminuiu, de " + NUM + r" para (" + NUM + r")"), vt.at["2023–2025", "sq_dentro.mediana"], FT)
+    c.add(T, "variância entre estados 2016–2018", cap(s84, r"que caiu de (" + NUM + r") para"), vt.at["2016–2018", "sq_entre.mediana"], FT)
+    c.add(T, "variância entre estados 2023–2025", cap(s84, r"que caiu de " + NUM + r" para (" + NUM + r")"), vt.at["2023–2025", "sq_entre.mediana"], FT)
+    c.add(T, "RS 2014: % das esperadas em tratamento", cap(s84, r"passou de (" + NUM + r")% em 2014"), e.at[("RS", 2014), "pct_esperados_em_tratamento"], "04.09")
+    c.add(T, "RS 2025: % das esperadas em tratamento", cap(s84, r"em 2014 para (" + NUM + r")% em 2025"), e.at[("RS", 2025), "pct_esperados_em_tratamento"], "04.09")
+    c.add(T, "região de saúde: fração do estado (%)", cap(s84, r"o estado explica (" + NUM + r")% da variação"), 100 * de.loc["região de saúde (69 áreas)"].fracao_estado_mediana, "04.17 decisoes")
+
+    # 9 — Conclusão (plano 0026)
+    s9 = secao(b, "9. CONCLUSÃO", "10. REFERÊNCIA")
+    T = "9"
+    obs25 = e.at[("Sul", 2025), "pacientes_mes_medio"]
+    c.add(T, "taxa de pacientes 2022–2024: amplitude entre macrorregiões (vezes)", cap(s9, r"varia (" + NUM + r") vezes"), dv.at["2022–2024", "amplitude_sul_max_min"], "04.11 decomposição")
+    c.add(T, "% esperados em tratamento, Sul 2025", cap(s9, r"esperadas, (" + NUM + r")% num mês típico"), e.at[("Sul", 2025), "pct_esperados_em_tratamento"], "04.09")
+    c.add(T, "envelhecimento até 2050 (%)", cap(s9, r"elevaria em (" + NUM + r")%"), 100 * (g("Sul", "demografico", 2050).valor / obs25 - 1), "04.10 ÷ 04.09")
+    c.add(T, "tendência linear 2050 ÷ 2025 (vezes)", cap(s9, r"leva a (" + NUM + r") vezes o volume de 2025"), g("Sul", "tendencia linear", 2050).valor / obs25, "04.10 tab_projecao ÷ 04.09 Sul 2025")
+    c.add(T, "cenário de cobertura 2050 (mil pacientes por mês)", cap(s9, r"a (" + NUM + r") mil pacientes por mês"), g("Sul", "cobertura", 2050).valor / 1000, "04.10 tab_projecao (teto 3,4%)")
 
     # Resumo e Abstract
     res = b[next(i for i, (k, x_) in enumerate(b) if k == "P" and x_ == "RESUMO") + 1][1]

@@ -23,7 +23,7 @@ O desfecho do estudo são **registros de atendimento do SUS e pacientes em trata
 | `Metodologia/04_analises/04.02_*` a `04.20_*` | Uma pasta por análise: script, README, tabelas (`tab_*.csv`) e figuras (`fig_*.png`) |
 | `Metodologia/04_analises/rastreabilidade_dissertacao.csv` | Cada Tabela, Gráfico, Figura e Quadro da dissertação → script → comando → arquivo → SHA-256 |
 | `Metodologia/04_analises/conferir_figuras_dissertacao.py` | Confere, pelo SHA-256, se cada imagem do .docx é o PNG atual sob o número certo |
-| `Metodologia/comum/conferencia_dissertacao.py` | Confere os números do .docx (todas as tabelas e quadros com saída de código; texto de 7.1, 7.3, 7.4, 7.11 (parágrafos da seção descritiva), 7.14 a 7.19, Resumo e Abstract) contra as saídas, item a item |
+| `Metodologia/comum/conferencia_dissertacao.py` | Confere os números do .docx (todas as tabelas e quadros com saída de código; texto de 6.4, 6.9, 7.2, 7.3, 7.10 (parágrafos da seção descritiva), 7.12 a 7.18, 8.3, 8.4, Conclusão, Resumo e Abstract) contra as saídas, item a item |
 | `Metodologia/comum/` | Módulos comuns e tabelas de referência (`data/`: municípios e município → macrorregião de saúde do DATASUS) |
 | `Metodologia/00_planejamento/planos/` | Regras de decisão pré-registradas e desvios do modelo espacial (`0010/008_*`), especificação do post hoc (`0013/000_especificacao.md`) e arquivos lidos ou gravados por passos do pipeline (`0003/`, `0007/`, `0009/`) |
 | `Metodologia/detalhamento.md` | Referência técnica do método: cada etapa, números de referência, limitações |

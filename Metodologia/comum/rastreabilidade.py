@@ -1,6 +1,6 @@
 """Matriz de rastreabilidade da dissertação (plano 0009, tarefa 7).
 
-Cada figura, tabela e quadro da dissertação (numeração da v11.10 com a seção descritiva desde o plano 0023; da v11.3 desde o plano 0016; antes v9, v7/v8) →
+Cada figura, tabela e quadro da dissertação (numeração da v11.11 desde o plano 0026; da v11.10 com a seção descritiva desde o plano 0023; da v11.3 desde o plano 0016; antes v9, v7/v8) →
 legenda como está no .docx → script → comando → arquivo de saída → SHA-256 (figuras) → commit. O commit é o último que alterou o arquivo de saída (`git log -1`);
 se o arquivo tem mudança ainda não commitada, isso é dito na coluna `estado_git`. Depois, a versão do Python e dos
 pacotes que fazem conta, lidas do `Pipfile.lock`.
@@ -65,6 +65,7 @@ ESPECIAIS = {
     ("04.17_modelo_espacial", "fig_posthoc_variancia_entre_dentro.png"): ("modelo_espacial_posthoc.py", "src.analises.modelo_espacial_posthoc"),
     ("04.17_modelo_espacial", "saida_posthoc/t2_t3_quantidades_padrao.csv"): ("bym2_posthoc.R", "src.analises.modelo_espacial_posthoc"),
     ("04.17_modelo_espacial", "saida_posthoc/t5_classificacao.csv"): ("bym2_posthoc.R", "src.analises.modelo_espacial_posthoc"),
+    ("04.17_modelo_espacial", "saida_posthoc/t1_variancia_trienio.csv"): ("bym2_posthoc.R", "src.analises.modelo_espacial_posthoc"),
 }
 # fora de 04_analises: (pasta relativa a Metodologia/, arquivo) → (script relativo a Metodologia/, módulo)
 OUTROS = {
@@ -74,7 +75,9 @@ OUTROS = {
     ("00_planejamento/planos/0007", "lista_procedimentos_glaucoma.csv"): ("02_tratamento/lista_procedimentos_glaucoma.py", "src.lista_procedimentos_glaucoma"),
 }
 SEM_CODIGO = "(sem saída de código: texto ou literatura)"
-# Numeração da dissertação v11.10 com a seção descritiva (plano 0023: Tabelas 11 e 12 e Gráfico 15 novos, da 04.20; tabelas
+# Numeração da dissertação v11.11 (plano 0026: saiu a Tabela 24 do cronograma, e a do Apêndice B passou de 25 para 24; seções 7.2–7.19
+# viraram 7.1–7.18, e o conteúdo da antiga 7.1 está na 6.9; linhas "Texto (…)" ligam números do texto a uma saída).
+# Antes, v11.10 com a seção descritiva (plano 0023: Tabelas 11 e 12 e Gráfico 15 novos, da 04.20; tabelas
 # antigas a partir da 11 + 2, gráficos a partir do 15 + 1). Antes, numeração da v11.3 (plano 0016, tarefa 1): figuras conferidas pelo SHA-256 da imagem no .docx; tabelas e
 # quadros pela legenda e pelo conteúdo. Linhas com sufixo entre parênteses são partes de um elemento vindas de outro arquivo.
 ELEMENTOS = [  # (elemento na dissertação, pasta, arquivo)
@@ -93,6 +96,8 @@ ELEMENTOS = [  # (elemento na dissertação, pasta, arquivo)
     ("Tabela 7", "04.02_qualidade_registro", "tab5_cobertura_por_instrumento.csv"),
     ("Gráfico 3", "04.02_qualidade_registro", "fig2d_cid_apac_glaucoma_uf.png"),
     ("Gráfico 4", "04.02_qualidade_registro", "fig2e_cid_apac_glaucoma_macro_ano.png"),
+    ("Texto (6.4, 7.2 e 9): cobertura do diagnóstico nas APAC de glaucoma por estado", "04.02_qualidade_registro", "tab2_cid_apac_glaucoma_uf_ano.csv"),
+    ("Texto (7.2): cobertura do diagnóstico nas APAC de glaucoma por macrorregião", "04.02_qualidade_registro", "tab2_cid_apac_glaucoma_macro_ano.csv"),
     ("Tabela 8", "04.08_definicao_caso", "tab_comparacao_uf_ano.csv"),
     ("Gráfico 5", "04.08_definicao_caso", "fig_razao_definicoes_uf.png"),
     ("Tabela 9", "04.09_atendimentos_esperados", "README.md"),
@@ -110,7 +115,7 @@ ELEMENTOS = [  # (elemento na dissertação, pasta, arquivo)
     ("Tabela 12", "04.20_descritiva_distribuicao", "tab_descritiva_entre_macros.csv"),
     ("Tabela 12 (Shapiro–Wilk, assimetria e curtose no log)", "04.20_descritiva_distribuicao", "tab_distribuicao.csv"),
     ("Gráfico 15", "04.20_descritiva_distribuicao", "fig_qq_macrorregioes.png"),
-    ("Texto (7.11): superdispersão", "04.20_descritiva_distribuicao", "tab_superdispersao.csv"),
+    ("Texto (7.10): superdispersão", "04.20_descritiva_distribuicao", "tab_superdispersao.csv"),
     ("Figura 3", "04.06_desigualdade", "fig10_mapa_taxa_padronizada_macro.png"),
     ("Gráfico 16", "04.06_desigualdade", "fig11_boxplot_macro_por_estado.png"),
     ("Figura 4", "04.06_desigualdade", "fig12_mapa_observado_esperado.png"),
@@ -122,9 +127,11 @@ ELEMENTOS = [  # (elemento na dissertação, pasta, arquivo)
     ("Gráfico 19", "04.07_choque_2020", "fig13b_base_x_recuperacao.png"),
     ("Tabela 14", "04.05_validade", "tab9_taxas_procedimento.csv"),
     ("Tabela 14 (referências)", "04.05_validade", "referencias_internacionais.csv"),
+    ("Texto (7.12): internações com cirurgia da Tabela 14 e parte do SIH nas trabeculectomias", "04.05_validade", "tab9b_sobreposicao_internacao_cirurgia.csv"),
     ("Tabela 15", "04.09_atendimentos_esperados", "tab_esperado_uf_ano.csv"),
     ("Gráfico 20", "04.09_atendimentos_esperados", "fig_pacientes_tratamento_macro.png"),
     ("Tabela 16", "04.10_projecao_demanda", "tab_projecao_2030_2040_2050.csv"),
+    ("Texto (9): 2050 no cenário de cobertura e na tendência linear (÷ 2025 da 04.09)", "04.10_projecao_demanda", "tab_projecao_2030_2040_2050.csv"),
     ("Gráfico 21", "04.10_projecao_demanda", "fig_projecao_cenarios.png"),
     ("Tabela 17", "04.10_projecao_demanda", "tab_validacao_fora_amostra.csv"),
     ("Gráfico 22", "04.10_projecao_demanda", "fig_validacao_fora_amostra.png"),
@@ -135,6 +142,7 @@ ELEMENTOS = [  # (elemento na dissertação, pasta, arquivo)
     ("Gráfico 24", "04.16_deslocamento", "fig_serie_fora_macro.png"),
     ("Tabela 20", "04.17_modelo_espacial", "saida/comparacao_modelos.csv"),
     ("Gráfico 25", "04.17_modelo_espacial", "fig_posthoc_variancia_entre_dentro.png"),
+    ("Texto (8.4): variância entre e dentro dos estados, 2016–2018 e 2023–2025 (tipo IV)", "04.17_modelo_espacial", "saida_posthoc/t1_variancia_trienio.csv"),
     ("Tabela 21", "04.17_modelo_espacial", "saida/decisoes.csv"),
     ("Tabela 21 (tipo IV)", "04.17_modelo_espacial", "saida/decomposicao_melhor_interacao.csv"),
     ("Tabela 21 (linhas post hoc)", "04.17_modelo_espacial", "saida_posthoc/t2_t3_quantidades_padrao.csv"),
@@ -145,10 +153,9 @@ ELEMENTOS = [  # (elemento na dissertação, pasta, arquivo)
     ("Tabela 23", "04.19_oferta_cnes", "tab_comparacao_2022_2024.csv"),
     ("Gráfico 26", "04.19_oferta_cnes", "fig_dispersao_oftalmologistas_pacientes.png"),
     ("Texto (oferta CNES): correlações de Spearman", "04.19_oferta_cnes", "tab_spearman_2022_2024.csv"),
-    ("Tabela 24", "", SEM_CODIGO),
     ("Quadro 3", "00_planejamento/planos/0007", "lista_procedimentos_glaucoma.csv"),
     ("Quadro 4", "03_base_analitica/catalogo_dados", "dicionario_base_analitica.csv"),
-    ("Tabela 25", "03_base_analitica/catalogo_dados", "exemplo_tabela_modelo.csv"),
+    ("Tabela 24", "03_base_analitica/catalogo_dados", "exemplo_tabela_modelo.csv"),
 ]
 PACOTES = ["pandas", "numpy", "scipy", "statsmodels", "geopandas", "shapely", "pyproj", "matplotlib", "networkx", "pyarrow",
            "openpyxl", "pyreaddbc", "pysus", "requests"]

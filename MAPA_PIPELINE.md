@@ -2,7 +2,7 @@
 
 Caminhos relativos à raiz desta cópia, que tem a mesma estrutura do repositório de trabalho. Os comandos rodam na raiz, com o ambiente do `Pipfile.lock` (`pipenv run python -m src.<nome>`; prefixo `PYTHONIOENCODING=utf-8` no Windows). O "plano" é o do repositório de trabalho; os planos não estão nesta cópia, salvo os três citados no `README.md`.
 
-**O que este mapa cobre:** tudo o que produz um número, uma tabela ou uma figura da dissertação v11.3, e nada além disso. Desde o plano 0022, também o passo 55 (04.20, estatística descritiva e distribuição por macrorregião), que desde o plano 0023 gera as Tabelas 11 e 12 e o Gráfico 15. A coluna "alimenta" usa a numeração da v11.10 com a seção descritiva (plano 0023): tabelas a partir da antiga 11 + 2, gráficos a partir do antigo 15 + 1.
+**O que este mapa cobre:** tudo o que produz um número, uma tabela ou uma figura da dissertação v11.3, e nada além disso. Desde o plano 0022, também o passo 55 (04.20, estatística descritiva e distribuição por macrorregião), que desde o plano 0023 gera as Tabelas 11 e 12 e o Gráfico 15. A coluna "alimenta" usa a numeração da v11.11 (plano 0026): a da v11.10 com a seção descritiva (plano 0023: tabelas a partir da antiga 11 + 2, gráficos a partir do antigo 15 + 1), sem o cronograma (a tabela do Apêndice B passou de 25 para 24) e com as seções 7.x renumeradas (antigas 7.2–7.19 = 7.1–7.18).
 
 **Tabela completa:** `MAPA_PIPELINE.csv`, com 55 linhas na ordem de execução. Colunas:
 - ordem;
@@ -69,7 +69,7 @@ flowchart TD
     M["04.12 → 04.17 BYM2 (R/INLA)<br/>+ post hoc"]
     O["04.13–04.16, 04.18, 04.19, 04.20"]
   end
-  CAT["Catálogo: quadro_fontes (Quadro 1),<br/>dicionário (Quadro 4, Tabela 25)"]
+  CAT["Catálogo: quadro_fontes (Quadro 1),<br/>dicionário (Quadro 4, Tabela 24)"]
   RAS["rastreabilidade + conferir_figuras_dissertacao<br/>+ conferencia_dissertacao (.docx só leitura)"]
 
   FTP --> BD & BT & ES
@@ -231,7 +231,7 @@ O rastreio de imports da rodada real foi feito na reprodução a partir desta c�
 | 23 | análise | `Metodologia/04_analises/04.03_serie_crua/serie_crua.py` | `python -m src.analises.serie_crua` | Gráfico 9; Gráfico 10 | 0011 |
 | 24 | análise | `Metodologia/04_analises/04.04_taxas_idade/taxas_idade.py` | `python -m src.analises.taxas_idade` | Gráfico 11; Gráfico 12 | 0011 |
 | 25 | análise | `Metodologia/04_analises/04.04_taxas_idade/projecao_ibge_60mais.py` | `python -m src.analises.projecao_ibge_60mais` | Tabela 3 | 0008 |
-| 26 | análise | `Metodologia/04_analises/04.05_validade/validade.py` | `python -m src.analises.validade` | Gráfico 13; Tabela 14; Tabela 14 (referências) | 0008 |
+| 26 | análise | `Metodologia/04_analises/04.05_validade/validade.py` | `python -m src.analises.validade` | Gráfico 13; Tabela 14; Tabela 14 (referências); Texto (7.12): internações com cirurgia da Tabela 14 | 0008 |
 | 27 | análise | `Metodologia/04_analises/04.06_desigualdade/desigualdade_territorial.py` | `python -m src.analises.desigualdade_territorial` | Figura 3; Gráfico 16; Figura 4 | 0009 |
 | 28 | análise | `Metodologia/04_analises/04.07_choque_2020/choque_2020.py` | `python -m src.analises.choque_2020` | Gráfico 18; Gráfico 19 | 0007 (pela docstring; commit sem número de plano) |
 | 29 | análise | `Metodologia/04_analises/04.09_atendimentos_esperados/conferir_sakata.py` | `python -m src.analises.conferir_sakata` | (insumo de outra etapa; texto) | 0011 |
@@ -255,9 +255,9 @@ O rastreio de imports da rodada real foi feito na reprodução a partir desta c�
 | 47 | análise | `Metodologia/04_analises/04.18_teste_sexo_codigo/teste_sexo_codigo.py` | `python -m src.analises.teste_sexo_codigo` | Tabela 10; Gráfico 14 | 0012 |
 | 48 | análise | `Metodologia/04_analises/04.19_oferta_cnes/oferta_cnes.py` | `python -m src.analises.oferta_cnes --reler` | Figura 8; Tabela 23; Gráfico 26; Texto (oferta CNES): correlações de Spearman | 0012 |
 | 49 | base analítica (catálogo) | `Metodologia/03_base_analitica/quadro_fontes.py` | `python -m src.quadro_fontes` | Quadro 1 | 0014 |
-| 50 | base analítica (catálogo) | `Metodologia/03_base_analitica/dicionario_base_analitica.py` | `python -m src.dicionario_base_analitica` | Quadro 4; Tabela 25 | 0009 |
+| 50 | base analítica (catálogo) | `Metodologia/03_base_analitica/dicionario_base_analitica.py` | `python -m src.dicionario_base_analitica` | Quadro 4; Tabela 24 | 0009 |
 | 51 | orquestração | `Metodologia/03_base_analitica/rodar_tudo.py` | `python -m src.rodar_tudo  (B1 a C2; não roda a 04.17 post hoc, a conferência TabNet nem a rastreabilidade)` | todas | 0014 |
 | 52 | rastreabilidade | `Metodologia/comum/rastreabilidade.py` | `python -m src.common.rastreabilidade <dissertacao.docx>` | todas (mapa número → arquivo) | 0016 |
 | 53 | rastreabilidade | `Metodologia/04_analises/conferir_figuras_dissertacao.py` | `python Metodologia/04_analises/conferir_figuras_dissertacao.py <dissertacao.docx> [--pngs <pasta>]` | todas as 34 imagens | 0016 |
-| 54 | rastreabilidade | `Metodologia/comum/conferencia_dissertacao.py` | `python -m src.common.conferencia_dissertacao <dissertacao.docx> [--saida <csv>]` | todas as tabelas e quadros com saída de código; texto de 7.1, 7.3, 7.4, 7.11 (parágrafos da seção descritiva), 7.14 a 7.19, Resumo e Abstract | 0018 |
-| 55 | análise | `Metodologia/04_analises/04.20_descritiva_distribuicao/descritiva_distribuicao.py` | `python -m src.analises.descritiva_distribuicao [--docx <dissertacao.docx>]` | Tabelas 11 e 12; Gráfico 15; texto da 7.11 (superdispersão) | 0022 |
+| 54 | rastreabilidade | `Metodologia/comum/conferencia_dissertacao.py` | `python -m src.common.conferencia_dissertacao <dissertacao.docx> [--saida <csv>]` | todas as tabelas e quadros com saída de código; texto de 6.4, 6.9, 7.2, 7.3, 7.10 (parágrafos da seção descritiva), 7.12 a 7.18, 8.3, 8.4, Conclusão, Resumo e Abstract | 0018 |
+| 55 | análise | `Metodologia/04_analises/04.20_descritiva_distribuicao/descritiva_distribuicao.py` | `python -m src.analises.descritiva_distribuicao [--docx <dissertacao.docx>]` | Tabelas 11 e 12; Gráfico 15; texto da 7.10 (superdispersão) | 0022 |

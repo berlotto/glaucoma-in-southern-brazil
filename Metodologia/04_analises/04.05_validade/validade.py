@@ -8,6 +8,8 @@
      incisionais × Japão sem laser e Austrália; incisionais + laser × Japão total; trabeculectomia × Portugal;
      internações × Espanha. Referências em `referencias_internacionais.csv` (copiadas da tabela da revisão de
      literatura e conferidas no PubMed em 2026-12-03, plano 0008, tarefa 2). Saída anterior em `_antes_plano0008/`.
+  9b. Sobreposição entre internação e cirurgia (plano 0026): internações SIH com cirurgia/laser da Tabela 14 como
+      procedimento realizado e parte do SIH em cada taxa cirúrgica (`tab9b_sobreposicao_internacao_cirurgia.csv`).
 
 Procedimentos (SIGTAP) cirúrgicos e a laser: não estão entre os 28 da definição por procedimento (plano 0007),
 então só entram quando registrados com CID de glaucoma: por isso a taxa do Sul continua um piso. Definição de caso
@@ -96,6 +98,28 @@ def soma_proc(c, codigos):
     return sia.add(sih, fill_value=0)
 
 
+def sobreposicao_sih(c) -> pd.DataFrame:
+    """Item 9b (plano 0026; cálculo do plano 0025, V2): a internação e as taxas cirúrgicas da Tabela 14 não são medidas
+    independentes. Por território: internações do SIH (= numerador da coluna Internações), quantas têm como procedimento
+    realizado uma das cirurgias ou procedimentos a laser da tabela, e a parte do SIH em cada taxa cirúrgica (SIA `qtd_proc`
+    + SIH internações, como em `soma_proc`). Mesmos dados, anos e códigos do item 9; nenhuma taxa muda."""
+    sia, sih = c[c.fonte == "SIA"], c[c.fonte == "SIH"]
+    linhas = []
+    for terr in T.UFS + ["Sul"]:
+        a = sia if terr == "Sul" else sia[sia.uf == terr]
+        h = sih if terr == "Sul" else sih[sih.uf == terr]
+        lin = {"territorio": terr, "internacoes_sih": int(h.registros.sum()),
+               "internacoes_com_cirurgia_ou_laser": int(h[h.proc.isin(INCISIONAIS | LASER)].registros.sum())}
+        lin["pct_internacoes_com_cirurgia_ou_laser"] = 100 * lin["internacoes_com_cirurgia_ou_laser"] / lin["internacoes_sih"]
+        for nome, cod in (("trabec", TRABEC), ("cirurgias", INCISIONAIS), ("cirurgias_laser", INCISIONAIS | LASER)):
+            n_sia, n_sih = int(a[a.proc.isin(cod)].qtd_proc.sum()), int(h[h.proc.isin(cod)].registros.sum())
+            lin.update({f"{nome}_sia": n_sia, f"{nome}_sih": n_sih, f"pct_{nome}_sih": 100 * n_sih / (n_sia + n_sih)})
+        linhas.append(lin)
+    d = pd.DataFrame(linhas)
+    d.round(2).to_csv(AQUI / "tab9b_sobreposicao_internacao_cirurgia.csv", sep=";", decimal=",", index=False)
+    return d
+
+
 def item9():
     c = T.registros_residencia(("fonte", "proc", "ano", "registros", "qtd_proc"))
     c = c[c.ano.isin(ANOS)]
@@ -111,10 +135,11 @@ def item9():
     tab.loc["Sul"] = tab.sum()
     popx = pop.reindex(T.UFS)
     popx.loc["Sul"] = popx.sum()
-    taxas = tab.div(popx, axis=0) * 1e5  # por 100 mil hab.-ano (2 anos somados no numerador e no denominador)
+    taxas = tab.div(popx, axis=0) * 1e5  # por 100 mil hab.-ano (3 anos, 2022–2024, somados no numerador e no denominador)
     taxas.round(2).to_csv(AQUI / "tab9_taxas_procedimento.csv", sep=";", decimal=",")
     por_proc = {NOMES_PROC[p]: soma_proc(c, {p}).sum() for p in NOMES_PROC}
     pd.Series(por_proc).to_csv(AQUI / "tab9_procedimentos_contagem_2022_2024.csv", sep=";", decimal=",", header=["quantidade"])
+    sobreposicao_sih(c)
 
     rot = {"trabec": "trabeculectomias", "cirurgias": "cirurgias incisionais", "cirurgias_laser": "incisionais + laser",
            "internacoes": "internações por glaucoma (SIH)"}

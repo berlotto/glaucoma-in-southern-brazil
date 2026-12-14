@@ -58,6 +58,17 @@ Taxas do Sul, por 100 mil hab.-ano, 2022–2024 (`tab9_taxas_procedimento.csv`):
 
 Contagens em 2022–2024: trabeculectomia 5.596; iridotomia a laser 5.770; iridectomia 656; implante de prótese 300; glaucoma congênito 75; ciclocrio 33; ciclodiálise 14; trabeculoplastia a laser 0.
 
+**Internação e cirurgia não são medidas independentes** (item 9b, plano 0026; o cálculo veio do script descartável `planos/0025/002_*`, com os mesmos valores). As três taxas cirúrgicas somam SIA (`qtd_proc`) e SIH (internações), e boa parte das internações de glaucoma é a própria cirurgia. Por isso, a mesma internação cirúrgica entra na taxa cirúrgica e na de internação (`tab9b_sobreposicao_internacao_cirurgia.csv`, 2022–2024, residência):
+
+| | Internações SIH | Com cirurgia ou laser da tabela | % | SIH nas trabeculectomias | SIH nas incisionais | SIH nas incisionais + laser |
+|---|---|---|---|---|---|---|
+| RS | 381 | 322 | 84,5% | 261 de 1.829 (14,3%) | 13,3% | 8,5% |
+| SC | 1.380 | 968 | 70,1% | 713 de 1.303 (54,7%) | 61,2% | 34,1% |
+| PR | 2.341 | 1.206 | 51,5% | 1.101 de 2.464 (44,7%) | 45,1% | 20,8% |
+| **Sul** | **4.102** | **2.496** | **60,8%** | **2.075 de 5.596 (37,1%)** | **37,4%** | **20,1%** |
+
+Nenhuma taxa da tabela anterior muda: o item 9b só decompõe os mesmos numeradores.
+
 - **Trabeculectomia:** 6,1 por 100 mil no Sul, 0,87 vez o valor de Portugal (~7).
 - **Cirurgias incisionais:** 7,3 por 100 mil no Sul. O Japão sem laser (47,6) é 6,5 vezes isso e a Austrália (56,4) 7,7 vezes. Os dois incluem cirurgia minimamente invasiva (MIGS), que não está entre os procedimentos do Sul contados aqui.
 - **Incisionais + laser:** 13,6 por 100 mil no Sul; o Japão total (95,6) é 7,0 vezes.
